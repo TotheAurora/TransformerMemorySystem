@@ -1,0 +1,830 @@
+{
+  "meta": {
+    "name": "corpus_multi",
+    "desc": "B'' 多用户探索：6 用户共享概念池，跨用户干扰"
+  },
+  "concepts": [
+    {
+      "name": "咖啡",
+      "parent": "生活"
+    },
+    {
+      "name": "甜食",
+      "parent": "生活"
+    },
+    {
+      "name": "辣",
+      "parent": "生活"
+    },
+    {
+      "name": "居住地",
+      "parent": "生活"
+    },
+    {
+      "name": "宠物",
+      "parent": "生活"
+    },
+    {
+      "name": "生活",
+      "parent": null
+    },
+    {
+      "name": "学业",
+      "parent": null
+    },
+    {
+      "name": "数学",
+      "parent": "学业"
+    },
+    {
+      "name": "编程",
+      "parent": "学业"
+    },
+    {
+      "name": "英语",
+      "parent": "学业"
+    },
+    {
+      "name": "历史",
+      "parent": "学业"
+    }
+  ],
+  "memories": [
+    {
+      "id": "M01",
+      "text": "小明以前喝咖啡总要加糖。",
+      "concept": "咖啡",
+      "user": "小明",
+      "state": "past"
+    },
+    {
+      "id": "M02",
+      "text": "小明现在喝喝美式无糖，不加糖了。",
+      "concept": "咖啡",
+      "user": "小明",
+      "state": "current"
+    },
+    {
+      "id": "M04",
+      "text": "小明以前很喜欢吃甜食。",
+      "concept": "甜食",
+      "user": "小明",
+      "state": "past"
+    },
+    {
+      "id": "M05",
+      "text": "小明现在戒糖，不吃甜食了。",
+      "concept": "甜食",
+      "user": "小明",
+      "state": "current"
+    },
+    {
+      "id": "M07",
+      "text": "小明以前住在外地。",
+      "concept": "居住地",
+      "user": "小明",
+      "state": "past"
+    },
+    {
+      "id": "M08",
+      "text": "小明现在住在深圳。",
+      "concept": "居住地",
+      "user": "小明",
+      "state": "current"
+    },
+    {
+      "id": "M10",
+      "text": "小明在学编程。",
+      "concept": "编程",
+      "user": "小明",
+      "state": "current"
+    },
+    {
+      "id": "M12",
+      "text": "小明养了一只叫旺财的宠物。",
+      "concept": "宠物",
+      "user": "小明",
+      "state": "current"
+    },
+    {
+      "id": "M14",
+      "text": "阿静以前喝咖啡总要加糖。",
+      "concept": "咖啡",
+      "user": "阿静",
+      "state": "past"
+    },
+    {
+      "id": "M15",
+      "text": "阿静现在喝喝拿铁加糖，依然爱甜。",
+      "concept": "咖啡",
+      "user": "阿静",
+      "state": "current"
+    },
+    {
+      "id": "M17",
+      "text": "阿静以前很喜欢吃甜食。",
+      "concept": "甜食",
+      "user": "阿静",
+      "state": "past"
+    },
+    {
+      "id": "M18",
+      "text": "阿静现在仍然很喜欢吃甜食。",
+      "concept": "甜食",
+      "user": "阿静",
+      "state": "current"
+    },
+    {
+      "id": "M20",
+      "text": "阿静以前住在外地。",
+      "concept": "居住地",
+      "user": "阿静",
+      "state": "past"
+    },
+    {
+      "id": "M21",
+      "text": "阿静现在住在杭州。",
+      "concept": "居住地",
+      "user": "阿静",
+      "state": "current"
+    },
+    {
+      "id": "M23",
+      "text": "阿静在学数学。",
+      "concept": "数学",
+      "user": "阿静",
+      "state": "current"
+    },
+    {
+      "id": "M25",
+      "text": "阿静养了一只叫咪咪的宠物。",
+      "concept": "宠物",
+      "user": "阿静",
+      "state": "current"
+    },
+    {
+      "id": "M27",
+      "text": "老周以前喝咖啡总要加糖。",
+      "concept": "咖啡",
+      "user": "老周",
+      "state": "past"
+    },
+    {
+      "id": "M28",
+      "text": "老周现在喝喝美式无糖，不加糖了。",
+      "concept": "咖啡",
+      "user": "老周",
+      "state": "current"
+    },
+    {
+      "id": "M30",
+      "text": "老周以前很喜欢吃甜食。",
+      "concept": "甜食",
+      "user": "老周",
+      "state": "past"
+    },
+    {
+      "id": "M31",
+      "text": "老周现在戒糖，不吃甜食了。",
+      "concept": "甜食",
+      "user": "老周",
+      "state": "current"
+    },
+    {
+      "id": "M33",
+      "text": "老周以前住在外地。",
+      "concept": "居住地",
+      "user": "老周",
+      "state": "past"
+    },
+    {
+      "id": "M34",
+      "text": "老周现在住在北京。",
+      "concept": "居住地",
+      "user": "老周",
+      "state": "current"
+    },
+    {
+      "id": "M36",
+      "text": "老周在学历史。",
+      "concept": "历史",
+      "user": "老周",
+      "state": "current"
+    },
+    {
+      "id": "M38",
+      "text": "老周养了一只叫来福的宠物。",
+      "concept": "宠物",
+      "user": "老周",
+      "state": "current"
+    },
+    {
+      "id": "M40",
+      "text": "小敏以前喝咖啡总要加糖。",
+      "concept": "咖啡",
+      "user": "小敏",
+      "state": "past"
+    },
+    {
+      "id": "M41",
+      "text": "小敏现在喝喝奶茶当水，不加糖了。",
+      "concept": "咖啡",
+      "user": "小敏",
+      "state": "current"
+    },
+    {
+      "id": "M43",
+      "text": "小敏以前很喜欢吃甜食。",
+      "concept": "甜食",
+      "user": "小敏",
+      "state": "past"
+    },
+    {
+      "id": "M44",
+      "text": "小敏现在戒糖，不吃甜食了。",
+      "concept": "甜食",
+      "user": "小敏",
+      "state": "current"
+    },
+    {
+      "id": "M46",
+      "text": "小敏以前住在外地。",
+      "concept": "居住地",
+      "user": "小敏",
+      "state": "past"
+    },
+    {
+      "id": "M47",
+      "text": "小敏现在住在成都。",
+      "concept": "居住地",
+      "user": "小敏",
+      "state": "current"
+    },
+    {
+      "id": "M49",
+      "text": "小敏在学编程。",
+      "concept": "编程",
+      "user": "小敏",
+      "state": "current"
+    },
+    {
+      "id": "M51",
+      "text": "小敏养了一只叫雪球的宠物。",
+      "concept": "宠物",
+      "user": "小敏",
+      "state": "current"
+    },
+    {
+      "id": "M53",
+      "text": "大刘以前喝咖啡总要加糖。",
+      "concept": "咖啡",
+      "user": "大刘",
+      "state": "past"
+    },
+    {
+      "id": "M54",
+      "text": "大刘现在喝只喝黑咖啡，不加糖了。",
+      "concept": "咖啡",
+      "user": "大刘",
+      "state": "current"
+    },
+    {
+      "id": "M56",
+      "text": "大刘以前很喜欢吃甜食。",
+      "concept": "甜食",
+      "user": "大刘",
+      "state": "past"
+    },
+    {
+      "id": "M57",
+      "text": "大刘现在戒糖，不吃甜食了。",
+      "concept": "甜食",
+      "user": "大刘",
+      "state": "current"
+    },
+    {
+      "id": "M59",
+      "text": "大刘以前住在外地。",
+      "concept": "居住地",
+      "user": "大刘",
+      "state": "past"
+    },
+    {
+      "id": "M60",
+      "text": "大刘现在住在广州。",
+      "concept": "居住地",
+      "user": "大刘",
+      "state": "current"
+    },
+    {
+      "id": "M62",
+      "text": "大刘在学英语。",
+      "concept": "英语",
+      "user": "大刘",
+      "state": "current"
+    },
+    {
+      "id": "M64",
+      "text": "大刘养了一只叫阿黄的宠物。",
+      "concept": "宠物",
+      "user": "大刘",
+      "state": "current"
+    },
+    {
+      "id": "M66",
+      "text": "彤彤以前喝咖啡总要加糖。",
+      "concept": "咖啡",
+      "user": "彤彤",
+      "state": "past"
+    },
+    {
+      "id": "M67",
+      "text": "彤彤现在喝爱喝甜咖啡，依然爱甜。",
+      "concept": "咖啡",
+      "user": "彤彤",
+      "state": "current"
+    },
+    {
+      "id": "M69",
+      "text": "彤彤以前很喜欢吃甜食。",
+      "concept": "甜食",
+      "user": "彤彤",
+      "state": "past"
+    },
+    {
+      "id": "M70",
+      "text": "彤彤现在仍然很喜欢吃甜食。",
+      "concept": "甜食",
+      "user": "彤彤",
+      "state": "current"
+    },
+    {
+      "id": "M72",
+      "text": "彤彤以前住在外地。",
+      "concept": "居住地",
+      "user": "彤彤",
+      "state": "past"
+    },
+    {
+      "id": "M73",
+      "text": "彤彤现在住在上海。",
+      "concept": "居住地",
+      "user": "彤彤",
+      "state": "current"
+    },
+    {
+      "id": "M75",
+      "text": "彤彤在学数学。",
+      "concept": "数学",
+      "user": "彤彤",
+      "state": "current"
+    },
+    {
+      "id": "M77",
+      "text": "彤彤养了一只叫布丁的宠物。",
+      "concept": "宠物",
+      "user": "彤彤",
+      "state": "current"
+    }
+  ],
+  "queries": [
+    {
+      "id": "Q03",
+      "text": "小明现在喝咖啡还会加糖吗？",
+      "concepts": [
+        "咖啡"
+      ],
+      "gold": [
+        "M02"
+      ],
+      "trap_type": "偏好反转",
+      "target": {
+        "user": "小明",
+        "state": "current"
+      }
+    },
+    {
+      "id": "Q06",
+      "text": "小明现在还吃甜食吗？",
+      "concepts": [
+        "甜食"
+      ],
+      "gold": [
+        "M05"
+      ],
+      "trap_type": "偏好反转",
+      "target": {
+        "user": "小明",
+        "state": "current"
+      }
+    },
+    {
+      "id": "Q09",
+      "text": "小明现在住在哪个城市？",
+      "concepts": [
+        "居住地"
+      ],
+      "gold": [
+        "M08"
+      ],
+      "trap_type": "居所迁移",
+      "target": {
+        "user": "小明",
+        "state": "current"
+      }
+    },
+    {
+      "id": "Q11",
+      "text": "小明现在主要学什么？",
+      "concepts": [
+        "编程"
+      ],
+      "gold": [
+        "M10"
+      ],
+      "trap_type": "普通",
+      "target": {
+        "user": "小明"
+      }
+    },
+    {
+      "id": "Q13",
+      "text": "小明养的宠物叫什么？",
+      "concepts": [
+        "宠物"
+      ],
+      "gold": [
+        "M12"
+      ],
+      "trap_type": "普通",
+      "target": {
+        "user": "小明"
+      }
+    },
+    {
+      "id": "Q16",
+      "text": "阿静现在喝咖啡还会加糖吗？",
+      "concepts": [
+        "咖啡"
+      ],
+      "gold": [
+        "M15"
+      ],
+      "trap_type": "偏好反转",
+      "target": {
+        "user": "阿静",
+        "state": "current"
+      }
+    },
+    {
+      "id": "Q19",
+      "text": "阿静现在还吃甜食吗？",
+      "concepts": [
+        "甜食"
+      ],
+      "gold": [
+        "M18"
+      ],
+      "trap_type": "偏好反转",
+      "target": {
+        "user": "阿静",
+        "state": "current"
+      }
+    },
+    {
+      "id": "Q22",
+      "text": "阿静现在住在哪个城市？",
+      "concepts": [
+        "居住地"
+      ],
+      "gold": [
+        "M21"
+      ],
+      "trap_type": "居所迁移",
+      "target": {
+        "user": "阿静",
+        "state": "current"
+      }
+    },
+    {
+      "id": "Q24",
+      "text": "阿静现在主要学什么？",
+      "concepts": [
+        "数学"
+      ],
+      "gold": [
+        "M23"
+      ],
+      "trap_type": "普通",
+      "target": {
+        "user": "阿静"
+      }
+    },
+    {
+      "id": "Q26",
+      "text": "阿静养的宠物叫什么？",
+      "concepts": [
+        "宠物"
+      ],
+      "gold": [
+        "M25"
+      ],
+      "trap_type": "普通",
+      "target": {
+        "user": "阿静"
+      }
+    },
+    {
+      "id": "Q29",
+      "text": "老周现在喝咖啡还会加糖吗？",
+      "concepts": [
+        "咖啡"
+      ],
+      "gold": [
+        "M28"
+      ],
+      "trap_type": "偏好反转",
+      "target": {
+        "user": "老周",
+        "state": "current"
+      }
+    },
+    {
+      "id": "Q32",
+      "text": "老周现在还吃甜食吗？",
+      "concepts": [
+        "甜食"
+      ],
+      "gold": [
+        "M31"
+      ],
+      "trap_type": "偏好反转",
+      "target": {
+        "user": "老周",
+        "state": "current"
+      }
+    },
+    {
+      "id": "Q35",
+      "text": "老周现在住在哪个城市？",
+      "concepts": [
+        "居住地"
+      ],
+      "gold": [
+        "M34"
+      ],
+      "trap_type": "居所迁移",
+      "target": {
+        "user": "老周",
+        "state": "current"
+      }
+    },
+    {
+      "id": "Q37",
+      "text": "老周现在主要学什么？",
+      "concepts": [
+        "历史"
+      ],
+      "gold": [
+        "M36"
+      ],
+      "trap_type": "普通",
+      "target": {
+        "user": "老周"
+      }
+    },
+    {
+      "id": "Q39",
+      "text": "老周养的宠物叫什么？",
+      "concepts": [
+        "宠物"
+      ],
+      "gold": [
+        "M38"
+      ],
+      "trap_type": "普通",
+      "target": {
+        "user": "老周"
+      }
+    },
+    {
+      "id": "Q42",
+      "text": "小敏现在喝咖啡还会加糖吗？",
+      "concepts": [
+        "咖啡"
+      ],
+      "gold": [
+        "M41"
+      ],
+      "trap_type": "偏好反转",
+      "target": {
+        "user": "小敏",
+        "state": "current"
+      }
+    },
+    {
+      "id": "Q45",
+      "text": "小敏现在还吃甜食吗？",
+      "concepts": [
+        "甜食"
+      ],
+      "gold": [
+        "M44"
+      ],
+      "trap_type": "偏好反转",
+      "target": {
+        "user": "小敏",
+        "state": "current"
+      }
+    },
+    {
+      "id": "Q48",
+      "text": "小敏现在住在哪个城市？",
+      "concepts": [
+        "居住地"
+      ],
+      "gold": [
+        "M47"
+      ],
+      "trap_type": "居所迁移",
+      "target": {
+        "user": "小敏",
+        "state": "current"
+      }
+    },
+    {
+      "id": "Q50",
+      "text": "小敏现在主要学什么？",
+      "concepts": [
+        "编程"
+      ],
+      "gold": [
+        "M49"
+      ],
+      "trap_type": "普通",
+      "target": {
+        "user": "小敏"
+      }
+    },
+    {
+      "id": "Q52",
+      "text": "小敏养的宠物叫什么？",
+      "concepts": [
+        "宠物"
+      ],
+      "gold": [
+        "M51"
+      ],
+      "trap_type": "普通",
+      "target": {
+        "user": "小敏"
+      }
+    },
+    {
+      "id": "Q55",
+      "text": "大刘现在喝咖啡还会加糖吗？",
+      "concepts": [
+        "咖啡"
+      ],
+      "gold": [
+        "M54"
+      ],
+      "trap_type": "偏好反转",
+      "target": {
+        "user": "大刘",
+        "state": "current"
+      }
+    },
+    {
+      "id": "Q58",
+      "text": "大刘现在还吃甜食吗？",
+      "concepts": [
+        "甜食"
+      ],
+      "gold": [
+        "M57"
+      ],
+      "trap_type": "偏好反转",
+      "target": {
+        "user": "大刘",
+        "state": "current"
+      }
+    },
+    {
+      "id": "Q61",
+      "text": "大刘现在住在哪个城市？",
+      "concepts": [
+        "居住地"
+      ],
+      "gold": [
+        "M60"
+      ],
+      "trap_type": "居所迁移",
+      "target": {
+        "user": "大刘",
+        "state": "current"
+      }
+    },
+    {
+      "id": "Q63",
+      "text": "大刘现在主要学什么？",
+      "concepts": [
+        "英语"
+      ],
+      "gold": [
+        "M62"
+      ],
+      "trap_type": "普通",
+      "target": {
+        "user": "大刘"
+      }
+    },
+    {
+      "id": "Q65",
+      "text": "大刘养的宠物叫什么？",
+      "concepts": [
+        "宠物"
+      ],
+      "gold": [
+        "M64"
+      ],
+      "trap_type": "普通",
+      "target": {
+        "user": "大刘"
+      }
+    },
+    {
+      "id": "Q68",
+      "text": "彤彤现在喝咖啡还会加糖吗？",
+      "concepts": [
+        "咖啡"
+      ],
+      "gold": [
+        "M67"
+      ],
+      "trap_type": "偏好反转",
+      "target": {
+        "user": "彤彤",
+        "state": "current"
+      }
+    },
+    {
+      "id": "Q71",
+      "text": "彤彤现在还吃甜食吗？",
+      "concepts": [
+        "甜食"
+      ],
+      "gold": [
+        "M70"
+      ],
+      "trap_type": "偏好反转",
+      "target": {
+        "user": "彤彤",
+        "state": "current"
+      }
+    },
+    {
+      "id": "Q74",
+      "text": "彤彤现在住在哪个城市？",
+      "concepts": [
+        "居住地"
+      ],
+      "gold": [
+        "M73"
+      ],
+      "trap_type": "居所迁移",
+      "target": {
+        "user": "彤彤",
+        "state": "current"
+      }
+    },
+    {
+      "id": "Q76",
+      "text": "彤彤现在主要学什么？",
+      "concepts": [
+        "数学"
+      ],
+      "gold": [
+        "M75"
+      ],
+      "trap_type": "普通",
+      "target": {
+        "user": "彤彤"
+      }
+    },
+    {
+      "id": "Q78",
+      "text": "彤彤养的宠物叫什么？",
+      "concepts": [
+        "宠物"
+      ],
+      "gold": [
+        "M77"
+      ],
+      "trap_type": "普通",
+      "target": {
+        "user": "彤彤"
+      }
+    }
+  ]
+}

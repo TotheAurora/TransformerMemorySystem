@@ -1,0 +1,357 @@
+{
+  "corpus": "corpus_multi",
+  "rows": [
+    {
+      "query": "Q03",
+      "trap": "偏好反转",
+      "target": {
+        "user": "小明",
+        "state": "current"
+      },
+      "pure_top1": 0,
+      "state_top1": 1,
+      "cand": 12,
+      "state_gold_rank": 1
+    },
+    {
+      "query": "Q06",
+      "trap": "偏好反转",
+      "target": {
+        "user": "小明",
+        "state": "current"
+      },
+      "pure_top1": 0,
+      "state_top1": 1,
+      "cand": 12,
+      "state_gold_rank": 1
+    },
+    {
+      "query": "Q09",
+      "trap": "居所迁移",
+      "target": {
+        "user": "小明",
+        "state": "current"
+      },
+      "pure_top1": 1,
+      "state_top1": 1,
+      "cand": 12,
+      "state_gold_rank": 1
+    },
+    {
+      "query": "Q11",
+      "trap": "普通",
+      "target": {
+        "user": "小明"
+      },
+      "pure_top1": 1,
+      "state_top1": 1,
+      "cand": 2,
+      "state_gold_rank": 1
+    },
+    {
+      "query": "Q13",
+      "trap": "普通",
+      "target": {
+        "user": "小明"
+      },
+      "pure_top1": 1,
+      "state_top1": 1,
+      "cand": 6,
+      "state_gold_rank": 1
+    },
+    {
+      "query": "Q16",
+      "trap": "偏好反转",
+      "target": {
+        "user": "阿静",
+        "state": "current"
+      },
+      "pure_top1": 0,
+      "state_top1": 1,
+      "cand": 12,
+      "state_gold_rank": 1
+    },
+    {
+      "query": "Q19",
+      "trap": "偏好反转",
+      "target": {
+        "user": "阿静",
+        "state": "current"
+      },
+      "pure_top1": 1,
+      "state_top1": 1,
+      "cand": 12,
+      "state_gold_rank": 1
+    },
+    {
+      "query": "Q22",
+      "trap": "居所迁移",
+      "target": {
+        "user": "阿静",
+        "state": "current"
+      },
+      "pure_top1": 1,
+      "state_top1": 1,
+      "cand": 12,
+      "state_gold_rank": 1
+    },
+    {
+      "query": "Q24",
+      "trap": "普通",
+      "target": {
+        "user": "阿静"
+      },
+      "pure_top1": 1,
+      "state_top1": 1,
+      "cand": 2,
+      "state_gold_rank": 1
+    },
+    {
+      "query": "Q26",
+      "trap": "普通",
+      "target": {
+        "user": "阿静"
+      },
+      "pure_top1": 1,
+      "state_top1": 1,
+      "cand": 6,
+      "state_gold_rank": 1
+    },
+    {
+      "query": "Q29",
+      "trap": "偏好反转",
+      "target": {
+        "user": "老周",
+        "state": "current"
+      },
+      "pure_top1": 0,
+      "state_top1": 1,
+      "cand": 12,
+      "state_gold_rank": 1
+    },
+    {
+      "query": "Q32",
+      "trap": "偏好反转",
+      "target": {
+        "user": "老周",
+        "state": "current"
+      },
+      "pure_top1": 0,
+      "state_top1": 1,
+      "cand": 12,
+      "state_gold_rank": 1
+    },
+    {
+      "query": "Q35",
+      "trap": "居所迁移",
+      "target": {
+        "user": "老周",
+        "state": "current"
+      },
+      "pure_top1": 1,
+      "state_top1": 1,
+      "cand": 12,
+      "state_gold_rank": 1
+    },
+    {
+      "query": "Q37",
+      "trap": "普通",
+      "target": {
+        "user": "老周"
+      },
+      "pure_top1": 1,
+      "state_top1": 1,
+      "cand": 1,
+      "state_gold_rank": 1
+    },
+    {
+      "query": "Q39",
+      "trap": "普通",
+      "target": {
+        "user": "老周"
+      },
+      "pure_top1": 1,
+      "state_top1": 1,
+      "cand": 6,
+      "state_gold_rank": 1
+    },
+    {
+      "query": "Q42",
+      "trap": "偏好反转",
+      "target": {
+        "user": "小敏",
+        "state": "current"
+      },
+      "pure_top1": 0,
+      "state_top1": 1,
+      "cand": 12,
+      "state_gold_rank": 1
+    },
+    {
+      "query": "Q45",
+      "trap": "偏好反转",
+      "target": {
+        "user": "小敏",
+        "state": "current"
+      },
+      "pure_top1": 0,
+      "state_top1": 1,
+      "cand": 12,
+      "state_gold_rank": 1
+    },
+    {
+      "query": "Q48",
+      "trap": "居所迁移",
+      "target": {
+        "user": "小敏",
+        "state": "current"
+      },
+      "pure_top1": 1,
+      "state_top1": 1,
+      "cand": 12,
+      "state_gold_rank": 1
+    },
+    {
+      "query": "Q50",
+      "trap": "普通",
+      "target": {
+        "user": "小敏"
+      },
+      "pure_top1": 1,
+      "state_top1": 1,
+      "cand": 2,
+      "state_gold_rank": 1
+    },
+    {
+      "query": "Q52",
+      "trap": "普通",
+      "target": {
+        "user": "小敏"
+      },
+      "pure_top1": 1,
+      "state_top1": 1,
+      "cand": 6,
+      "state_gold_rank": 1
+    },
+    {
+      "query": "Q55",
+      "trap": "偏好反转",
+      "target": {
+        "user": "大刘",
+        "state": "current"
+      },
+      "pure_top1": 0,
+      "state_top1": 1,
+      "cand": 12,
+      "state_gold_rank": 1
+    },
+    {
+      "query": "Q58",
+      "trap": "偏好反转",
+      "target": {
+        "user": "大刘",
+        "state": "current"
+      },
+      "pure_top1": 0,
+      "state_top1": 1,
+      "cand": 12,
+      "state_gold_rank": 1
+    },
+    {
+      "query": "Q61",
+      "trap": "居所迁移",
+      "target": {
+        "user": "大刘",
+        "state": "current"
+      },
+      "pure_top1": 0,
+      "state_top1": 1,
+      "cand": 12,
+      "state_gold_rank": 1
+    },
+    {
+      "query": "Q63",
+      "trap": "普通",
+      "target": {
+        "user": "大刘"
+      },
+      "pure_top1": 1,
+      "state_top1": 1,
+      "cand": 1,
+      "state_gold_rank": 1
+    },
+    {
+      "query": "Q65",
+      "trap": "普通",
+      "target": {
+        "user": "大刘"
+      },
+      "pure_top1": 1,
+      "state_top1": 1,
+      "cand": 6,
+      "state_gold_rank": 1
+    },
+    {
+      "query": "Q68",
+      "trap": "偏好反转",
+      "target": {
+        "user": "彤彤",
+        "state": "current"
+      },
+      "pure_top1": 0,
+      "state_top1": 1,
+      "cand": 12,
+      "state_gold_rank": 1
+    },
+    {
+      "query": "Q71",
+      "trap": "偏好反转",
+      "target": {
+        "user": "彤彤",
+        "state": "current"
+      },
+      "pure_top1": 1,
+      "state_top1": 1,
+      "cand": 12,
+      "state_gold_rank": 1
+    },
+    {
+      "query": "Q74",
+      "trap": "居所迁移",
+      "target": {
+        "user": "彤彤",
+        "state": "current"
+      },
+      "pure_top1": 1,
+      "state_top1": 1,
+      "cand": 12,
+      "state_gold_rank": 1
+    },
+    {
+      "query": "Q76",
+      "trap": "普通",
+      "target": {
+        "user": "彤彤"
+      },
+      "pure_top1": 1,
+      "state_top1": 1,
+      "cand": 2,
+      "state_gold_rank": 1
+    },
+    {
+      "query": "Q78",
+      "trap": "普通",
+      "target": {
+        "user": "彤彤"
+      },
+      "pure_top1": 1,
+      "state_top1": 1,
+      "cand": 6,
+      "state_gold_rank": 1
+    }
+  ],
+  "pure_recall_top1": 0.633,
+  "state_recall_top1": 1.0,
+  "pure_trap_recall_top1": 0.389,
+  "state_trap_recall_top1": 1.0
+}

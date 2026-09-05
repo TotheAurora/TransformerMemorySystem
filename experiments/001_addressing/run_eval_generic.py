@@ -1,10 +1,10 @@
 # -*- coding: utf-8 -*-
-"""通用寻址评估（M2 纯向量 / M3 概念+EMO 状态主体）—— 支持任意语料。
+"""通用寻址评估（M2 纯向量 / M3+ 概念 + EMO 元数据(state/subject/user) 优先）。
 
 用法：uv run python experiments/001_addressing/run_eval_generic.py <语料.json>
-语料需带元数据：memory.state(current/past)、memory.subject、query.target。
+语料带元数据：memory.state(current/past)、memory.subject、memory.user、query.target。
 
-产出：pure recall@1（纯向量）vs state recall@1（概念定位 + EMO 元数据优先）。
+产出：pure recall@1 vs state recall@1（概念定位后按 target 的 state/subject/user 约束排序）。
 """
 from __future__ import annotations
 
@@ -52,14 +52,14 @@ def main() -> None:
     queries = corpus["queries"]
     mem_ids = [m["id"] for m in mems]
 
-    # EMO 元数据（读语料自带；缺失则默认当前/我）
-    def st(mid):
+    def meta(mid):
         for m in mems:
             if m["id"] == mid:
-                return m.get("state", "current"), m.get("subject", "我")
-        return "current", "我"
-    cm, pc = build_indices(corpus)
+                return (m.get("state", "current"), m.get("subject", "我"),
+                        m.get("user", "我"))
+        return "current", "我", "我"
 
+    cm, pc = build_indices(corpus)
     backend = EmbeddingBackend()
     all_texts = [m["text"] for m in mems] + [q["text"] for q in queries]
     V = backend.normalize(backend.encode(all_texts))
@@ -77,12 +77,14 @@ def main() -> None:
         target = q.get("target", {})
 
         def _key(mid):
-            state, subject = st(mid)
+            state, subject, user = meta(mid)
             cons = []
             if target.get("state"):
                 cons.append(0 if state == target["state"] else 1)
             if target.get("subject"):
                 cons.append(0 if subject == target["subject"] else 1)
+            if target.get("user"):
+                cons.append(0 if user == target["user"] else 1)
             return (*cons, -float(sims[id2i[mid]]))
 
         ordered = sorted(cand, key=_key)
@@ -97,7 +99,6 @@ def main() -> None:
     n = len(rows)
     pure_r1 = round(sum(r["pure_top1"] for r in rows) / n, 3)
     state_r1 = round(sum(r["state_top1"] for r in rows) / n, 3)
-    # 只看陷阱类
     trap_keys = {"居所迁移", "偏好反转", "主体区分", "一词多义"}
     trap = [r for r in rows if r["trap"] in trap_keys]
     pure_trap = round(sum(r["pure_top1"] for r in trap) / len(trap), 3) if trap else None
@@ -111,11 +112,9 @@ def main() -> None:
         ensure_ascii=False, indent=2), encoding="utf-8")
 
     print(f"语料: {corpus_path.stem}   记忆={len(mems)}  query={n}\n")
-    print(f"{'query':<6}{'trap':<6}{'target':<16}{'纯向量@1':<9}{'EMO状态@1'}")
     for r in rows:
-        print(f"{r['query']:<6}{r['trap']:<6}{str(r['target']):<16}"
-              f"{'是' if r['pure_top1'] else '否':<9}"
-              f"{'是' if r['state_top1'] else '否'}")
+        print(f"{r['query']} [{r['trap']:<4}] target={str(r['target']):<28} "
+              f"纯向量@1={'是' if r['pure_top1'] else '否'}  EMO状态@1={'是' if r['state_top1'] else '否'}")
     print("\n==== 聚合 ====")
     print(f"全部  纯向量 recall@1 = {pure_r1}   |   +EMO状态 = {state_r1}")
     if trap:
