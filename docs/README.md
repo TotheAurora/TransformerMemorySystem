@@ -54,7 +54,7 @@
 ### sessions/（倒序读最新）
 - `session_2026-09-05_memoryunit_y_正文记录.md` — **最新**：Memory Unit 讨论 + Y/Qwen + 环境
 - `session_2026-09-05_lab_build_正文记录.md` / `_readable.md` / `_raw.jsonl` — 从零搭实验 M0–M5
-  > lab_build 的 `_readable`/`_raw` 齐全；**memoryunit_y 仅 `_正文记录.md`，缺 `_readable.md`/`_raw.jsonl`**（待宿主导出）
+- `session_2026-09-05_memoryunit_y_正文记录.md` / `_readable.md` / `_raw.jsonl` — Memory Unit + Y/Qwen（**三件套已齐**）
 
 ### spec/
 - `memory_unit_spec.md` — Memory Unit 定稿草案(v0.1, 含 §5 待拍点)
