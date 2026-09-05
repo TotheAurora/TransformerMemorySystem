@@ -1,0 +1,1189 @@
+{
+  "meta": {
+    "name": "corpus_scale_personal",
+    "seed": 7,
+    "desc": "M5 personal 参数化：20轨道 + 60干扰"
+  },
+  "concepts": [
+    {
+      "name": "生活",
+      "parent": null
+    },
+    {
+      "name": "学业",
+      "parent": null
+    },
+    {
+      "name": "运动",
+      "parent": null
+    },
+    {
+      "name": "科技",
+      "parent": null
+    },
+    {
+      "name": "甜食",
+      "parent": "生活"
+    },
+    {
+      "name": "咖啡",
+      "parent": "生活"
+    },
+    {
+      "name": "辣",
+      "parent": "生活"
+    },
+    {
+      "name": "作息",
+      "parent": "生活"
+    },
+    {
+      "name": "跑步",
+      "parent": "生活"
+    },
+    {
+      "name": "纸质书",
+      "parent": "生活"
+    },
+    {
+      "name": "碳酸饮料",
+      "parent": "生活"
+    },
+    {
+      "name": "油炸",
+      "parent": "生活"
+    },
+    {
+      "name": "短视频",
+      "parent": "生活"
+    },
+    {
+      "name": "奶茶",
+      "parent": "生活"
+    },
+    {
+      "name": "外卖",
+      "parent": "生活"
+    },
+    {
+      "name": "游戏",
+      "parent": "生活"
+    },
+    {
+      "name": "养花",
+      "parent": "生活"
+    },
+    {
+      "name": "学吉他",
+      "parent": "生活"
+    },
+    {
+      "name": "养宠物",
+      "parent": "生活"
+    },
+    {
+      "name": "近视眼镜",
+      "parent": "生活"
+    },
+    {
+      "name": "早起",
+      "parent": "生活"
+    },
+    {
+      "name": "短视频平台",
+      "parent": "生活"
+    },
+    {
+      "name": "运动球类",
+      "parent": "生活"
+    },
+    {
+      "name": "学习场所",
+      "parent": "生活"
+    }
+  ],
+  "memories": [
+    {
+      "id": "M001",
+      "text": "我以前很喜欢吃甜食。",
+      "concept": "甜食",
+      "state": "past",
+      "subject": "我",
+      "t": 1
+    },
+    {
+      "id": "M002",
+      "text": "我现在戒糖，不碰甜食了。",
+      "concept": "甜食",
+      "state": "current",
+      "subject": "我",
+      "t": 2
+    },
+    {
+      "id": "M003",
+      "text": "我以前喝咖啡总要加糖。",
+      "concept": "咖啡",
+      "state": "past",
+      "subject": "我",
+      "t": 3
+    },
+    {
+      "id": "M004",
+      "text": "我现在喝咖啡改喝无糖美式了。",
+      "concept": "咖啡",
+      "state": "current",
+      "subject": "我",
+      "t": 4
+    },
+    {
+      "id": "M005",
+      "text": "我以前无辣不欢。",
+      "concept": "辣",
+      "state": "past",
+      "subject": "我",
+      "t": 5
+    },
+    {
+      "id": "M006",
+      "text": "我胃不太好，现在戒辣了。",
+      "concept": "辣",
+      "state": "current",
+      "subject": "我",
+      "t": 6
+    },
+    {
+      "id": "M007",
+      "text": "我以前总熬夜到凌晨。",
+      "concept": "作息",
+      "state": "past",
+      "subject": "我",
+      "t": 7
+    },
+    {
+      "id": "M008",
+      "text": "我现在改成早睡了。",
+      "concept": "作息",
+      "state": "current",
+      "subject": "我",
+      "t": 8
+    },
+    {
+      "id": "M009",
+      "text": "我以前坚持天天跑步。",
+      "concept": "跑步",
+      "state": "past",
+      "subject": "我",
+      "t": 9
+    },
+    {
+      "id": "M010",
+      "text": "我膝盖不好，现在改成游泳了。",
+      "concept": "跑步",
+      "state": "current",
+      "subject": "我",
+      "t": 10
+    },
+    {
+      "id": "M011",
+      "text": "我以前只看纸质书。",
+      "concept": "纸质书",
+      "state": "past",
+      "subject": "我",
+      "t": 11
+    },
+    {
+      "id": "M012",
+      "text": "我最近都改用电子书了。",
+      "concept": "纸质书",
+      "state": "current",
+      "subject": "我",
+      "t": 12
+    },
+    {
+      "id": "M013",
+      "text": "我以前爱喝碳酸饮料。",
+      "concept": "碳酸饮料",
+      "state": "past",
+      "subject": "我",
+      "t": 13
+    },
+    {
+      "id": "M014",
+      "text": "我现在改喝白开水了。",
+      "concept": "碳酸饮料",
+      "state": "current",
+      "subject": "我",
+      "t": 14
+    },
+    {
+      "id": "M015",
+      "text": "我以前喜欢吃油炸食品。",
+      "concept": "油炸",
+      "state": "past",
+      "subject": "我",
+      "t": 15
+    },
+    {
+      "id": "M016",
+      "text": "我在减肥，现在不吃油炸了。",
+      "concept": "油炸",
+      "state": "current",
+      "subject": "我",
+      "t": 16
+    },
+    {
+      "id": "M017",
+      "text": "我以前一刷短视频就停不下来。",
+      "concept": "短视频",
+      "state": "past",
+      "subject": "我",
+      "t": 17
+    },
+    {
+      "id": "M018",
+      "text": "我在备考，现在戒了短视频。",
+      "concept": "短视频",
+      "state": "current",
+      "subject": "我",
+      "t": 18
+    },
+    {
+      "id": "M019",
+      "text": "我以前一周要喝好几杯奶茶。",
+      "concept": "奶茶",
+      "state": "past",
+      "subject": "我",
+      "t": 19
+    },
+    {
+      "id": "M020",
+      "text": "我现在戒奶茶了。",
+      "concept": "奶茶",
+      "state": "current",
+      "subject": "我",
+      "t": 20
+    },
+    {
+      "id": "M021",
+      "text": "我以前顿顿点外卖。",
+      "concept": "外卖",
+      "state": "past",
+      "subject": "我",
+      "t": 21
+    },
+    {
+      "id": "M022",
+      "text": "我现在开始自己做饭了。",
+      "concept": "外卖",
+      "state": "current",
+      "subject": "我",
+      "t": 22
+    },
+    {
+      "id": "M023",
+      "text": "我以前天天打网游。",
+      "concept": "游戏",
+      "state": "past",
+      "subject": "我",
+      "t": 23
+    },
+    {
+      "id": "M024",
+      "text": "我高三了，现在不玩游戏了。",
+      "concept": "游戏",
+      "state": "current",
+      "subject": "我",
+      "t": 24
+    },
+    {
+      "id": "M025",
+      "text": "我以前没养过花。",
+      "concept": "养花",
+      "state": "past",
+      "subject": "我",
+      "t": 25
+    },
+    {
+      "id": "M026",
+      "text": "我最近开始养多肉了。",
+      "concept": "养花",
+      "state": "current",
+      "subject": "我",
+      "t": 26
+    },
+    {
+      "id": "M027",
+      "text": "我以前想学吉他但没学。",
+      "concept": "学吉他",
+      "state": "past",
+      "subject": "我",
+      "t": 27
+    },
+    {
+      "id": "M028",
+      "text": "我最近报班在学吉他了。",
+      "concept": "学吉他",
+      "state": "current",
+      "subject": "我",
+      "t": 28
+    },
+    {
+      "id": "M029",
+      "text": "我以前觉得养宠物麻烦。",
+      "concept": "养宠物",
+      "state": "past",
+      "subject": "我",
+      "t": 29
+    },
+    {
+      "id": "M030",
+      "text": "我现在养了一只猫。",
+      "concept": "养宠物",
+      "state": "current",
+      "subject": "我",
+      "t": 30
+    },
+    {
+      "id": "M031",
+      "text": "我以前戴眼镜。",
+      "concept": "近视眼镜",
+      "state": "past",
+      "subject": "我",
+      "t": 31
+    },
+    {
+      "id": "M032",
+      "text": "我去年做了手术，现在不戴了。",
+      "concept": "近视眼镜",
+      "state": "current",
+      "subject": "我",
+      "t": 32
+    },
+    {
+      "id": "M033",
+      "text": "我以前睡懒觉。",
+      "concept": "早起",
+      "state": "past",
+      "subject": "我",
+      "t": 33
+    },
+    {
+      "id": "M034",
+      "text": "我现在每天六点起床晨跑。",
+      "concept": "早起",
+      "state": "current",
+      "subject": "我",
+      "t": 34
+    },
+    {
+      "id": "M035",
+      "text": "我以前看某个平台。",
+      "concept": "短视频平台",
+      "state": "past",
+      "subject": "我",
+      "t": 35
+    },
+    {
+      "id": "M036",
+      "text": "我现在改用另一个平台了。",
+      "concept": "短视频平台",
+      "state": "current",
+      "subject": "我",
+      "t": 36
+    },
+    {
+      "id": "M037",
+      "text": "我以前打篮球。",
+      "concept": "运动球类",
+      "state": "past",
+      "subject": "我",
+      "t": 37
+    },
+    {
+      "id": "M038",
+      "text": "我现在改打羽毛球了。",
+      "concept": "运动球类",
+      "state": "current",
+      "subject": "我",
+      "t": 38
+    },
+    {
+      "id": "M039",
+      "text": "我以前在图书馆自习。",
+      "concept": "学习场所",
+      "state": "past",
+      "subject": "我",
+      "t": 39
+    },
+    {
+      "id": "M040",
+      "text": "我现在在家网课自学。",
+      "concept": "学习场所",
+      "state": "current",
+      "subject": "我",
+      "t": 40
+    },
+    {
+      "id": "M041",
+      "text": "我去年去西藏旅游过。",
+      "concept": "生活",
+      "state": "current",
+      "subject": "爸爸",
+      "t": 41
+    },
+    {
+      "id": "M042",
+      "text": "我早餐喜欢吃包子。",
+      "concept": "运动",
+      "state": "current",
+      "subject": "弟弟",
+      "t": 42
+    },
+    {
+      "id": "M043",
+      "text": "我奶奶做红烧肉特别好吃。",
+      "concept": "学业",
+      "state": "current",
+      "subject": "我",
+      "t": 43
+    },
+    {
+      "id": "M044",
+      "text": "我养了一只叫小白的猫。",
+      "concept": "科技",
+      "state": "current",
+      "subject": "我",
+      "t": 44
+    },
+    {
+      "id": "M045",
+      "text": "我早餐喜欢吃包子。",
+      "concept": "科技",
+      "state": "current",
+      "subject": "我",
+      "t": 45
+    },
+    {
+      "id": "M046",
+      "text": "我养了一只叫小白的猫。",
+      "concept": "学业",
+      "state": "current",
+      "subject": "弟弟",
+      "t": 46
+    },
+    {
+      "id": "M047",
+      "text": "我奶奶做红烧肉特别好吃。",
+      "concept": "科技",
+      "state": "current",
+      "subject": "同学",
+      "t": 47
+    },
+    {
+      "id": "M048",
+      "text": "我养了一只叫小白的猫。",
+      "concept": "学业",
+      "state": "current",
+      "subject": "弟弟",
+      "t": 48
+    },
+    {
+      "id": "M049",
+      "text": "我家楼下新开了一家咖啡店。",
+      "concept": "生活",
+      "state": "current",
+      "subject": "我",
+      "t": 49
+    },
+    {
+      "id": "M050",
+      "text": "我奶奶做红烧肉特别好吃。",
+      "concept": "学业",
+      "state": "current",
+      "subject": "我",
+      "t": 50
+    },
+    {
+      "id": "M051",
+      "text": "我在自学 Python 编程。",
+      "concept": "学业",
+      "state": "current",
+      "subject": "我",
+      "t": 51
+    },
+    {
+      "id": "M052",
+      "text": "我这学期报了游泳课。",
+      "concept": "生活",
+      "state": "current",
+      "subject": "我",
+      "t": 52
+    },
+    {
+      "id": "M053",
+      "text": "我奶奶做红烧肉特别好吃。",
+      "concept": "学业",
+      "state": "current",
+      "subject": "我",
+      "t": 53
+    },
+    {
+      "id": "M054",
+      "text": "我喜欢科幻电影。",
+      "concept": "科技",
+      "state": "current",
+      "subject": "我",
+      "t": 54
+    },
+    {
+      "id": "M055",
+      "text": "我去年去西藏旅游过。",
+      "concept": "科技",
+      "state": "current",
+      "subject": "我",
+      "t": 55
+    },
+    {
+      "id": "M056",
+      "text": "我这学期报了游泳课。",
+      "concept": "学业",
+      "state": "current",
+      "subject": "我",
+      "t": 56
+    },
+    {
+      "id": "M057",
+      "text": "我晚上喜欢听播客。",
+      "concept": "运动",
+      "state": "current",
+      "subject": "我",
+      "t": 57
+    },
+    {
+      "id": "M058",
+      "text": "我买了一副新耳机。",
+      "concept": "运动",
+      "state": "current",
+      "subject": "我",
+      "t": 58
+    },
+    {
+      "id": "M059",
+      "text": "我在学做菜，会做番茄炒蛋。",
+      "concept": "生活",
+      "state": "current",
+      "subject": "我",
+      "t": 59
+    },
+    {
+      "id": "M060",
+      "text": "我在自学 Python 编程。",
+      "concept": "学业",
+      "state": "current",
+      "subject": "我",
+      "t": 60
+    },
+    {
+      "id": "M061",
+      "text": "我去年去西藏旅游过。",
+      "concept": "科技",
+      "state": "current",
+      "subject": "我",
+      "t": 61
+    },
+    {
+      "id": "M062",
+      "text": "我周末喜欢去爬山。",
+      "concept": "生活",
+      "state": "current",
+      "subject": "我",
+      "t": 62
+    },
+    {
+      "id": "M063",
+      "text": "我在复习高中物理。",
+      "concept": "运动",
+      "state": "current",
+      "subject": "我",
+      "t": 63
+    },
+    {
+      "id": "M064",
+      "text": "我去年去西藏旅游过。",
+      "concept": "科技",
+      "state": "current",
+      "subject": "我",
+      "t": 64
+    },
+    {
+      "id": "M065",
+      "text": "我奶奶做红烧肉特别好吃。",
+      "concept": "生活",
+      "state": "current",
+      "subject": "我",
+      "t": 65
+    },
+    {
+      "id": "M066",
+      "text": "我早餐喜欢吃包子。",
+      "concept": "生活",
+      "state": "current",
+      "subject": "爸爸",
+      "t": 66
+    },
+    {
+      "id": "M067",
+      "text": "我养了一只叫小白的猫。",
+      "concept": "运动",
+      "state": "current",
+      "subject": "我",
+      "t": 67
+    },
+    {
+      "id": "M068",
+      "text": "我奶奶做红烧肉特别好吃。",
+      "concept": "运动",
+      "state": "current",
+      "subject": "爸爸",
+      "t": 68
+    },
+    {
+      "id": "M069",
+      "text": "我的电脑最近老蓝屏。",
+      "concept": "生活",
+      "state": "current",
+      "subject": "朋友",
+      "t": 69
+    },
+    {
+      "id": "M070",
+      "text": "我在学做菜，会做番茄炒蛋。",
+      "concept": "生活",
+      "state": "current",
+      "subject": "我",
+      "t": 70
+    },
+    {
+      "id": "M071",
+      "text": "我喜欢科幻电影。",
+      "concept": "运动",
+      "state": "current",
+      "subject": "我",
+      "t": 71
+    },
+    {
+      "id": "M072",
+      "text": "我朋友最近在炒股。",
+      "concept": "科技",
+      "state": "current",
+      "subject": "我",
+      "t": 72
+    },
+    {
+      "id": "M073",
+      "text": "我的电脑最近老蓝屏。",
+      "concept": "生活",
+      "state": "current",
+      "subject": "爸爸",
+      "t": 73
+    },
+    {
+      "id": "M074",
+      "text": "我妹妹在练钢琴。",
+      "concept": "运动",
+      "state": "current",
+      "subject": "我",
+      "t": 74
+    },
+    {
+      "id": "M075",
+      "text": "我朋友最近在炒股。",
+      "concept": "运动",
+      "state": "current",
+      "subject": "同学",
+      "t": 75
+    },
+    {
+      "id": "M076",
+      "text": "我周末喜欢去爬山。",
+      "concept": "学业",
+      "state": "current",
+      "subject": "爸爸",
+      "t": 76
+    },
+    {
+      "id": "M077",
+      "text": "我朋友最近在炒股。",
+      "concept": "学业",
+      "state": "current",
+      "subject": "我",
+      "t": 77
+    },
+    {
+      "id": "M078",
+      "text": "我晚上喜欢听播客。",
+      "concept": "生活",
+      "state": "current",
+      "subject": "我",
+      "t": 78
+    },
+    {
+      "id": "M079",
+      "text": "我喜欢科幻电影。",
+      "concept": "运动",
+      "state": "current",
+      "subject": "妹妹",
+      "t": 79
+    },
+    {
+      "id": "M080",
+      "text": "我家楼下新开了一家咖啡店。",
+      "concept": "科技",
+      "state": "current",
+      "subject": "我",
+      "t": 80
+    },
+    {
+      "id": "M081",
+      "text": "我在复习高中物理。",
+      "concept": "运动",
+      "state": "current",
+      "subject": "我",
+      "t": 81
+    },
+    {
+      "id": "M082",
+      "text": "我朋友最近在炒股。",
+      "concept": "生活",
+      "state": "current",
+      "subject": "我",
+      "t": 82
+    },
+    {
+      "id": "M083",
+      "text": "我在学做菜，会做番茄炒蛋。",
+      "concept": "科技",
+      "state": "current",
+      "subject": "同学",
+      "t": 83
+    },
+    {
+      "id": "M084",
+      "text": "我的电脑最近老蓝屏。",
+      "concept": "生活",
+      "state": "current",
+      "subject": "我",
+      "t": 84
+    },
+    {
+      "id": "M085",
+      "text": "我喜欢科幻电影。",
+      "concept": "生活",
+      "state": "current",
+      "subject": "我",
+      "t": 85
+    },
+    {
+      "id": "M086",
+      "text": "我老家在东北。",
+      "concept": "学业",
+      "state": "current",
+      "subject": "我",
+      "t": 86
+    },
+    {
+      "id": "M087",
+      "text": "我在学做菜，会做番茄炒蛋。",
+      "concept": "运动",
+      "state": "current",
+      "subject": "我",
+      "t": 87
+    },
+    {
+      "id": "M088",
+      "text": "我每天通勤要坐一小时地铁。",
+      "concept": "生活",
+      "state": "current",
+      "subject": "我",
+      "t": 88
+    },
+    {
+      "id": "M089",
+      "text": "我奶奶做红烧肉特别好吃。",
+      "concept": "生活",
+      "state": "current",
+      "subject": "我",
+      "t": 89
+    },
+    {
+      "id": "M090",
+      "text": "我这学期报了游泳课。",
+      "concept": "生活",
+      "state": "current",
+      "subject": "我",
+      "t": 90
+    },
+    {
+      "id": "M091",
+      "text": "我老家在东北。",
+      "concept": "学业",
+      "state": "current",
+      "subject": "我",
+      "t": 91
+    },
+    {
+      "id": "M092",
+      "text": "我在攒钱准备买相机。",
+      "concept": "运动",
+      "state": "current",
+      "subject": "同学",
+      "t": 92
+    },
+    {
+      "id": "M093",
+      "text": "我喜欢科幻电影。",
+      "concept": "科技",
+      "state": "current",
+      "subject": "我",
+      "t": 93
+    },
+    {
+      "id": "M094",
+      "text": "我在学做菜，会做番茄炒蛋。",
+      "concept": "运动",
+      "state": "current",
+      "subject": "我",
+      "t": 94
+    },
+    {
+      "id": "M095",
+      "text": "我早餐喜欢吃包子。",
+      "concept": "运动",
+      "state": "current",
+      "subject": "我",
+      "t": 95
+    },
+    {
+      "id": "M096",
+      "text": "我在攒钱准备买相机。",
+      "concept": "学业",
+      "state": "current",
+      "subject": "我",
+      "t": 96
+    },
+    {
+      "id": "M097",
+      "text": "我买了一副新耳机。",
+      "concept": "运动",
+      "state": "current",
+      "subject": "我",
+      "t": 97
+    },
+    {
+      "id": "M098",
+      "text": "我朋友最近在炒股。",
+      "concept": "生活",
+      "state": "current",
+      "subject": "我",
+      "t": 98
+    },
+    {
+      "id": "M099",
+      "text": "我买了一副新耳机。",
+      "concept": "生活",
+      "state": "current",
+      "subject": "我",
+      "t": 99
+    },
+    {
+      "id": "M100",
+      "text": "我在攒钱准备买相机。",
+      "concept": "学业",
+      "state": "current",
+      "subject": "我",
+      "t": 100
+    }
+  ],
+  "queries": [
+    {
+      "id": "Q001",
+      "text": "我现在还吃甜食吗？",
+      "concepts": [
+        "甜食"
+      ],
+      "gold": [
+        "M002"
+      ],
+      "trap_type": "偏好反转",
+      "target": {
+        "state": "current"
+      }
+    },
+    {
+      "id": "Q002",
+      "text": "我喝咖啡还会加糖吗？",
+      "concepts": [
+        "咖啡"
+      ],
+      "gold": [
+        "M004"
+      ],
+      "trap_type": "偏好反转",
+      "target": {
+        "state": "current"
+      }
+    },
+    {
+      "id": "Q003",
+      "text": "我还能吃辣吗？",
+      "concepts": [
+        "辣"
+      ],
+      "gold": [
+        "M006"
+      ],
+      "trap_type": "偏好反转",
+      "target": {
+        "state": "current"
+      }
+    },
+    {
+      "id": "Q004",
+      "text": "我现在还熬夜吗？",
+      "concepts": [
+        "作息"
+      ],
+      "gold": [
+        "M008"
+      ],
+      "trap_type": "偏好反转",
+      "target": {
+        "state": "current"
+      }
+    },
+    {
+      "id": "Q005",
+      "text": "我现在还跑步吗？",
+      "concepts": [
+        "跑步"
+      ],
+      "gold": [
+        "M010"
+      ],
+      "trap_type": "偏好反转",
+      "target": {
+        "state": "current"
+      }
+    },
+    {
+      "id": "Q006",
+      "text": "我现在还看纸质书吗？",
+      "concepts": [
+        "纸质书"
+      ],
+      "gold": [
+        "M012"
+      ],
+      "trap_type": "偏好反转",
+      "target": {
+        "state": "current"
+      }
+    },
+    {
+      "id": "Q007",
+      "text": "我现在还喝碳酸饮料吗？",
+      "concepts": [
+        "碳酸饮料"
+      ],
+      "gold": [
+        "M014"
+      ],
+      "trap_type": "偏好反转",
+      "target": {
+        "state": "current"
+      }
+    },
+    {
+      "id": "Q008",
+      "text": "我现在还吃油炸食品吗？",
+      "concepts": [
+        "油炸"
+      ],
+      "gold": [
+        "M016"
+      ],
+      "trap_type": "偏好反转",
+      "target": {
+        "state": "current"
+      }
+    },
+    {
+      "id": "Q009",
+      "text": "我现在还刷短视频吗？",
+      "concepts": [
+        "短视频"
+      ],
+      "gold": [
+        "M018"
+      ],
+      "trap_type": "偏好反转",
+      "target": {
+        "state": "current"
+      }
+    },
+    {
+      "id": "Q010",
+      "text": "我现在还喝奶茶吗？",
+      "concepts": [
+        "奶茶"
+      ],
+      "gold": [
+        "M020"
+      ],
+      "trap_type": "偏好反转",
+      "target": {
+        "state": "current"
+      }
+    },
+    {
+      "id": "Q011",
+      "text": "我现在还总点外卖吗？",
+      "concepts": [
+        "外卖"
+      ],
+      "gold": [
+        "M022"
+      ],
+      "trap_type": "偏好反转",
+      "target": {
+        "state": "current"
+      }
+    },
+    {
+      "id": "Q012",
+      "text": "我现在还玩游戏吗？",
+      "concepts": [
+        "游戏"
+      ],
+      "gold": [
+        "M024"
+      ],
+      "trap_type": "偏好反转",
+      "target": {
+        "state": "current"
+      }
+    },
+    {
+      "id": "Q013",
+      "text": "我现在养花吗？",
+      "concepts": [
+        "养花"
+      ],
+      "gold": [
+        "M026"
+      ],
+      "trap_type": "偏好反转",
+      "target": {
+        "state": "current"
+      }
+    },
+    {
+      "id": "Q014",
+      "text": "我现在在学吉他吗？",
+      "concepts": [
+        "学吉他"
+      ],
+      "gold": [
+        "M028"
+      ],
+      "trap_type": "偏好反转",
+      "target": {
+        "state": "current"
+      }
+    },
+    {
+      "id": "Q015",
+      "text": "我现在养宠物吗？",
+      "concepts": [
+        "养宠物"
+      ],
+      "gold": [
+        "M030"
+      ],
+      "trap_type": "偏好反转",
+      "target": {
+        "state": "current"
+      }
+    },
+    {
+      "id": "Q016",
+      "text": "我现在还戴眼镜吗？",
+      "concepts": [
+        "近视眼镜"
+      ],
+      "gold": [
+        "M032"
+      ],
+      "trap_type": "偏好反转",
+      "target": {
+        "state": "current"
+      }
+    },
+    {
+      "id": "Q017",
+      "text": "我现在还睡懒觉吗？",
+      "concepts": [
+        "早起"
+      ],
+      "gold": [
+        "M034"
+      ],
+      "trap_type": "偏好反转",
+      "target": {
+        "state": "current"
+      }
+    },
+    {
+      "id": "Q018",
+      "text": "我现在用哪个短视频平台？",
+      "concepts": [
+        "短视频平台"
+      ],
+      "gold": [
+        "M036"
+      ],
+      "trap_type": "偏好反转",
+      "target": {
+        "state": "current"
+      }
+    },
+    {
+      "id": "Q019",
+      "text": "我现在打什么球？",
+      "concepts": [
+        "运动球类"
+      ],
+      "gold": [
+        "M038"
+      ],
+      "trap_type": "偏好反转",
+      "target": {
+        "state": "current"
+      }
+    },
+    {
+      "id": "Q020",
+      "text": "我现在在哪自习？",
+      "concepts": [
+        "学习场所"
+      ],
+      "gold": [
+        "M040"
+      ],
+      "trap_type": "偏好反转",
+      "target": {
+        "state": "current"
+      }
+    }
+  ]
+}

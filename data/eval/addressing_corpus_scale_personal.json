@@ -1,0 +1,229 @@
+{
+  "corpus": "corpus_scale_personal",
+  "rows": [
+    {
+      "query": "Q001",
+      "trap": "偏好反转",
+      "target": {
+        "state": "current"
+      },
+      "pure_top1": 0,
+      "state_top1": 1,
+      "cand": 2,
+      "state_gold_rank": 1
+    },
+    {
+      "query": "Q002",
+      "trap": "偏好反转",
+      "target": {
+        "state": "current"
+      },
+      "pure_top1": 0,
+      "state_top1": 1,
+      "cand": 2,
+      "state_gold_rank": 1
+    },
+    {
+      "query": "Q003",
+      "trap": "偏好反转",
+      "target": {
+        "state": "current"
+      },
+      "pure_top1": 1,
+      "state_top1": 1,
+      "cand": 2,
+      "state_gold_rank": 1
+    },
+    {
+      "query": "Q004",
+      "trap": "偏好反转",
+      "target": {
+        "state": "current"
+      },
+      "pure_top1": 0,
+      "state_top1": 1,
+      "cand": 2,
+      "state_gold_rank": 1
+    },
+    {
+      "query": "Q005",
+      "trap": "偏好反转",
+      "target": {
+        "state": "current"
+      },
+      "pure_top1": 0,
+      "state_top1": 1,
+      "cand": 2,
+      "state_gold_rank": 1
+    },
+    {
+      "query": "Q006",
+      "trap": "偏好反转",
+      "target": {
+        "state": "current"
+      },
+      "pure_top1": 0,
+      "state_top1": 1,
+      "cand": 2,
+      "state_gold_rank": 1
+    },
+    {
+      "query": "Q007",
+      "trap": "偏好反转",
+      "target": {
+        "state": "current"
+      },
+      "pure_top1": 0,
+      "state_top1": 1,
+      "cand": 2,
+      "state_gold_rank": 1
+    },
+    {
+      "query": "Q008",
+      "trap": "偏好反转",
+      "target": {
+        "state": "current"
+      },
+      "pure_top1": 0,
+      "state_top1": 1,
+      "cand": 2,
+      "state_gold_rank": 1
+    },
+    {
+      "query": "Q009",
+      "trap": "偏好反转",
+      "target": {
+        "state": "current"
+      },
+      "pure_top1": 0,
+      "state_top1": 1,
+      "cand": 2,
+      "state_gold_rank": 1
+    },
+    {
+      "query": "Q010",
+      "trap": "偏好反转",
+      "target": {
+        "state": "current"
+      },
+      "pure_top1": 1,
+      "state_top1": 1,
+      "cand": 2,
+      "state_gold_rank": 1
+    },
+    {
+      "query": "Q011",
+      "trap": "偏好反转",
+      "target": {
+        "state": "current"
+      },
+      "pure_top1": 0,
+      "state_top1": 1,
+      "cand": 2,
+      "state_gold_rank": 1
+    },
+    {
+      "query": "Q012",
+      "trap": "偏好反转",
+      "target": {
+        "state": "current"
+      },
+      "pure_top1": 1,
+      "state_top1": 1,
+      "cand": 2,
+      "state_gold_rank": 1
+    },
+    {
+      "query": "Q013",
+      "trap": "偏好反转",
+      "target": {
+        "state": "current"
+      },
+      "pure_top1": 0,
+      "state_top1": 1,
+      "cand": 2,
+      "state_gold_rank": 1
+    },
+    {
+      "query": "Q014",
+      "trap": "偏好反转",
+      "target": {
+        "state": "current"
+      },
+      "pure_top1": 0,
+      "state_top1": 1,
+      "cand": 2,
+      "state_gold_rank": 1
+    },
+    {
+      "query": "Q015",
+      "trap": "偏好反转",
+      "target": {
+        "state": "current"
+      },
+      "pure_top1": 1,
+      "state_top1": 1,
+      "cand": 2,
+      "state_gold_rank": 1
+    },
+    {
+      "query": "Q016",
+      "trap": "偏好反转",
+      "target": {
+        "state": "current"
+      },
+      "pure_top1": 0,
+      "state_top1": 1,
+      "cand": 2,
+      "state_gold_rank": 1
+    },
+    {
+      "query": "Q017",
+      "trap": "偏好反转",
+      "target": {
+        "state": "current"
+      },
+      "pure_top1": 0,
+      "state_top1": 1,
+      "cand": 2,
+      "state_gold_rank": 1
+    },
+    {
+      "query": "Q018",
+      "trap": "偏好反转",
+      "target": {
+        "state": "current"
+      },
+      "pure_top1": 0,
+      "state_top1": 1,
+      "cand": 2,
+      "state_gold_rank": 1
+    },
+    {
+      "query": "Q019",
+      "trap": "偏好反转",
+      "target": {
+        "state": "current"
+      },
+      "pure_top1": 0,
+      "state_top1": 1,
+      "cand": 2,
+      "state_gold_rank": 1
+    },
+    {
+      "query": "Q020",
+      "trap": "偏好反转",
+      "target": {
+        "state": "current"
+      },
+      "pure_top1": 0,
+      "state_top1": 1,
+      "cand": 2,
+      "state_gold_rank": 1
+    }
+  ],
+  "pure_recall_top1": 0.2,
+  "state_recall_top1": 1.0,
+  "pure_trap_recall_top1": 0.2,
+  "state_trap_recall_top1": 1.0
+}
