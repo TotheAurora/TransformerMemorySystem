@@ -1,12 +1,13 @@
 # Git 提交记录（编号清单）· 2026-09-05
 
-> 仓库：`C:\TransformerMemorySystem` ｜ 共 **38 个 commit** ｜ **HEAD = `aff0532`**
+> 仓库：`C:\TransformerMemorySystem` ｜ 会话结束共 **39 个 commit** ｜ **HEAD = `c1b6c71`**（含本文件自身那次提交）
 > 用途：写论文/回溯每次改动的产出、以及搬机后核对目录完整性。
 
 ## 完整提交链（新 → 旧）
 
 | commit | 时间 | 说明 |
 |---|---|---|
+| c1b6c71 | — | docs: GIT_LOG——完整提交编号清单（本文件自身） |
 | aff0532 | 17:05 | docs+script: 会话 jsonl→可读md 转换脚本及生成版 |
 | 6339015 | 17:04 | docs: 本会话完整原始记录(jsonl, 含逐字+工具) |
 | 62df27f | 17:02 | docs: 会话正文记录（对话脉络整理版，供新agent） |
@@ -43,11 +44,12 @@
 
 ## 核对方法（搬机后）
 ```powershell
-git log --oneline | Select-Object -First 1   # 最新应为 aff0532
+git log --oneline | Select-Object -First 1   # 最新应为 c1b6c71
 git status                                    # 应显示 clean
 ```
-最新编号对上 `aff0532` 且工作区干净 = 目录完整，可无缝继续。
+最新编号对上 `c1b6c71` 且工作区干净 = 目录完整，可无缝继续。
 
 ## 备注
-- 历史**由旧到新**看：`9521285`(Init) → … → `aff0532`(最新)。
+- 历史**由旧到新**看：`9521285`(Init) → … → `c1b6c71`(最新)。
+- 本文件为 2026-09-05 会话结束时的提交链快照；此后若再有新提交，请用 `git log --oneline` 续看。
 - 每个实验里程碑有对应 commit，便于写论文时回溯"哪次产出哪个结果"。
