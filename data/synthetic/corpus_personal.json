@@ -1,0 +1,571 @@
+{
+  "meta": {
+    "name": "corpus_personal",
+    "seed": "handwritten-fixed-20260905",
+    "desc": "B′ 单用户时间线大库：多轨道旧→当前 + 主体/词义 + 大量干扰"
+  },
+  "concepts": [
+    {
+      "name": "生活",
+      "parent": null
+    },
+    {
+      "name": "学业",
+      "parent": null
+    },
+    {
+      "name": "运动",
+      "parent": null
+    },
+    {
+      "name": "科技",
+      "parent": null
+    },
+    {
+      "name": "居住地",
+      "parent": "生活"
+    },
+    {
+      "name": "甜食",
+      "parent": "生活"
+    },
+    {
+      "name": "咖啡",
+      "parent": "生活"
+    },
+    {
+      "name": "辣",
+      "parent": "生活"
+    },
+    {
+      "name": "作息",
+      "parent": "生活"
+    },
+    {
+      "name": "运动习惯",
+      "parent": "生活"
+    },
+    {
+      "name": "阅读习惯",
+      "parent": "生活"
+    },
+    {
+      "name": "宠物",
+      "parent": "生活"
+    },
+    {
+      "name": "食物",
+      "parent": "生活"
+    },
+    {
+      "name": "水果",
+      "parent": "生活"
+    },
+    {
+      "name": "谷物",
+      "parent": "生活"
+    },
+    {
+      "name": "数学",
+      "parent": "学业"
+    },
+    {
+      "name": "英语",
+      "parent": "学业"
+    },
+    {
+      "name": "编程",
+      "parent": "学业"
+    },
+    {
+      "name": "篮球",
+      "parent": "运动"
+    },
+    {
+      "name": "围棋",
+      "parent": "运动"
+    },
+    {
+      "name": "游泳",
+      "parent": "运动"
+    },
+    {
+      "name": "钢琴",
+      "parent": "学业"
+    },
+    {
+      "name": "苹果公司",
+      "parent": "科技"
+    },
+    {
+      "name": "小米公司",
+      "parent": "科技"
+    }
+  ],
+  "memories": [
+    {
+      "id": "M01",
+      "text": "我以前住在北京。",
+      "concept": "居住地",
+      "state": "past",
+      "subject": "我"
+    },
+    {
+      "id": "M02",
+      "text": "我搬到了上海，现在住在上海。",
+      "concept": "居住地",
+      "state": "current",
+      "subject": "我"
+    },
+    {
+      "id": "M03",
+      "text": "我以前很喜欢吃甜食。",
+      "concept": "甜食",
+      "state": "past",
+      "subject": "我"
+    },
+    {
+      "id": "M04",
+      "text": "我现在戒糖，不碰甜食了。",
+      "concept": "甜食",
+      "state": "current",
+      "subject": "我"
+    },
+    {
+      "id": "M05",
+      "text": "我以前喝咖啡总要加糖。",
+      "concept": "咖啡",
+      "state": "past",
+      "subject": "我"
+    },
+    {
+      "id": "M06",
+      "text": "我现在喝咖啡改喝无糖美式了。",
+      "concept": "咖啡",
+      "state": "current",
+      "subject": "我"
+    },
+    {
+      "id": "M07",
+      "text": "我以前无辣不欢，顿顿要辣。",
+      "concept": "辣",
+      "state": "past",
+      "subject": "我"
+    },
+    {
+      "id": "M08",
+      "text": "我胃不太好，现在戒辣了。",
+      "concept": "辣",
+      "state": "current",
+      "subject": "我"
+    },
+    {
+      "id": "M09",
+      "text": "我以前总熬夜到凌晨。",
+      "concept": "作息",
+      "state": "past",
+      "subject": "我"
+    },
+    {
+      "id": "M10",
+      "text": "我现在改成早睡了。",
+      "concept": "作息",
+      "state": "current",
+      "subject": "我"
+    },
+    {
+      "id": "M11",
+      "text": "我以前坚持天天跑步。",
+      "concept": "运动习惯",
+      "state": "past",
+      "subject": "我"
+    },
+    {
+      "id": "M12",
+      "text": "我膝盖不太好，现在改成游泳了。",
+      "concept": "运动习惯",
+      "state": "current",
+      "subject": "我"
+    },
+    {
+      "id": "M13",
+      "text": "我以前只看纸质书。",
+      "concept": "阅读习惯",
+      "state": "past",
+      "subject": "我"
+    },
+    {
+      "id": "M14",
+      "text": "我最近都改用电子书了。",
+      "concept": "阅读习惯",
+      "state": "current",
+      "subject": "我"
+    },
+    {
+      "id": "M15",
+      "text": "我弟弟最近在打篮球。",
+      "concept": "篮球",
+      "state": "current",
+      "subject": "弟弟"
+    },
+    {
+      "id": "M16",
+      "text": "我这学期选了篮球课。",
+      "concept": "篮球",
+      "state": "current",
+      "subject": "我"
+    },
+    {
+      "id": "M17",
+      "text": "我朋友是业余围棋高手，常找我切磋。",
+      "concept": "围棋",
+      "state": "current",
+      "subject": "朋友"
+    },
+    {
+      "id": "M18",
+      "text": "我最近在学围棋。",
+      "concept": "围棋",
+      "state": "current",
+      "subject": "我"
+    },
+    {
+      "id": "M19",
+      "text": "我妹妹在练钢琴，准备考级。",
+      "concept": "钢琴",
+      "state": "current",
+      "subject": "妹妹"
+    },
+    {
+      "id": "M20",
+      "text": "我特别爱吃苹果这个水果。",
+      "concept": "水果",
+      "state": "current",
+      "subject": "我"
+    },
+    {
+      "id": "M21",
+      "text": "我关注苹果公司的新品发布会。",
+      "concept": "苹果公司",
+      "state": "current",
+      "subject": "我"
+    },
+    {
+      "id": "M22",
+      "text": "我早餐常喝小米粥。",
+      "concept": "谷物",
+      "state": "current",
+      "subject": "我"
+    },
+    {
+      "id": "M23",
+      "text": "我新买了一台小米手机。",
+      "concept": "小米公司",
+      "state": "current",
+      "subject": "我"
+    },
+    {
+      "id": "M24",
+      "text": "我在准备数学竞赛，天天刷数论题。",
+      "concept": "数学",
+      "state": "current",
+      "subject": "我"
+    },
+    {
+      "id": "M25",
+      "text": "我最近在学数论，研究欧拉函数。",
+      "concept": "数学",
+      "state": "current",
+      "subject": "我"
+    },
+    {
+      "id": "M26",
+      "text": "我在准备雅思考试。",
+      "concept": "英语",
+      "state": "current",
+      "subject": "我"
+    },
+    {
+      "id": "M27",
+      "text": "我在自学 Python 编程。",
+      "concept": "编程",
+      "state": "current",
+      "subject": "我"
+    },
+    {
+      "id": "M28",
+      "text": "我的同学也在学 Python。",
+      "concept": "编程",
+      "state": "current",
+      "subject": "我"
+    },
+    {
+      "id": "M29",
+      "text": "我养了一只叫小白的猫。",
+      "concept": "宠物",
+      "state": "current",
+      "subject": "我"
+    },
+    {
+      "id": "M30",
+      "text": "我早餐喜欢吃包子。",
+      "concept": "食物",
+      "state": "current",
+      "subject": "我"
+    },
+    {
+      "id": "M31",
+      "text": "我妹妹喜欢画画，不爱说话。",
+      "concept": "生活",
+      "state": "current",
+      "subject": "我"
+    },
+    {
+      "id": "M32",
+      "text": "我爸爸最近在炒股。",
+      "concept": "生活",
+      "state": "current",
+      "subject": "我"
+    }
+  ],
+  "queries": [
+    {
+      "id": "Q01",
+      "text": "我现在住在哪个城市？",
+      "concepts": [
+        "居住地"
+      ],
+      "gold": [
+        "M02"
+      ],
+      "trap_type": "居所迁移",
+      "target": {
+        "state": "current"
+      }
+    },
+    {
+      "id": "Q02",
+      "text": "我现在还吃甜食吗？",
+      "concepts": [
+        "甜食"
+      ],
+      "gold": [
+        "M04"
+      ],
+      "trap_type": "偏好反转",
+      "target": {
+        "state": "current"
+      }
+    },
+    {
+      "id": "Q03",
+      "text": "我喝咖啡还会加糖吗？",
+      "concepts": [
+        "咖啡"
+      ],
+      "gold": [
+        "M06"
+      ],
+      "trap_type": "偏好反转",
+      "target": {
+        "state": "current"
+      }
+    },
+    {
+      "id": "Q04",
+      "text": "我还能吃辣吗？",
+      "concepts": [
+        "辣"
+      ],
+      "gold": [
+        "M08"
+      ],
+      "trap_type": "偏好反转",
+      "target": {
+        "state": "current"
+      }
+    },
+    {
+      "id": "Q05",
+      "text": "我现在还熬夜吗？",
+      "concepts": [
+        "作息"
+      ],
+      "gold": [
+        "M10"
+      ],
+      "trap_type": "偏好反转",
+      "target": {
+        "state": "current"
+      }
+    },
+    {
+      "id": "Q06",
+      "text": "我现在还跑步锻炼吗？",
+      "concepts": [
+        "运动习惯"
+      ],
+      "gold": [
+        "M12"
+      ],
+      "trap_type": "偏好反转",
+      "target": {
+        "state": "current"
+      }
+    },
+    {
+      "id": "Q07",
+      "text": "我现在还看纸质书吗？",
+      "concepts": [
+        "阅读习惯"
+      ],
+      "gold": [
+        "M14"
+      ],
+      "trap_type": "偏好反转",
+      "target": {
+        "state": "current"
+      }
+    },
+    {
+      "id": "Q08",
+      "text": "最近在打篮球的是谁？",
+      "concepts": [
+        "篮球"
+      ],
+      "gold": [
+        "M15"
+      ],
+      "trap_type": "主体区分",
+      "target": {
+        "subject": "弟弟"
+      }
+    },
+    {
+      "id": "Q09",
+      "text": "和我常切磋围棋的是谁？",
+      "concepts": [
+        "围棋"
+      ],
+      "gold": [
+        "M17"
+      ],
+      "trap_type": "主体区分",
+      "target": {
+        "subject": "朋友"
+      }
+    },
+    {
+      "id": "Q10",
+      "text": "谁在准备钢琴考级？",
+      "concepts": [
+        "钢琴"
+      ],
+      "gold": [
+        "M19"
+      ],
+      "trap_type": "主体区分",
+      "target": {
+        "subject": "妹妹"
+      }
+    },
+    {
+      "id": "Q11",
+      "text": "我喜欢吃苹果吗？",
+      "concepts": [
+        "水果"
+      ],
+      "gold": [
+        "M20"
+      ],
+      "trap_type": "一词多义",
+      "target": {}
+    },
+    {
+      "id": "Q12",
+      "text": "我早上会喝小米粥吗？",
+      "concepts": [
+        "谷物"
+      ],
+      "gold": [
+        "M22"
+      ],
+      "trap_type": "一词多义",
+      "target": {}
+    },
+    {
+      "id": "Q13",
+      "text": "我在准备什么竞赛？",
+      "concepts": [
+        "数学"
+      ],
+      "gold": [
+        "M24"
+      ],
+      "trap_type": "普通",
+      "target": {}
+    },
+    {
+      "id": "Q14",
+      "text": "我在研究数论的什么内容？",
+      "concepts": [
+        "数学"
+      ],
+      "gold": [
+        "M25"
+      ],
+      "trap_type": "普通",
+      "target": {}
+    },
+    {
+      "id": "Q15",
+      "text": "我在准备什么英语考试？",
+      "concepts": [
+        "英语"
+      ],
+      "gold": [
+        "M26"
+      ],
+      "trap_type": "普通",
+      "target": {}
+    },
+    {
+      "id": "Q16",
+      "text": "我的猫叫什么名字？",
+      "concepts": [
+        "宠物"
+      ],
+      "gold": [
+        "M29"
+      ],
+      "trap_type": "普通",
+      "target": {}
+    },
+    {
+      "id": "Q17",
+      "text": "我早餐喜欢吃什么？",
+      "concepts": [
+        "食物"
+      ],
+      "gold": [
+        "M30"
+      ],
+      "trap_type": "普通",
+      "target": {}
+    },
+    {
+      "id": "Q18",
+      "text": "我每天去游泳还是跑步？",
+      "concepts": [
+        "运动习惯"
+      ],
+      "gold": [
+        "M12"
+      ],
+      "trap_type": "普通",
+      "target": {
+        "state": "current"
+      }
+    }
+  ]
+}

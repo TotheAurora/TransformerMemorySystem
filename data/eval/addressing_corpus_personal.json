@@ -1,0 +1,193 @@
+{
+  "corpus": "corpus_personal",
+  "rows": [
+    {
+      "query": "Q01",
+      "trap": "居所迁移",
+      "target": {
+        "state": "current"
+      },
+      "pure_top1": 1,
+      "state_top1": 1,
+      "cand": 2,
+      "state_gold_rank": 1
+    },
+    {
+      "query": "Q02",
+      "trap": "偏好反转",
+      "target": {
+        "state": "current"
+      },
+      "pure_top1": 0,
+      "state_top1": 1,
+      "cand": 2,
+      "state_gold_rank": 1
+    },
+    {
+      "query": "Q03",
+      "trap": "偏好反转",
+      "target": {
+        "state": "current"
+      },
+      "pure_top1": 0,
+      "state_top1": 1,
+      "cand": 2,
+      "state_gold_rank": 1
+    },
+    {
+      "query": "Q04",
+      "trap": "偏好反转",
+      "target": {
+        "state": "current"
+      },
+      "pure_top1": 0,
+      "state_top1": 1,
+      "cand": 2,
+      "state_gold_rank": 1
+    },
+    {
+      "query": "Q05",
+      "trap": "偏好反转",
+      "target": {
+        "state": "current"
+      },
+      "pure_top1": 0,
+      "state_top1": 1,
+      "cand": 2,
+      "state_gold_rank": 1
+    },
+    {
+      "query": "Q06",
+      "trap": "偏好反转",
+      "target": {
+        "state": "current"
+      },
+      "pure_top1": 0,
+      "state_top1": 1,
+      "cand": 2,
+      "state_gold_rank": 1
+    },
+    {
+      "query": "Q07",
+      "trap": "偏好反转",
+      "target": {
+        "state": "current"
+      },
+      "pure_top1": 0,
+      "state_top1": 1,
+      "cand": 2,
+      "state_gold_rank": 1
+    },
+    {
+      "query": "Q08",
+      "trap": "主体区分",
+      "target": {
+        "subject": "弟弟"
+      },
+      "pure_top1": 1,
+      "state_top1": 1,
+      "cand": 2,
+      "state_gold_rank": 1
+    },
+    {
+      "query": "Q09",
+      "trap": "主体区分",
+      "target": {
+        "subject": "朋友"
+      },
+      "pure_top1": 1,
+      "state_top1": 1,
+      "cand": 2,
+      "state_gold_rank": 1
+    },
+    {
+      "query": "Q10",
+      "trap": "主体区分",
+      "target": {
+        "subject": "妹妹"
+      },
+      "pure_top1": 1,
+      "state_top1": 1,
+      "cand": 1,
+      "state_gold_rank": 1
+    },
+    {
+      "query": "Q11",
+      "trap": "一词多义",
+      "target": {},
+      "pure_top1": 1,
+      "state_top1": 1,
+      "cand": 1,
+      "state_gold_rank": 1
+    },
+    {
+      "query": "Q12",
+      "trap": "一词多义",
+      "target": {},
+      "pure_top1": 1,
+      "state_top1": 1,
+      "cand": 1,
+      "state_gold_rank": 1
+    },
+    {
+      "query": "Q13",
+      "trap": "普通",
+      "target": {},
+      "pure_top1": 1,
+      "state_top1": 1,
+      "cand": 2,
+      "state_gold_rank": 1
+    },
+    {
+      "query": "Q14",
+      "trap": "普通",
+      "target": {},
+      "pure_top1": 1,
+      "state_top1": 1,
+      "cand": 2,
+      "state_gold_rank": 1
+    },
+    {
+      "query": "Q15",
+      "trap": "普通",
+      "target": {},
+      "pure_top1": 1,
+      "state_top1": 1,
+      "cand": 1,
+      "state_gold_rank": 1
+    },
+    {
+      "query": "Q16",
+      "trap": "普通",
+      "target": {},
+      "pure_top1": 1,
+      "state_top1": 1,
+      "cand": 1,
+      "state_gold_rank": 1
+    },
+    {
+      "query": "Q17",
+      "trap": "普通",
+      "target": {},
+      "pure_top1": 1,
+      "state_top1": 1,
+      "cand": 1,
+      "state_gold_rank": 1
+    },
+    {
+      "query": "Q18",
+      "trap": "普通",
+      "target": {
+        "state": "current"
+      },
+      "pure_top1": 0,
+      "state_top1": 1,
+      "cand": 2,
+      "state_gold_rank": 1
+    }
+  ],
+  "pure_recall_top1": 0.611,
+  "state_recall_top1": 1.0,
+  "pure_trap_recall_top1": 0.5,
+  "state_trap_recall_top1": 1.0
+}
