@@ -5,6 +5,8 @@ url = "https://pypi.tuna.tsinghua.edu.cn/simple"
 default = true
 
 # 【已移除】llama-cpp-python 免编译 CPU 轮子源（旧留，GitHub 被墙连不上，会让 uv sync 卡死）
-# Y 路线已弃用 llama-cpp（缺编译器），改走 Ollama / transformers —— 不再需要此索引。
+# Y 路线已弃用 llama-cpp（缺编译器），改走 transformers —— 不再需要此索引。
 # name = "llamacpp_cpu", url = "https://abetlen.github.io/llama-cpp-python/whl/cpu"
+
+# torch CPU 专用源定义在 pyproject.toml 的 [tool.uv.index]（uv 要求 sources 引用的 index 在项目级定义）
 
