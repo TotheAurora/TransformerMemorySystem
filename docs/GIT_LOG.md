@@ -1,6 +1,7 @@
 # Git 提交记录（编号清单）· 2026-09-05
 
-> 仓库：`C:\TransformerMemorySystem` ｜ 会话结束共 **39 个 commit** ｜ **HEAD = `c1b6c71`**（含本文件自身那次提交）
+> 仓库：`C:\TransformerMemorySystem` ｜ 下表为 2026-09-05 会话期提交链快照。
+> **实时总数/HEAD 请以命令为准**：`git rev-list --count HEAD`、`git log -1 --oneline`（本文件不追踪自身后续提交）。
 > 用途：写论文/回溯每次改动的产出、以及搬机后核对目录完整性。
 
 ## 完整提交链（新 → 旧）
@@ -44,12 +45,13 @@
 
 ## 核对方法（搬机后）
 ```powershell
-git log --oneline | Select-Object -First 1   # 最新应为 c1b6c71
-git status                                    # 应显示 clean
+git rev-list --count HEAD       # 提交总数
+git log -1 --oneline            # 最新一条(HEAD)
+git status                      # 应显示 clean
 ```
-最新编号对上 `c1b6c71` 且工作区干净 = 目录完整，可无缝继续。
+目录完整 = 能跑这些命令、`git status` 干净、提交数与下图表一致。
 
 ## 备注
-- 历史**由旧到新**看：`9521285`(Init) → … → `c1b6c71`(最新)。
-- 本文件为 2026-09-05 会话结束时的提交链快照；此后若再有新提交，请用 `git log --oneline` 续看。
+- 下表**由旧到新**即时间顺序：`9521285`(Init) → …（最新在下表顶部）。
+- 本文件是 2026-09-05 的快照；此后新提交请用 `git log --oneline` 续看，勿依赖本文数字。
 - 每个实验里程碑有对应 commit，便于写论文时回溯"哪次产出哪个结果"。
