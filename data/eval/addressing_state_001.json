@@ -1,0 +1,225 @@
+{
+  "rows": [
+    {
+      "query": "Q01",
+      "trap": "居所迁移",
+      "target": {
+        "state": "current"
+      },
+      "pure_top1": 1,
+      "candidates": [
+        "M01",
+        "M02"
+      ],
+      "state_ordered_top1": [
+        "M02"
+      ],
+      "state_top1_hit": 1,
+      "state_gold_rank": 1
+    },
+    {
+      "query": "Q02",
+      "trap": "偏好反转",
+      "target": {
+        "state": "current"
+      },
+      "pure_top1": 0,
+      "candidates": [
+        "M03",
+        "M04"
+      ],
+      "state_ordered_top1": [
+        "M04"
+      ],
+      "state_top1_hit": 1,
+      "state_gold_rank": 1
+    },
+    {
+      "query": "Q03",
+      "trap": "偏好反转",
+      "target": {
+        "state": "current"
+      },
+      "pure_top1": 0,
+      "candidates": [
+        "M05",
+        "M06"
+      ],
+      "state_ordered_top1": [
+        "M06"
+      ],
+      "state_top1_hit": 1,
+      "state_gold_rank": 1
+    },
+    {
+      "query": "Q04",
+      "trap": "偏好反转",
+      "target": {
+        "state": "current"
+      },
+      "pure_top1": 0,
+      "candidates": [
+        "M07",
+        "M08"
+      ],
+      "state_ordered_top1": [
+        "M08"
+      ],
+      "state_top1_hit": 1,
+      "state_gold_rank": 1
+    },
+    {
+      "query": "Q05",
+      "trap": "偏好反转",
+      "target": {
+        "state": "current"
+      },
+      "pure_top1": 0,
+      "candidates": [
+        "M09",
+        "M10"
+      ],
+      "state_ordered_top1": [
+        "M10"
+      ],
+      "state_top1_hit": 1,
+      "state_gold_rank": 1
+    },
+    {
+      "query": "Q06",
+      "trap": "一词多义",
+      "target": {},
+      "pure_top1": 1,
+      "candidates": [
+        "M14"
+      ],
+      "state_ordered_top1": [
+        "M14"
+      ],
+      "state_top1_hit": 1,
+      "state_gold_rank": 1
+    },
+    {
+      "query": "Q07",
+      "trap": "一词多义",
+      "target": {},
+      "pure_top1": 1,
+      "candidates": [
+        "M16"
+      ],
+      "state_ordered_top1": [
+        "M16"
+      ],
+      "state_top1_hit": 1,
+      "state_gold_rank": 1
+    },
+    {
+      "query": "Q08",
+      "trap": "普通",
+      "target": {},
+      "pure_top1": 1,
+      "candidates": [
+        "M11",
+        "M12"
+      ],
+      "state_ordered_top1": [
+        "M11"
+      ],
+      "state_top1_hit": 1,
+      "state_gold_rank": 1
+    },
+    {
+      "query": "Q09",
+      "trap": "普通",
+      "target": {},
+      "pure_top1": 1,
+      "candidates": [
+        "M11",
+        "M12"
+      ],
+      "state_ordered_top1": [
+        "M12"
+      ],
+      "state_top1_hit": 1,
+      "state_gold_rank": 1
+    },
+    {
+      "query": "Q10",
+      "trap": "主体区分",
+      "target": {
+        "subject": "弟弟"
+      },
+      "pure_top1": 1,
+      "candidates": [
+        "M18",
+        "M19"
+      ],
+      "state_ordered_top1": [
+        "M18"
+      ],
+      "state_top1_hit": 1,
+      "state_gold_rank": 1
+    },
+    {
+      "query": "Q11",
+      "trap": "主体区分",
+      "target": {
+        "subject": "朋友"
+      },
+      "pure_top1": 0,
+      "candidates": [
+        "M20",
+        "M21"
+      ],
+      "state_ordered_top1": [
+        "M21"
+      ],
+      "state_top1_hit": 1,
+      "state_gold_rank": 1
+    },
+    {
+      "query": "Q12",
+      "trap": "普通",
+      "target": {},
+      "pure_top1": 1,
+      "candidates": [
+        "M22"
+      ],
+      "state_ordered_top1": [
+        "M22"
+      ],
+      "state_top1_hit": 1,
+      "state_gold_rank": 1
+    },
+    {
+      "query": "Q13",
+      "trap": "普通",
+      "target": {},
+      "pure_top1": 1,
+      "candidates": [
+        "M23"
+      ],
+      "state_ordered_top1": [
+        "M23"
+      ],
+      "state_top1_hit": 1,
+      "state_gold_rank": 1
+    },
+    {
+      "query": "Q14",
+      "trap": "普通",
+      "target": {},
+      "pure_top1": 1,
+      "candidates": [
+        "M13"
+      ],
+      "state_ordered_top1": [
+        "M13"
+      ],
+      "state_top1_hit": 1,
+      "state_gold_rank": 1
+    }
+  ],
+  "pure_recall_top1": 0.643,
+  "state_recall_top1": 1.0
+}
