@@ -1,54 +1,83 @@
-# TransformerMemorySystem
+# TransformerMemorySystem — 认知记忆架构
 
-认知记忆架构 · 第一里程碑实验工程。
+为「冻结主模型 + 分层持续记忆(Concept/EMO/L1-L3/L4)」体系做机制实证。目标：**发表论文**。
+GitHub（**私有**，分支 `main`）：`https://github.com/Cloudtrace0/TransformerMemorySystem`
 
-> 🖥 **换新电脑 / 交给新 agent(开箱三步)**
-> 1. 取回仓库:`git clone https://github.com/Cloudtrace0/TransformerMemorySystem`(私有),或物理拷贝目录。
-> 2. 装 Python 3.11 + uv + git → 在项目根 `uv sync` → `uv run python experiments/001_addressing/smoke_embedding.py` 验机。
-> 3. 让新 agent 读 **`docs/HANDOFF.md`**(给新 agent 的交接:状态/待办/硬知识),再按需 `docs/SETUP_env_rebuild.md`。
-> 详细重建清单见 **`docs/SETUP_env_rebuild.md`**。
+---
 
-**要回答的命题（P0-1）**：受控合成中文长对话上，显式 Concept 组织层相对「纯 embedding 检索」是否带来可归因的寻址增益。
+## ⚡ 当前状态（30 秒）
 
-**消融次序**：先 Q2（gold 注入下的寻址归因，隔离 L0 噪声）→ 后 Q1（L0 抽取鲁棒性）。
+- ✅ **受控寻址已证明**：显式「概念 + EMO 状态」寻址 recall@1=**1.0**（纯向量 0.35–0.64），大库/时间线/多用户稳健。见 `docs/experiment_reports/experiment_report_001.md`。
+- ✅ **L0 已突破**：本地 Qwen2.5-1.5B(transformers/CPU) 概念归纳跑通（"熬夜→作息/past/我" 正确；死规则仅 19%、聚类做不到）。≈52s/句。
+- ⏳ **真瓶颈 → L0 端到端**：自动抽概念/元数据需跑全量评测（去 gold 注入）。
+- 🖥 试验机：i3-4130/2核4线程/8GB/GT1030（跑 1.5B 慢、内存紧）。
 
-## 运行环境
+---
 
-- Python 3.11（用 uv 管理依赖；依赖版本由 `uv.lock` 精确锁定）
-- embedding：本地 `BAAI/bge-small-zh-v1.5`（fastembed + ONNX 运行时，CPU 友好、离线、免费）
+## 🧭 新 agent 接班路径（按顺序读下去，就能接上手）
 
-## 常用命令
+> 目标：读完这条路径，你应能说出"之前发生了什么、哪些没弄完、哪些问题待解决、接下来该干嘛"。
 
-```powershell
-uv sync            # 首次：建 .venv 并安装依赖（已配清华镜像，见 uv.toml）
-uv run python experiments/001_addressing/smoke_embedding.py   # M0 冒烟
+1. **本文 README**（你在这）—— 项目是什么、当前状态、接续清单。
+2. **`docs/README.md`** —— docs 地图：每个目录放什么、**会话记录规约**（见下）。
+3. **`docs/handoff/HANDOFF.md`** —— 交接：角色铁律、立即待办、硬知识、未决点。
+4. **`docs/handoff/SESSION_….md`** —— 前任完整记忆（全部讨论/决策/批判）。
+5. **按时间倒序读 `docs/sessions/` 会话记录** —— 看最近一次保存前发生了什么（含"未完成"线索）。
+6. **`docs/spec/memory_unit_spec.md`** + `docs/spec/MEMORY_UNIT_DISCUSSION.md` —— Memory Unit 定稿现状与讨论。
+7. **`ROADMAP.md` → `PLAN.md` → `EXPERIMENT_LOG.md`**（仓库根）—— 路线 / 实验细则 / 逐次运行记录。
+8. 环境：**`docs/env/SETUP_env_rebuild.md`**（换机/试验机重建）。
+
+> 读完 1–8，按下方"接续清单"从待办 1 继续即可。
+
+---
+
+## 📋 接续清单（上次保存时：未完成 / 待解决 / 接下来）
+
+**未完成（卡在这）：**
+1. **Memory Unit spec v0.1 → v1.0 + `src/tms/memory/emo.py` 未落地**。已收 4 份方案，待用户拍 4 点：
+   type 用 attribute 取代 fact？validity 三态？modal 不单列 preference？relation 处理？（详见 `docs/spec/memory_unit_spec.md` §5 与 `HANDOFF.md`）
+2. **L0-A2 全量评测未跑**（Qwen 已能跑；40+ 句 × 50s，可后台）。
+
+**待解决（未决问题）：**
+- **Memory Unit 的 level 归属**：L1-L3 到底是"同一对象成熟度"还是"不同抽象对象类"——003 老矛盾，**挂起**，勿仓促拍死，留 L1-L3/Consolidation 里程碑。
+- **L0 概念粒度口径需先统一**（避免上次 19% 的口径污染）。
+- **M5-b 密度曲线**：已判为已知（M5-b 已覆盖 in-cluster 噪声，微降非断崖）；除非用户想验证，否则不再追。
+
+**接下来（建议顺序）：**
+1. 拍 Memory Unit 4 点 → 升 spec v1.0 + 写 emo.py。
+2. 跑 L0-A2 评测（对比 死规则 19% / oracle 100%）。
+3. 换试验机则按 `docs/env/SETUP_env_rebuild.md` 重建环境。
+4. 论文补齐（外部基线 / 消融表 / 多 seed 误差线）在 L0 有结果后做。
+
+---
+
+## 📂 文档结构与规约
+
+- **会话记录规约**（`docs/sessions/`）：每次会话 = **三件套**，同一基名：
+  `<基名>_正文记录.md`（agent 整理，含决策）· `<基名>_readable.md`（从 jsonl 抽的可读全文）· `<基名>_raw.jsonl`（宿主逐字）。
+  基名 = `session_<YYYY-MM-DD>_<短主题>`。当前：
+  - `session_2026-09-05_lab_build_*`（前任：从空目录搭实验 M0–M5）
+  - `session_2026-09-05_memoryunit_y_正文记录.md`（本期：Memory Unit + Y）—— **其 `_readable.md`/`_raw.jsonl` 待补**
+- **报告规约**：实验报告 `experiment_report_<编号>.md` → `docs/experiment_reports/`。
+- docs 全目录见 **`docs/README.md`**。
+
+---
+
+## ⚙️ 运行（换机见 `docs/env/SETUP_env_rebuild.md`）
+
+```bash
+uv sync                                   # 清华源装依赖（torch cpu + transformers 供 Y）
+uv run python experiments/001_addressing/smoke_embedding.py   # 冒烟（自动下 bge）
+uv run python experiments/001_addressing/l0_qwen_smoke.py     # Y 概念归纳冒烟（需先下 Qwen 3GB）
 ```
+- 模型不入库：bge 首次自动下；Qwen 3GB 用 `curl --noproxy '*'` 直连 hf-mirror + 循环 `-C -` 续传（见 env/SETUP §5）。
+- 数据自动保存纪律：每次实验落盘 `data/eval/` + 记 `EXPERIMENT_LOG.md` + `git push`。
 
-## 数据自动保存纪律（重要）
-
-本项目以产出可发表的论文为长期目标，按可复现纪律保存，**每次实验运行结束当下自动归档，不拖延**：
-
-1. **运行脚本自落盘**：每个实验脚本运行结束，自己把结果（参数 + 指标）写成文件到 `data/eval/`——跑了就有数据，不依赖人记得。
-2. **结果归位**：语料与生成种子 → `data/synthetic/`；真值 → `data/gold/`；结果 → `data/eval/`。
-3. **日志 + 提交**：每次运行后更新 `EXPERIMENT_LOG.md`（commit / 参数 / 指标 / 结论）并 `git commit`。
-4. **随时强制保存**：说一句"保存"，即把当前一切落盘提交一次。
-
-## 结构与论文可复现
-
-- **代码版本**：git（根目录仓库），每次变更提交
-- **依赖版本**：`uv.lock` 精确锁定，可完全重建环境
-- **数据与真值**：`data/` 结构化保存，含随机种子（见 `data/README.md`）
-- **模型权重**：不入库，型号固定（`BAAI/bge-small-zh-v1.5`），复现时重下
-
+## 🏗 结构
 ```
-src/tms/
-  memory/          # EMO、概念图（M1 起）
-  embedding/       # 可插拔 embedding 后端
-  perception/      # L0 抽取（二期）
-  eval/            # 指标与评测
-experiments/001_addressing/   # 第一仗：三寻址对照
-data/              # 论文数据（synthetic/gold/eval）
-models/            # 本地模型权重缓存（不入库）
+src/tms/            源码包（EMO 待实现）
+experiments/001_addressing/   实验脚本（实际逻辑所在）
+data/               语料 + 结果（论文素材）
+models/             模型权重（不入库）
+docs/               交接/会话/规格/环境/报告
 ```
-
-详细见 PLAN.md。
