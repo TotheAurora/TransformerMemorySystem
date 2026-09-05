@@ -49,7 +49,7 @@
 1. `docs/README.md`（docs 地图）
 2. `docs/SESSION_….md`（前任记忆/决策/批判/待办）
 3. `docs/handoff/HANDOFF.md`(本文件)、`docs/EXPERIMENT_LOG.md`?→ 实验记录在**仓库根** `EXPERIMENT_LOG.md`
-4. `docs/sessions/session_2026-09-05_memoryunit_y_正文记录.md`（本期 Memory Unit+Y）
+4. `docs/sessions/session_2026-09-05-2_memoryunit_y_正文记录.md`（本期 Memory Unit+Y）
 5. `docs/spec/memory_unit_spec.md`、`docs/experiment_reports/experiment_report_001.md`
 6. `docs/env/SETUP_env_rebuild.md`（换机/试验机）
 7. 代码：`experiments/001_addressing/`、`src/tms/`

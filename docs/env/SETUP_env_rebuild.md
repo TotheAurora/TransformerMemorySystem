@@ -85,8 +85,8 @@ stat -c %s "$F"   # 应 = 3087467144
 |---|---|
 | **`docs/README.md`** | ⭐ docs 地图（导航 + 换机入口），先看这里 |
 | `docs/handoff/HANDOFF.md` | ⭐ 交接：角色铁律/状态/待办/硬知识 |
-| `docs/SESSION_….md` | 前任完整记忆 |
-| `docs/sessions/` | 会话/聊天记录（含本期 `session_2026-09-05_memoryunit_y_正文记录.md`） |
+| `docs/handoff/SESSION_….md` | 前任完整记忆 |
+| `docs/sessions/` | 会话/聊天记录（含本期 `session_2026-09-05-2_memoryunit_y_正文记录.md`） |
 | `docs/spec/memory_unit_spec.md` | Memory Unit 定稿草案(v0.1) |
 | `ROADMAP.md / PLAN.md / EXPERIMENT_LOG.md`（仓库根） | 路线/细则/运行记录 |
 

@@ -1,76 +1,88 @@
-# docs 导航（仓库地图 · v3）
+# docs 导航 + 命名规约（v4）
 
-> 给**新 agent / 换机后的你**。仓库根 README 讲了项目与接续清单；本文件是 **docs 地图 + 规约**。
+> 给**新 agent / 换机后的你**。仓库根 `README.md` 讲项目与接续；**本文件 = docs 地图 + 全局命名规约**。
 > GitHub 私有仓库（分支 `main`）：`https://github.com/Cloudtrace0/TransformerMemorySystem`
 
 ---
 
-## ⭐ 接班顺序（从仓库根 README 一路读到这之后）
+## 🧭 接班顺序（从仓库根一路读）
 
 1. 仓库根 `README.md`（项目/状态/接续清单）
-2. **本文**（docs 地图 + 规约）
+2. **本文**（docs 地图 + 命名规约）
 3. `handoff/HANDOFF.md` → `handoff/SESSION_….md`
-4. `sessions/`（按时间倒序）
+4. `sessions/`（按 日期-序号 **倒序**，读最新）
 5. `spec/` → 仓库根 `ROADMAP/PLAN/EXPERIMENT_LOG`
 6. `env/SETUP_env_rebuild.md`
 
 ---
 
-## 📁 目录结构（新文件照规约归位）
+## 📁 目录结构 + 命名规约（全局，新建文件照此）
 
-| 目录 | 放什么 | 当前文件 |
-|---|---|---|
-| `handoff/` | 交接 + 历史记忆 | `HANDOFF.md`、`SESSION_2026-09-05_CognitiveMemoryArchitecture.md` |
-| `sessions/` | 会话记录（三件套） | `session_2026-09-05_lab_build_*`、`session_2026-09-05_memoryunit_y_正文记录.md` |
-| `spec/` | 架构定稿 / 讨论 / 方案 | `memory_unit_spec.md`、`MEMORY_UNIT_DISCUSSION.md`、`plan_L0_local_llm.md` |
-| `env/` | 环境重建 / 网络坑 | `SETUP_env_rebuild.md` |
-| `experiment_reports/` | 实验报告（会增长） | `experiment_report_001.md` |
+### 通用规约
+- 目录名：小写、语义化。`docs/` 下按类别分：
+  | 目录 | 放什么 | 目录内文件前缀 |
+  |---|---|---|
+  | `handoff/` | 交接 + 历史记忆 | `HANDOFF`、`SESSION_…` |
+  | `sessions/` | 会话记录（三件套） | `session_<日期>-<序号>_<主题>` |
+  | `spec/` | 架构定稿 / 讨论 / 方案 | `memory_unit_spec`、`plan_<主题>` 等 |
+  | `env/` | 环境重建 / 网络坑 | `SETUP_…` |
+  | `experiment_reports/` | 实验报告 | `experiment_report_<编号>` |
 
----
+- 文件名：小写 + `snake_case`（会话/短主题用短横/下划线均可）；跨目录引用写 `docs/<目录>/<文件>`。
 
-## 📜 规约（重要）
-
-**① 会话记录三件套**（每次会话,同一基名）：存 `sessions/`
+### ① 会话命名（关键）——带当天序号
+**为何带序号**：同一天可能多台机子各跑一个会话，光靠日期会撞名。
 ```
-<基名>_正文记录.md    # agent 整理：user/assistant 实质往来 + 决策（快读用）
-<基名>_readable.md    # 从 raw.jsonl 抽取的可读对话全文
-<基名>_raw.jsonl      # 宿主逐字原始（Cherry "导出"功能产出）
-基名 = session_<YYYY-MM-DD>_<短主题>   # 如 session_2026-09-05_lab_build
+基名 = session_<YYYY-MM-DD>-<NN>_<短主题>
+NN   = 当天第几场（从 1 开始；01、02… 或 1、2 均可，排序建议补零到 2 位）
 ```
-> ⚠️ `_raw.jsonl` 只有宿主(Cherry)能导出逐字，agent 无法自造——导出后生成 `_readable.md`。
+例：`session_2026-09-05-1_lab_build`、`session_2026-09-05-2_memoryunit_y`
 
-**② 实验报告**：`experiment_report_<编号>.md` → `experiment_reports/`。
-**③ 架构方案**：`plan_<主题>.md`、`memory_unit_spec.md` 等 → `spec/`。
-**④ 跨目录引用**：写 `docs/<目录>/<文件>`。
+**取号规则（避免多机冲突）**：新建会话前，先 `git fetch` 看远程当天**已存在的最大 NN**，新会话取 **max+1**；不确定就先 pull 再写。
+
+**三件套**（同基名，存 `sessions/`）：
+```
+<基名>_正文记录.md   # agent 整理：user/assistant 实质往来 + 决策（快读）
+<基名>_readable.md   # 从 raw.jsonl 抽的可读全文
+<基名>_raw.jsonl     # 宿主逐字（仅 Cherry 能导出）
+```
+> 流程：会话结束 → 复制宿主 `.claude/projects/…jsonl` → `<基名>_raw.jsonl` → 跑 `uv run python scripts/jsonl_to_md.py <基名>_raw.jsonl <基名>_readable.md` → 写 `<基名>_正文记录.md`。
+
+### ② 实验报告
+`experiment_report_<编号>.md`（001 起补零 3 位）→ `experiment_reports/`。编号取已有最大 +1。
+
+### ③ 架构 / 方案 / 交接 / 环境
+- spec：`memory_unit_spec.md`、`plan_<主题>.md`、`<主题>_DISCUSSION.md`
+- handoff：`HANDOFF.md`（常驻，唯一，随时更新）
+- env：`SETUP_env_rebuild.md`（常驻，唯一）
 
 ---
 
 ## 各目录速查
 
 ### handoff/
-- `HANDOFF.md` — 交接（立即待办 / 硬知识 / 未决点）
-- `SESSION_….md` — 前任完整讨论/决策/批判
+- `HANDOFF.md` — 交接（立即待办 / 硬知识 / 未决点）——**每次会话后更新**
+- `SESSION_2026-09-05_CognitiveMemoryArchitecture.md` — 前任完整记忆
 
-### sessions/（倒序读最新）
-- `session_2026-09-05_memoryunit_y_正文记录.md` — **最新**：Memory Unit 讨论 + Y/Qwen + 环境
-- `session_2026-09-05_lab_build_正文记录.md` / `_readable.md` / `_raw.jsonl` — 从零搭实验 M0–M5
-- `session_2026-09-05_memoryunit_y_正文记录.md` / `_readable.md` / `_raw.jsonl` — Memory Unit + Y/Qwen（**三件套已齐**）
+### sessions/（按 日期-序号 倒序）
+- `session_2026-09-05-2_memoryunit_y_正文记录.md` — **最新**：Memory Unit + Y/Qwen + 环境（三件套齐）
+- `session_2026-09-05-1_lab_build_正文记录/readable/raw` — 从零搭实验 M0–M5
 
 ### spec/
-- `memory_unit_spec.md` — Memory Unit 定稿草案(v0.1, 含 §5 待拍点)
+- `memory_unit_spec.md`（v0.1，含 §5 待拍点）
 - `MEMORY_UNIT_DISCUSSION.md` — Memory Unit 讨论记录
-- `plan_L0_local_llm.md` — L0 本地小模型方案（通俗版）
+- `plan_L0_local_llm.md` — L0 本地小模型方案
 
 ### env/
-- `SETUP_env_rebuild.md` — 换机/试验机重建 + Qwen 下载法 + 网络坑
+- `SETUP_env_rebuild.md` — 换机/试验机重建 + Qwen 下载 + 网络坑
 
 ### experiment_reports/
-- `experiment_report_001.md` — 受控寻址机制成果（论文骨架第 1 章粗稿）
+- `experiment_report_001.md` — 受控寻址机制成果
 
 ---
 
-## 换机 / 试验机 三步
+## 换机 / 试验机三步
 
 1. `git clone https://github.com/Cloudtrace0/TransformerMemorySystem`（私有需登录）或物理拷贝。
 2. 装 Python3.11 + uv + git → `uv sync`（清华源）。
-3. 新 agent 按本页"接班顺序"读 → 从仓库根 README 的"接续清单"待办 1 继续。
+3. 新 agent 按本页"接班顺序"读 → 从仓库根 README "接续清单" 待办 1 继续。

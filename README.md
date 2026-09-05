@@ -55,9 +55,9 @@ GitHub（**私有**，分支 `main`）：`https://github.com/Cloudtrace0/Transfo
 
 - **会话记录规约**（`docs/sessions/`）：每次会话 = **三件套**，同一基名：
   `<基名>_正文记录.md`（agent 整理，含决策）· `<基名>_readable.md`（从 jsonl 抽的可读全文）· `<基名>_raw.jsonl`（宿主逐字）。
-  基名 = `session_<YYYY-MM-DD>_<短主题>`。当前：
-  - `session_2026-09-05_lab_build_*`（前任：从空目录搭实验 M0–M5）
-  - `session_2026-09-05_memoryunit_y_正文记录.md`（本期：Memory Unit + Y，三件套已齐）
+  基名 = `session_<YYYY-MM-DD>-<NN>_<短主题>`（NN=当天第几场，**多机同天不冲突**；取号规则见 `docs/README.md`）。当前：
+  - `session_2026-09-05-1_lab_build_*`（前任：从空目录搭实验 M0–M5）
+  - `session_2026-09-05-2_memoryunit_y_正文记录.md`（本期：Memory Unit + Y，三件套已齐）
 - **报告规约**：实验报告 `experiment_report_<编号>.md` → `docs/experiment_reports/`。
 - docs 全目录见 **`docs/README.md`**。
 
