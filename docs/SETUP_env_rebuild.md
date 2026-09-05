@@ -1,123 +1,115 @@
-# 环境与依赖重建清单（换电脑 / 换 agent / 恢复用）
+# 环境与依赖重建清单（换电脑 / 试验机 / 换 agent 恢复用）
 
-> 用途：项目"流动"。本清单让**新电脑 + 新 agent** 都能快速续跑。
-> 记录日：2026-09-05。仓库已托管 GitHub（**私有**）：`https://github.com/Cloudtrace0/TransformerMemorySystem`
+> 用途：项目"流动"。本清单让**新电脑 / 试验机 + 新 agent** 快速续跑。记录更新：2026-09-05。
+> 仓库（**私有**，分支 `main`）：`https://github.com/Cloudtrace0/TransformerMemorySystem`
 
 ---
 
-## 0. 先说清"项目根"（重要，别走错目录）
+## 0. 项目根 与 取回方式
 
-本文件写于旧机、路径曾写死为 `C:\TransformerMemorySystem`，已过时。
-**项目根 = 你把仓库放到的那个目录，随你迁移。** 下面所有命令里的 `REPO_ROOT`，一律替换成你实际放项目的位置。
-> 当前本机（2026-09-05）：项目在 `D:\Project\TransformerMemorySystem\Workplace\TransformerMemorySystem`。
+**项目根 = 你把仓库放到的目录。** 下面 `REPO_ROOT` 一律替换为实际位置。
+> 本机（2026-09-05）：`D:\Project\TransformerMemorySystem\Workplace\TransformerMemorySystem`
 
-取回项目有**两种方式**（任选其一，效果都含 git 历史）：
+**当前试验机配置（实测）**：Intel i3-4130（2 核 4 线程）/ 内存 8GB（可用约 3.4GB）/ GT 1030（当纯 CPU）。**比旧机(i5-1340P/15.7GB)弱**，跑 1.5B 慢、内存紧。
 
-- **方式 1 · 物理搬目录（已在同机流动）**：拷整个仓库目录（含 `.git/`）到新机任意位置即可，git 历史随目录保留。
-- **方式 2 · git clone（推荐给"全新电脑"）**：
+取回两种方式（任选，均含 git 历史）：
+- **物理拷贝**整个仓库目录（含 `.git/`）到新机；
+- **git clone**（全新电脑推荐）：
   ```
-  gh auth login                       # 若 gh 未登录
+  gh auth login
   git clone https://github.com/Cloudtrace0/TransformerMemorySystem.git REPO_ROOT
   cd REPO_ROOT
   ```
-  私有仓库需登录态；克隆下来即含全部历史与分支。
-
-> `.venv/` 和 `models/` 不入库（被 .gitignore 忽略），克隆后**没有**，按第 5 节重建即可。
+> `.venv/` 与 `models/` 不入库（.gitignore），克隆后没有，按下表重建/重下。
 
 ---
 
-## 1. 需要预装的三个工具（新机先装）
-- **Python 3.11**（本机用 `3.11.9`）
-- **uv**（依赖与虚拟环境管理器，替代 pip/venv）
-- **git**（+ 可选 `gh` CLI，用于 git clone / 以后推拉私有仓库）
+## 1. 预装工具
+- **Python 3.11**、**uv**、**git**（可选 gh，用于 clone/push 私有仓库）。
 
----
-
-## 2. 项目结构速览（都在仓库内，克隆即有）
+## 2. 结构速览
 ```
 REPO_ROOT/
-├─ pyproject.toml / uv.toml / uv.lock   # 依赖锁定 + 清华镜像源（已入库）
-├─ src/tms/                             # 源码包（当前多为空壳/占位）
-├─ experiments/001_addressing/          # 全部实验脚本（实际逻辑所在）
-├─ data/                                # 语料(synthetic) + 结果(eval)（论文素材，勿删）
-├─ models/                              # 本地模型权重 —— 不入库，需重下
-├─ scripts/                             # download_qwen_gguf.py 等
-└─ docs/                                # 交接/清单/报告（见第 6 节）
+├─ pyproject.toml / uv.toml / uv.lock   # 依赖锁定 + 清华源
+├─ src/tms/                             # 源码包（多为占位；EMO 待实现）
+├─ experiments/001_addressing/          # 实验脚本（实际逻辑所在）
+├─ data/                                # 语料 + 结果（论文素材）
+├─ models/                              # 本地模型（不入库，需重下）
+├─ scripts/                             # 下载脚本等
+└─ docs/                                # 交接/清单/记录（见 §6）
 ```
 
----
+## 3. Python 依赖（uv.lock 锁定）
+`numpy, networkx, fastembed, scikit-learn` + **`torch(cpu)`、`transformers`**（供 Y 跑本地小模型）。
+> 旧记的 `llama-cpp-python` **已弃用**（缺编译器、免编译源被墙）；uv.toml 里该索引已移除。
 
-## 3. Python 依赖
-`numpy, networkx, fastembed, scikit-learn`（版本由 `uv.lock` 精确锁定）。
-> `llama-cpp-python` **未装成功**（编译缺编译器、免编译源被墙）——Y 运行器待办，计划改 Ollama 或 transformers。
+## 4. uv 源
+- 默认**清华镜像** `https://pypi.tuna.tsinghua.edu.cn/simple`（uv.toml 已配，新机免设）。
 
----
-
-## 4. uv 源配置（已在 uv.toml，随仓库走，新机免设）
-- 默认走**清华镜像**（官方 pypi.org 在国内常超时）：`https://pypi.tuna.tsinghua.edu.cn/simple`
-- 另定义 `llamacpp_cpu` 索引——当前因 GitHub 被墙不可用（Y 待办）。
-
----
-
-## 5. 下载过的模型（权重不入库，新机需重下）
+## 5. 模型（不入库，需重下）
 | 模型 | 用途 | 大小 | 重下方式 |
 |---|---|---|---|
-| `BAAI/bge-small-zh-v1.5` | 中文 embedding（寻址实验） | ~90MB | 代码首次运行，fastembed 自动下载 |
-| `Qwen2.5-1.5B-Instruct` GGUF q4_k_m | 本地概念归纳（Y，运行器未成） | 1.04GB | 跑 `scripts/download_qwen_gguf.py` |
+| `BAAI/bge-small-zh-v1.5` | 中文 embedding | ~90MB | 代码首次运行自动下 |
+| `Qwen2.5-1.5B-Instruct`(原版) | Y 概念归纳 | **3.09GB** | 见下方 curl 直连法 |
 
-> HuggingFace 下载需先设镜像 + 禁 xet（见第 5.1 节网络坑）。
+### 5.1 Qwen 主权重下载（curl 直连 + 循环续传——稳定法）
+> Python(requests) 会走 Windows 系统代理导致大文件 SSL 断；**用 curl 绕过代理**。
+```bash
+cd REPO_ROOT
+mkdir -p models/qwen15
+BASE="https://hf-mirror.com/Qwen/Qwen2.5-1.5B-Instruct/resolve/main"
+# 配置文件
+for f in config.json generation_config.json merges.txt tokenizer.json tokenizer_config.json vocab.json; do
+  curl -sL --noproxy '*' "$BASE/$f" -o "models/qwen15/$f"; sleep 1
+done
+# 主权重 model.safetensors（3,087,467,144 字节；循环续传直到达标）
+TARGET=3087467144; F="models/qwen15/model.safetensors"
+while [ "$(stat -c %s "$F" 2>/dev/null || echo 0)" -lt "$TARGET" ]; do
+  curl -sL --noproxy '*' -C - --max-time 280 -o "$F" "$BASE/model.safetensors"
+  sleep 2
+done
+stat -c %s "$F"   # 应 = 3087467144
+```
 
-### 5.1 网络坑与解法（本机踩过，新机照设）
-1. **pypi 官方源超时** → uv 走清华镜像（uv.toml 已配，自动）。
-2. **HuggingFace xet 协议报 401** → 设环境变量 `HF_HUB_DISABLE_XET=1` + `HF_ENDPOINT=https://hf-mirror.com`。
-3. **llama-cpp-python 在 Windows 需编译器** → 本机没有 → **勿用源码装**；改走 Ollama / transformers。
-4. 下模型时禁符号链接警告：`HF_HUB_DISABLE_SYMLINKS_WARNING=1`。
+### 5.2 网络坑汇总（本机踩过）
+1. **pypi 官方源超时** → uv 走清华（uv.toml）。
+2. **HuggingFace xet 报 401** → `HF_HUB_DISABLE_XET=1` + `HF_ENDPOINT=https://hf-mirror.com`。
+3. **llama-cpp 需编译器/免编译源被墙** → 弃用，改 transformers。
+4. **Python 大文件下载走系统代理 → SSL EOF** → 用 `curl --noproxy '*'` 直连 + `-C -` 循环续传。
+5. 下载模型禁符号链接警告：`HF_HUB_DISABLE_SYMLINKS_WARNING=1`。
 
 ---
 
-## 6. 交给"新 agent"快速接手的钥匙文件（都在 docs/，已随仓库走）
+## 6. 交给"新 agent / 换机"的钥匙文件（docs/）
 | 文件 | 作用 |
 |---|---|
-| **`docs/HANDOFF.md`** | ⭐ 给新 agent 的交接：角色铁律 / 30秒状态 / 立即待办 / 硬知识 / 未决点 / 先读哪些 |
-| `docs/SESSION_2026-09-05_….md` | 你最主要的前任记忆：全部讨论/决策/实验/待办 |
-| `docs/experiment_report_001.md` | 受控机制成果（论文骨架第 1 章粗稿） |
-| `docs/conversation_readable_2026-09-05.md` | 从零搭建的完整对话脉络 |
-| `ROADMAP.md` / `PLAN.md` / `EXPERIMENT_LOG.md` | 路线 / 细则 / 逐次运行记录 |
-
-> 换 agent 时给新 agent 一句话即可："读 `docs/HANDOFF.md` 和 `docs/SESSION_….md`，这是『Transformer 认知记忆架构』项目交接文档，读完复述我从哪开始。"
-
----
+| **`docs/README.md`** | ⭐ docs 地图（导航 + 换机入口），先看这里 |
+| `docs/HANDOFF.md` | ⭐ 交接：角色铁律/状态/待办/硬知识 |
+| `docs/SESSION_….md` | 前任完整记忆 |
+| `docs/sessions/` | 会话/聊天记录（含本期 `session_…_MU_and_Y.md`） |
+| `docs/memory_unit_spec.md` | Memory Unit 定稿草案(v0.1) |
+| `ROADMAP.md / PLAN.md / EXPERIMENT_LOG.md`（仓库根） | 路线/细则/运行记录 |
 
 ## 7. 重建步骤（新机照做）
-```powershell
-# ① 取回项目：git clone（见第 0 节）或物理拷贝目录到 REPO_ROOT
-
-# ② 建虚拟环境并装依赖（自动读 uv.toml 清华镜像；首次需联网）
+```bash
+git clone https://github.com/Cloudtrace0/TransformerMemorySystem.git REPO_ROOT  # 或拷目录
 cd REPO_ROOT
-uv sync
-
-# ③ 冒烟：验证中文 embedding 能跑（首次自动下 bge-small-zh）
-uv run python experiments/001_addressing/smoke_embedding.py
-
-# ④ 确认 git 干净（data/ src/ docs/ 均已提交）
-git status          # 应为 clean
-git log --oneline   # 能看到完整历史
+uv sync                                          # 清华源，装依赖
+uv run python experiments/001_addressing/smoke_embedding.py   # 冒烟(自动下 bge)
+git status && git log --oneline                   # 确认干净/历史在
 ```
-> 若需 Y 模型：跑 `uv run python scripts/download_qwen_gguf.py`（1.04GB）。
+> 需 Y：按 §5.1 下 Qwen(3GB)。
 
----
-
-## 8. 验机 / 可复现常用命令
-```powershell
-uv run python experiments/001_addressing/generate_corpus.py        # 造基础语料
-uv run python experiments/001_addressing/run_eval_generic.py data/synthetic/corpus_personal.json   # 寻址对比
-uv run python experiments/001_addressing/scale_generate.py         # 大规模语料
-uv run python experiments/001_addressing/l0_rule.py                # L0 规则抽取基线
-uv run python experiments/001_addressing/concept_cluster.py        # 概念聚类验证
-uv run python experiments/001_addressing/scale_study.py            # 规模研究
+## 8. 验机 / 常用命令
+```bash
+uv run python experiments/001_addressing/run_eval_generic.py data/synthetic/corpus_personal.json
+uv run python experiments/001_addressing/l0_rule.py          # L0 规则基线
+uv run python experiments/001_addressing/l0_qwen_smoke.py    # Y 概念归纳冒烟(Qwen)
+uv run python experiments/001_addressing/concept_cluster.py  # 概念聚类
+uv run python experiments/001_addressing/scale_study.py      # 规模研究
 ```
 
 ## 9. 换机后建议顺序
-1. 跑第 7 节 ③④ 确认环境恢复成功；
-2. 把 `docs/HANDOFF.md` 交给新 agent 读，从"HANDOFF 第 3 节待办 1（Y 运行器）"或你指定点继续；
-3. 之后每次实验运行，按纪律自动落盘 `data/eval/` + 记 `EXPERIMENT_LOG.md` + `git push`（远程已是私有仓库）。
+1. §7 冒烟通过 → 环境 OK。
+2. 读 `docs/README.md` → 让新 agent 读 `docs/HANDOFF.md` 接手。
+3. 每次实验落盘 `data/eval/` + 记 `EXPERIMENT_LOG.md` + `git push`。
