@@ -3,3 +3,8 @@
 [[index]]
 url = "https://pypi.tuna.tsinghua.edu.cn/simple"
 default = true
+
+# llama-cpp-python 免编译 CPU 轮子源（Windows 官方源无 wheel，会现场编译失败）
+[[index]]
+name = "llamacpp_cpu"
+url = "https://abetlen.github.io/llama-cpp-python/whl/cpu"
