@@ -1,0 +1,33 @@
+{
+  "results": [
+    {
+      "library_size": 60,
+      "pure_recall": 0.2,
+      "pure_std": 0.0,
+      "emo_recall": 1.0,
+      "emo_std": 0.0
+    },
+    {
+      "library_size": 120,
+      "pure_recall": 0.2,
+      "pure_std": 0.0,
+      "emo_recall": 1.0,
+      "emo_std": 0.0
+    },
+    {
+      "library_size": 240,
+      "pure_recall": 0.2,
+      "pure_std": 0.0,
+      "emo_recall": 1.0,
+      "emo_std": 0.0
+    },
+    {
+      "library_size": 480,
+      "pure_recall": 0.2,
+      "pure_std": 0.0,
+      "emo_recall": 1.0,
+      "emo_std": 0.0
+    }
+  ],
+  "n_query": 20
+}
