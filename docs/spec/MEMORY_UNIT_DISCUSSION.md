@@ -1,7 +1,7 @@
 # Memory Unit 讨论记录（本会话整理版）
 
 > 性质：**整理版，非逐字对话**。记录本会话中"我(研究协同官)与用户"围绕 Memory Unit 的直接讨论。
-> 正式定稿结构见 **`docs/memory_unit_spec.md`(spec v0.1)**。本文是讨论过程与理由的沉淀，供回看、决策与论文引用。
+> 正式定稿结构见 **`docs/spec/memory_unit_spec.md`(spec v0.1)**。本文是讨论过程与理由的沉淀，供回看、决策与论文引用。
 > 日期：2026-09-05 ｜ 本会话。
 
 ---
@@ -109,7 +109,7 @@ evidence 不能只是一串"文本+时间戳"，将来是 Memory Graph / 逻辑�
 
 ## 5. 落盘 memory_unit_spec.md(spec v0.1)
 
-经上述讨论收敛，创建 `docs/memory_unit_spec.md`：
+经上述讨论收敛，创建 `docs/spec/memory_unit_spec.md`：
 - 五元骨架 C/R/T/S/E 一图 + 每元二级字段表；
 - type / modal / validity 取值简表；
 - 文末 §5 列待拍点。

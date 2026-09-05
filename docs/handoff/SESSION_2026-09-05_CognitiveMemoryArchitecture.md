@@ -73,7 +73,7 @@
 
 ## 5. 待办 / 未决（下次接续从这开始）
 1. **[Y 执行]** 装运行器：先试 Ollama 拉 qwen2.5:1.5b；失败落 transformers+torch(原模型,下载更大约3.5-4GB)。跑概念归纳 vs 规则19%。
-2. **[EMO 定稿]** 把最新决定落 `docs/memory_unit_spec.md` + 写 `src/tms/memory/emo.py`。字段取舍待用户拍：Type 含不含；abstraction vs modal 拆分；owner/subject 拆不拆（为多用户建议拆）。
+2. **[EMO 定稿]** 把最新决定落 `docs/spec/memory_unit_spec.md` + 写 `src/tms/memory/emo.py`。字段取舍待用户拍：Type 含不含；abstraction vs modal 拆分；owner/subject 拆不拆（为多用户建议拆）。
 3. **[写论文]** 补正式外部基线(RAG/MemGPT式)、消融表、多-seed误差线；把 M0-M5 写进 experiment_report_001(已有粗稿)。
 4. **[迁移]** 见 SETUP_env_rebuild.md；搬到新电脑。
 
@@ -82,4 +82,4 @@
 - 工程：PLAN.md / ROADMAP.md / EXPERIMENT_LOG.md / README.md / uv.toml / uv.lock
 - 实验：experiments/001_addressing/（generate_corpus*.py, scale_generate.py, run_eval_generic.py, scale_study.py, l0_rule.py, concept_cluster.py, run_addressing*.py, sanity_embedding.py）
 - 数据：data/synthetic/*.json；data/eval/*.json
-- 报告/规划：docs/experiment_report_001.md；docs/plan_L0_local_llm.md
+- 报告/规划：docs/experiment_reports/experiment_report_001.md；docs/spec/plan_L0_local_llm.md

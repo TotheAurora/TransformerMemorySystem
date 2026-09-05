@@ -19,7 +19,7 @@
 - 全部托管私有 GitHub，`main` 分支；`models/` 不入库（重下见 SETUP §5）。
 
 ## 3. 立即待办（按序）
-1. **Memory Unit spec 定稿 + emo.py**：`docs/memory_unit_spec.md`(v0.1) → 升 v1.0 + 写 `src/tms/memory/emo.py`。
+1. **Memory Unit spec 定稿 + emo.py**：`docs/spec/memory_unit_spec.md`(v0.1) → 升 v1.0 + 写 `src/tms/memory/emo.py`。
    - 已收 4 份方案，收敛待拍 4 点：type 用 attribute 取代 fact？validity 三态？modal 不单列 preference？relation 处理？
    - 外部批判建议吸收：append-only/Supersede(简化版)、Evidence 拆 Source/Lineage 双锚、S 字段分动力学。
    - **level 归属挂起待决**：L1-L3 是"同物成熟度"还是"不同对象类"——003 老矛盾，勿仓促拍死，留 L1-L3/Consolidation 里程碑。
@@ -48,10 +48,10 @@
 ## 7. 接手前先读（按序）
 1. `docs/README.md`（docs 地图）
 2. `docs/SESSION_….md`（前任记忆/决策/批判/待办）
-3. `docs/HANDOFF.md`(本文件)、`docs/EXPERIMENT_LOG.md`?→ 实验记录在**仓库根** `EXPERIMENT_LOG.md`
+3. `docs/handoff/HANDOFF.md`(本文件)、`docs/EXPERIMENT_LOG.md`?→ 实验记录在**仓库根** `EXPERIMENT_LOG.md`
 4. `docs/sessions/session_2026-09-05_MU_and_Y.md`（本期 Memory Unit+Y）
-5. `docs/memory_unit_spec.md`、`docs/experiment_report_001.md`
-6. `docs/SETUP_env_rebuild.md`（换机/试验机）
+5. `docs/spec/memory_unit_spec.md`、`docs/experiment_reports/experiment_report_001.md`
+6. `docs/env/SETUP_env_rebuild.md`（换机/试验机）
 7. 代码：`experiments/001_addressing/`、`src/tms/`
 
 ## 8. 和用户继续时怎么开口

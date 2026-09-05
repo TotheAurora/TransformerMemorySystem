@@ -84,10 +84,10 @@ stat -c %s "$F"   # 应 = 3087467144
 | 文件 | 作用 |
 |---|---|
 | **`docs/README.md`** | ⭐ docs 地图（导航 + 换机入口），先看这里 |
-| `docs/HANDOFF.md` | ⭐ 交接：角色铁律/状态/待办/硬知识 |
+| `docs/handoff/HANDOFF.md` | ⭐ 交接：角色铁律/状态/待办/硬知识 |
 | `docs/SESSION_….md` | 前任完整记忆 |
 | `docs/sessions/` | 会话/聊天记录（含本期 `session_…_MU_and_Y.md`） |
-| `docs/memory_unit_spec.md` | Memory Unit 定稿草案(v0.1) |
+| `docs/spec/memory_unit_spec.md` | Memory Unit 定稿草案(v0.1) |
 | `ROADMAP.md / PLAN.md / EXPERIMENT_LOG.md`（仓库根） | 路线/细则/运行记录 |
 
 ## 7. 重建步骤（新机照做）
@@ -111,5 +111,5 @@ uv run python experiments/001_addressing/scale_study.py      # 规模研究
 
 ## 9. 换机后建议顺序
 1. §7 冒烟通过 → 环境 OK。
-2. 读 `docs/README.md` → 让新 agent 读 `docs/HANDOFF.md` 接手。
+2. 读 `docs/README.md` → 让新 agent 读 `docs/handoff/HANDOFF.md` 接手。
 3. 每次实验落盘 `data/eval/` + 记 `EXPERIMENT_LOG.md` + `git push`。
