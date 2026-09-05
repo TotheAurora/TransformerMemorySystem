@@ -1,0 +1,5 @@
+# uv 全局配置（放项目根，随项目走）
+# 原因：本机访问 Python 官方源 pypi.org 超时，固定走清华镜像，稳定且在国内快。
+[[index]]
+url = "https://pypi.tuna.tsinghua.edu.cn/simple"
+default = true

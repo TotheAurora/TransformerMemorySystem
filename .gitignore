@@ -1,0 +1,9 @@
+# 不入库：虚拟环境与本地模型缓存（复现时按型号重新下载即可）
+.venv/
+models/
+__pycache__/
+*.pyc
+
+# 操作系统临时
+.DS_Store
+Thumbs.db
