@@ -1,0 +1,165 @@
+{
+  "rows": [
+    {
+      "query": "Q01",
+      "trap": "居所迁移",
+      "gold": "M02",
+      "pure_top1_hit": 1,
+      "pure_top3_hit": 1,
+      "pure_gold_rank": 1,
+      "concept_hit": 1,
+      "concept_candidates": 2,
+      "hybrid_rank": 1
+    },
+    {
+      "query": "Q02",
+      "trap": "偏好反转",
+      "gold": "M04",
+      "pure_top1_hit": 0,
+      "pure_top3_hit": 1,
+      "pure_gold_rank": 2,
+      "concept_hit": 1,
+      "concept_candidates": 2,
+      "hybrid_rank": 2
+    },
+    {
+      "query": "Q03",
+      "trap": "偏好反转",
+      "gold": "M06",
+      "pure_top1_hit": 0,
+      "pure_top3_hit": 1,
+      "pure_gold_rank": 2,
+      "concept_hit": 1,
+      "concept_candidates": 2,
+      "hybrid_rank": 2
+    },
+    {
+      "query": "Q04",
+      "trap": "偏好反转",
+      "gold": "M08",
+      "pure_top1_hit": 0,
+      "pure_top3_hit": 1,
+      "pure_gold_rank": 2,
+      "concept_hit": 1,
+      "concept_candidates": 2,
+      "hybrid_rank": 2
+    },
+    {
+      "query": "Q05",
+      "trap": "偏好反转",
+      "gold": "M10",
+      "pure_top1_hit": 0,
+      "pure_top3_hit": 1,
+      "pure_gold_rank": 2,
+      "concept_hit": 1,
+      "concept_candidates": 2,
+      "hybrid_rank": 2
+    },
+    {
+      "query": "Q06",
+      "trap": "一词多义",
+      "gold": "M14",
+      "pure_top1_hit": 1,
+      "pure_top3_hit": 1,
+      "pure_gold_rank": 1,
+      "concept_hit": 1,
+      "concept_candidates": 1,
+      "hybrid_rank": 1
+    },
+    {
+      "query": "Q07",
+      "trap": "一词多义",
+      "gold": "M16",
+      "pure_top1_hit": 1,
+      "pure_top3_hit": 1,
+      "pure_gold_rank": 1,
+      "concept_hit": 1,
+      "concept_candidates": 1,
+      "hybrid_rank": 1
+    },
+    {
+      "query": "Q08",
+      "trap": "普通",
+      "gold": "M11",
+      "pure_top1_hit": 1,
+      "pure_top3_hit": 1,
+      "pure_gold_rank": 1,
+      "concept_hit": 1,
+      "concept_candidates": 2,
+      "hybrid_rank": 1
+    },
+    {
+      "query": "Q09",
+      "trap": "普通",
+      "gold": "M12",
+      "pure_top1_hit": 1,
+      "pure_top3_hit": 1,
+      "pure_gold_rank": 1,
+      "concept_hit": 1,
+      "concept_candidates": 2,
+      "hybrid_rank": 1
+    },
+    {
+      "query": "Q10",
+      "trap": "主体区分",
+      "gold": "M18",
+      "pure_top1_hit": 1,
+      "pure_top3_hit": 1,
+      "pure_gold_rank": 1,
+      "concept_hit": 1,
+      "concept_candidates": 2,
+      "hybrid_rank": 1
+    },
+    {
+      "query": "Q11",
+      "trap": "主体区分",
+      "gold": "M21",
+      "pure_top1_hit": 0,
+      "pure_top3_hit": 1,
+      "pure_gold_rank": 2,
+      "concept_hit": 1,
+      "concept_candidates": 2,
+      "hybrid_rank": 2
+    },
+    {
+      "query": "Q12",
+      "trap": "普通",
+      "gold": "M22",
+      "pure_top1_hit": 1,
+      "pure_top3_hit": 1,
+      "pure_gold_rank": 1,
+      "concept_hit": 1,
+      "concept_candidates": 1,
+      "hybrid_rank": 1
+    },
+    {
+      "query": "Q13",
+      "trap": "普通",
+      "gold": "M23",
+      "pure_top1_hit": 1,
+      "pure_top3_hit": 1,
+      "pure_gold_rank": 1,
+      "concept_hit": 1,
+      "concept_candidates": 1,
+      "hybrid_rank": 1
+    },
+    {
+      "query": "Q14",
+      "trap": "普通",
+      "gold": "M13",
+      "pure_top1_hit": 1,
+      "pure_top3_hit": 1,
+      "pure_gold_rank": 1,
+      "concept_hit": 1,
+      "concept_candidates": 1,
+      "hybrid_rank": 1
+    }
+  ],
+  "summary": {
+    "pure_recall_top1": 0.643,
+    "pure_recall_top3": 1.0,
+    "concept_hit_rate": 1.0,
+    "concept_avg_candidates": 1.64,
+    "hybrid_top1_rate": 0.643
+  }
+}
