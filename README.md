@@ -2,6 +2,12 @@
 
 认知记忆架构 · 第一里程碑实验工程。
 
+> 🖥 **换新电脑 / 交给新 agent(开箱三步)**
+> 1. 取回仓库:`git clone https://github.com/Cloudtrace0/TransformerMemorySystem`(私有),或物理拷贝目录。
+> 2. 装 Python 3.11 + uv + git → 在项目根 `uv sync` → `uv run python experiments/001_addressing/smoke_embedding.py` 验机。
+> 3. 让新 agent 读 **`docs/HANDOFF.md`**(给新 agent 的交接:状态/待办/硬知识),再按需 `docs/SETUP_env_rebuild.md`。
+> 详细重建清单见 **`docs/SETUP_env_rebuild.md`**。
+
 **要回答的命题（P0-1）**：受控合成中文长对话上，显式 Concept 组织层相对「纯 embedding 检索」是否带来可归因的寻址增益。
 
 **消融次序**：先 Q2（gold 注入下的寻址归因，隔离 L0 噪声）→ 后 Q1（L0 抽取鲁棒性）。
