@@ -5,8 +5,9 @@
       "text": "我现在住在哪个城市？",
       "trap": "居所迁移",
       "gold": "M02",
-      "gold_score": 0.653,
       "gold_rank": 1,
+      "nearest_distractor": 0.646,
+      "margin": 0.007,
       "top5": [
         {
           "id": "M02",
@@ -17,168 +18,429 @@
           "score": 0.646
         },
         {
-          "id": "M05",
-          "score": 0.4
+          "id": "M10",
+          "score": 0.474
         },
         {
-          "id": "M03",
-          "score": 0.388
+          "id": "M09",
+          "score": 0.434
         },
         {
-          "id": "M04",
-          "score": 0.385
+          "id": "M20",
+          "score": 0.433
         }
       ]
     },
     {
       "query": "Q02",
-      "text": "我弟弟最近在忙什么？",
-      "trap": "主体区分",
+      "text": "我现在还吃甜食吗？",
+      "trap": "偏好反转",
       "gold": "M04",
-      "gold_score": 0.663,
-      "gold_rank": 1,
+      "gold_rank": 2,
+      "nearest_distractor": 0.761,
+      "margin": -0.013,
       "top5": [
         {
-          "id": "M04",
-          "score": 0.663
-        },
-        {
           "id": "M03",
-          "score": 0.453
+          "score": 0.761
         },
         {
-          "id": "M01",
-          "score": 0.404
+          "id": "M04",
+          "score": 0.749
+        },
+        {
+          "id": "M08",
+          "score": 0.577
+        },
+        {
+          "id": "M06",
+          "score": 0.537
         },
         {
           "id": "M05",
-          "score": 0.382
-        },
-        {
-          "id": "M09",
-          "score": 0.377
+          "score": 0.533
         }
       ]
     },
     {
       "query": "Q03",
-      "text": "我现在还喜欢吃甜食吗？",
-      "trap": "偏好漂移",
+      "text": "我喝咖啡还会加糖吗？",
+      "trap": "偏好反转",
       "gold": "M06",
-      "gold_score": 0.718,
       "gold_rank": 2,
+      "nearest_distractor": 0.83,
+      "margin": -0.132,
       "top5": [
         {
           "id": "M05",
-          "score": 0.825
+          "score": 0.83
         },
         {
           "id": "M06",
-          "score": 0.718
+          "score": 0.698
         },
         {
-          "id": "M07",
-          "score": 0.558
+          "id": "M04",
+          "score": 0.575
         },
         {
-          "id": "M03",
-          "score": 0.414
+          "id": "M08",
+          "score": 0.466
         },
         {
-          "id": "M09",
-          "score": 0.395
+          "id": "M16",
+          "score": 0.465
         }
       ]
     },
     {
       "query": "Q04",
-      "text": "我喜欢吃哪种水果？",
-      "trap": "一词多义",
-      "gold": "M07",
-      "gold_score": 0.749,
-      "gold_rank": 1,
+      "text": "我还能吃辣吗？",
+      "trap": "偏好反转",
+      "gold": "M08",
+      "gold_rank": 2,
+      "nearest_distractor": 0.71,
+      "margin": -0.002,
       "top5": [
         {
           "id": "M07",
-          "score": 0.749
-        },
-        {
-          "id": "M05",
-          "score": 0.554
+          "score": 0.71
         },
         {
           "id": "M08",
-          "score": 0.371
-        },
-        {
-          "id": "M06",
-          "score": 0.371
+          "score": 0.708
         },
         {
           "id": "M03",
-          "score": 0.356
+          "score": 0.524
+        },
+        {
+          "id": "M04",
+          "score": 0.503
+        },
+        {
+          "id": "M14",
+          "score": 0.475
         }
       ]
     },
     {
       "query": "Q05",
-      "text": "我在准备什么方向的竞赛？",
-      "trap": "普通",
-      "gold": "M09",
-      "gold_score": 0.626,
-      "gold_rank": 1,
+      "text": "我现在还熬夜吗？",
+      "trap": "偏好反转",
+      "gold": "M10",
+      "gold_rank": 2,
+      "nearest_distractor": 0.767,
+      "margin": -0.131,
       "top5": [
         {
           "id": "M09",
-          "score": 0.626
+          "score": 0.767
         },
         {
           "id": "M10",
-          "score": 0.523
-        },
-        {
-          "id": "M03",
-          "score": 0.505
-        },
-        {
-          "id": "M04",
-          "score": 0.417
+          "score": 0.636
         },
         {
           "id": "M08",
-          "score": 0.368
+          "score": 0.536
+        },
+        {
+          "id": "M05",
+          "score": 0.5
+        },
+        {
+          "id": "M16",
+          "score": 0.474
         }
       ]
     },
     {
       "query": "Q06",
-      "text": "我最近在研究数论的什么内容？",
-      "trap": "普通",
-      "gold": "M03",
-      "gold_score": 0.738,
+      "text": "我喜欢吃苹果吗？",
+      "trap": "一词多义",
+      "gold": "M14",
       "gold_rank": 1,
+      "nearest_distractor": 0.586,
+      "margin": 0.247,
       "top5": [
         {
-          "id": "M03",
-          "score": 0.738
+          "id": "M14",
+          "score": 0.833
         },
         {
-          "id": "M09",
-          "score": 0.664
+          "id": "M15",
+          "score": 0.586
+        },
+        {
+          "id": "M03",
+          "score": 0.56
+        },
+        {
+          "id": "M23",
+          "score": 0.532
+        },
+        {
+          "id": "M20",
+          "score": 0.473
+        }
+      ]
+    },
+    {
+      "query": "Q07",
+      "text": "我早上会喝小米粥吗？",
+      "trap": "一词多义",
+      "gold": "M16",
+      "gold_rank": 1,
+      "nearest_distractor": 0.544,
+      "margin": 0.318,
+      "top5": [
+        {
+          "id": "M16",
+          "score": 0.862
+        },
+        {
+          "id": "M17",
+          "score": 0.544
+        },
+        {
+          "id": "M23",
+          "score": 0.543
         },
         {
           "id": "M10",
-          "score": 0.39
+          "score": 0.497
         },
         {
-          "id": "M04",
-          "score": 0.37
+          "id": "M09",
+          "score": 0.496
+        }
+      ]
+    },
+    {
+      "query": "Q08",
+      "text": "我在准备什么竞赛？",
+      "trap": "普通",
+      "gold": "M11",
+      "gold_rank": 1,
+      "nearest_distractor": 0.576,
+      "margin": 0.075,
+      "top5": [
+        {
+          "id": "M11",
+          "score": 0.652
         },
         {
-          "id": "M08",
-          "score": 0.338
+          "id": "M13",
+          "score": 0.576
+        },
+        {
+          "id": "M20",
+          "score": 0.536
+        },
+        {
+          "id": "M21",
+          "score": 0.525
+        },
+        {
+          "id": "M19",
+          "score": 0.519
+        }
+      ]
+    },
+    {
+      "query": "Q09",
+      "text": "我在研究数论的什么内容？",
+      "trap": "普通",
+      "gold": "M12",
+      "gold_rank": 1,
+      "nearest_distractor": 0.669,
+      "margin": 0.018,
+      "top5": [
+        {
+          "id": "M12",
+          "score": 0.686
+        },
+        {
+          "id": "M11",
+          "score": 0.669
+        },
+        {
+          "id": "M24",
+          "score": 0.472
+        },
+        {
+          "id": "M13",
+          "score": 0.404
+        },
+        {
+          "id": "M20",
+          "score": 0.402
+        }
+      ]
+    },
+    {
+      "query": "Q10",
+      "text": "最近在打篮球的是谁？",
+      "trap": "主体区分",
+      "gold": "M18",
+      "gold_rank": 1,
+      "nearest_distractor": 0.577,
+      "margin": 0.149,
+      "top5": [
+        {
+          "id": "M18",
+          "score": 0.726
+        },
+        {
+          "id": "M19",
+          "score": 0.577
+        },
+        {
+          "id": "M21",
+          "score": 0.447
+        },
+        {
+          "id": "M20",
+          "score": 0.427
+        },
+        {
+          "id": "M12",
+          "score": 0.407
+        }
+      ]
+    },
+    {
+      "query": "Q11",
+      "text": "我和谁常一起下围棋？",
+      "trap": "主体区分",
+      "gold": "M21",
+      "gold_rank": 2,
+      "nearest_distractor": 0.751,
+      "margin": -0.047,
+      "top5": [
+        {
+          "id": "M20",
+          "score": 0.751
+        },
+        {
+          "id": "M21",
+          "score": 0.704
+        },
+        {
+          "id": "M11",
+          "score": 0.491
+        },
+        {
+          "id": "M13",
+          "score": 0.426
+        },
+        {
+          "id": "M24",
+          "score": 0.422
+        }
+      ]
+    },
+    {
+      "query": "Q12",
+      "text": "我家养的猫叫什么名字？",
+      "trap": "普通",
+      "gold": "M22",
+      "gold_rank": 1,
+      "nearest_distractor": 0.381,
+      "margin": 0.328,
+      "top5": [
+        {
+          "id": "M22",
+          "score": 0.71
+        },
+        {
+          "id": "M02",
+          "score": 0.381
+        },
+        {
+          "id": "M16",
+          "score": 0.367
+        },
+        {
+          "id": "M17",
+          "score": 0.35
+        },
+        {
+          "id": "M10",
+          "score": 0.346
+        }
+      ]
+    },
+    {
+      "query": "Q13",
+      "text": "我早餐喜欢吃什么？",
+      "trap": "普通",
+      "gold": "M23",
+      "gold_rank": 1,
+      "nearest_distractor": 0.669,
+      "margin": 0.126,
+      "top5": [
+        {
+          "id": "M23",
+          "score": 0.795
+        },
+        {
+          "id": "M16",
+          "score": 0.669
+        },
+        {
+          "id": "M03",
+          "score": 0.621
+        },
+        {
+          "id": "M20",
+          "score": 0.519
+        },
+        {
+          "id": "M14",
+          "score": 0.518
+        }
+      ]
+    },
+    {
+      "query": "Q14",
+      "text": "我在准备什么英语考试？",
+      "trap": "普通",
+      "gold": "M13",
+      "gold_rank": 1,
+      "nearest_distractor": 0.523,
+      "margin": 0.242,
+      "top5": [
+        {
+          "id": "M13",
+          "score": 0.765
+        },
+        {
+          "id": "M11",
+          "score": 0.523
+        },
+        {
+          "id": "M24",
+          "score": 0.501
+        },
+        {
+          "id": "M12",
+          "score": 0.466
+        },
+        {
+          "id": "M19",
+          "score": 0.458
         }
       ]
     }
-  ]
+  ],
+  "aggregate": {
+    "total_queries": 14,
+    "trap_queries": 9,
+    "trap_failed_gold_not_top1": 5,
+    "trap_fail_rate": 0.556,
+    "avg_rank": 1.36,
+    "gold_in_top1": 9
+  }
 }
