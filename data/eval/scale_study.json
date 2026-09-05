@@ -1,33 +1,45 @@
 {
+  "n_query": 26,
   "results": [
     {
-      "library_size": 60,
-      "pure_recall": 0.2,
+      "confound_per_concept": 0,
+      "library_size": 46,
+      "pure_recall": 0.385,
       "pure_std": 0.0,
       "emo_recall": 1.0,
       "emo_std": 0.0
     },
     {
-      "library_size": 120,
-      "pure_recall": 0.2,
+      "confound_per_concept": 1,
+      "library_size": 72,
+      "pure_recall": 0.385,
       "pure_std": 0.0,
       "emo_recall": 1.0,
       "emo_std": 0.0
     },
     {
-      "library_size": 240,
-      "pure_recall": 0.2,
-      "pure_std": 0.0,
+      "confound_per_concept": 2,
+      "library_size": 98,
+      "pure_recall": 0.359,
+      "pure_std": 0.018,
       "emo_recall": 1.0,
       "emo_std": 0.0
     },
     {
-      "library_size": 480,
-      "pure_recall": 0.2,
+      "confound_per_concept": 3,
+      "library_size": 124,
+      "pure_recall": 0.346,
+      "pure_std": 0.031,
+      "emo_recall": 1.0,
+      "emo_std": 0.0
+    },
+    {
+      "confound_per_concept": 5,
+      "library_size": 176,
+      "pure_recall": 0.346,
       "pure_std": 0.0,
       "emo_recall": 1.0,
       "emo_std": 0.0
     }
-  ],
-  "n_query": 20
+  ]
 }

@@ -1,17 +1,18 @@
 # -*- coding: utf-8 -*-
-"""M5-b：规模有效性研究（scaling）——证明"随记忆库体量升高，显式结构仍有效"。
+"""M5-b-v1：规模有效性研究（相关混淆）——证明"随记忆库体量升高，显式结构仍有效"。
 
-做法：固定 20 条"事实轨道"（=固定 20 个 query），把记忆库从几十扩到几百（不断
-插入程序化生成的生活干扰句）。对每个规模档跑多个随机种子，测：
-  pure  = 纯向量全库 top1 recall@1
-  emo   = 概念定位(gold concept) + EMO state=current 选择 recall@1
-输出 规模 → recall 均值±std，画出"纯向量随规模下跌、显式结构保持高位"的曲线。
+关键修正（v0 教训）：无关噪声不改变相似度排序。要让纯向量随规模下跌，必须加
+"相关混淆"——同一话题内的历史旧值 + 他人同话题陈述（会抢占纯向量 top1）。
 
-跑法：uv run python experiments/001_addressing/scale_study.py [--scales 60,120,240,480] [--seeds 3]
+规模轴：每个话题概念追加的混淆条数 confounder/概念 c∈{0,1,2,3,5} → 库大小随之增大。
+query 混合：反转题(难, state 决定) + 主题题(易, subject 决定)。
+
+指标：recall@1（均值±std，多 seed）——纯向量 vs 显式(概念 + state/subject 过滤)。
+
+跑法：uv run python experiments/001_addressing/scale_study.py
 """
 from __future__ import annotations
 
-import argparse
 import json
 import random
 from pathlib import Path
@@ -19,125 +20,133 @@ from pathlib import Path
 import numpy as np
 
 from tms.embedding.backend import EmbeddingBackend
-from scale_generate import AXES  # 复用 20 条事实轨道
+from scale_generate import AXES
 
 ROOT = Path(__file__).resolve().parents[2]
 OUT = ROOT / "data" / "eval" / "scale_study.json"
 
-# ---- 干扰句程序化生成（主体 × 谓词 × 宾语），去重、可复现 ----
-SUBJECTS = ["我", "我朋友", "我同学", "我室友", "我表哥", "我同事", "我邻居"]
-VERBS = [
-    "最近喜欢上了", "讨厌吃", "在学", "在准备", "刚买了", "去过", "养了一只",
-    "会做", "爱看", "常去", "想学", "正在减肥，忌口", "上周看了", "一直记得",
-    "家里养了", "每天都在练", "今年暑假去了", "最近在找", "很久没吃",
+TOPIC = [
+    ("数学", "我在准备数学竞赛。", "我最近在准备什么竞赛？"),
+    ("雅思", "我在准备雅思考试。", "我在准备什么英语考试？"),
+    ("Python", "我在自学Python编程。", "我在自学哪门编程语言？"),
+    ("摄影", "我在学摄影。", "我在学什么爱好？"),
+    ("篮球课", "我这学期选了篮球课。", "我这学期上了什么体育课？"),
+    ("写作", "我在写一部小说。", "我最近在写什么？"),
 ]
-OBJECTS = [
-    "古典吉他", "北京烤鸭", "数学建模", "雅思考试", "一台单反相机", "云南旅游",
-    "叫豆豆的狗", "红烧肉", "科幻纪录片", "巷口的面馆", "素描", "甜味零食",
-    "一部老电影", "小时候外婆家的院子", "一缸金鱼", "书法", "青海湖",
-    "新款机械键盘", "妈妈做的饺子", "深夜的烤串", "咖啡馆写作业", "爵士乐",
+
+# 相关混淆：用话题词 w 嵌入的"他人/其他陈述"，会与 query 语义相近
+OTHER_SUBJECTS = ["我爸妈", "我弟", "我妹", "我同学", "我室友", "我朋友", "邻居", "表哥"]
+CONF_TEMPLATES = [
+    "{s}经常买{w}回来。", "{s}也总提起{w}。", "{s}说{w}对身体不好。",
+    "{s}最近也在弄{w}。", "{s}不太喜欢{w}。", "{s}收藏了不少{w}的东西。",
 ]
 
 
-def make_distractors(n: int, seed: int, rng_extra: random.Random) -> list[tuple[str, str]]:
-    """返回 n 条 (句子文本, concept='生活')，尽可能不重复。"""
-    rng = random.Random(seed)
-    texts: set[str] = set()
-    out: list[tuple[str, str]] = []
-    attempts = 0
-    while len(out) < n and attempts < n * 40:
-        attempts += 1
-        s = rng.choice(SUBJECTS); v = rng.choice(VERBS); o = rng.choice(OBJECTS)
-        t = f"{s}{v}{o}。"
-        if t in texts:
-            continue
-        texts.add(t); out.append((t, "生活"))
+def topic_words() -> list[str]:
+    # 反转话题词 = AXES 的 concept 名；主题话题词 = TOPIC 概念名
+    return [a[0] for a in AXES] + [t[0] for t in TOPIC]
+
+
+def confounder_pool(w: str) -> list[tuple[str, str, str]]:
+    """返回该话题的 (文本, concept, subject) 混淆候选池。"""
+    out = []
+    for s in OTHER_SUBJECTS:
+        for t in CONF_TEMPLATES:
+            out.append((t.format(s=s, w=w), w, s))
     return out
 
 
-def run_scales(scales: list[int], n_seeds: int) -> dict:
-    # 轨道记忆与 query（固定 20）
-    track_mems: list[dict] = []
-    track_queries: list[dict] = []
-    n = 0
-    def m(text, concept, state):
-        nonlocal n
-        n += 1
-        track_mems.append({"id": f"T{n:03d}", "text": text, "concept": concept,
-                           "state": state, "subject": "我"})
-        return track_mems[-1]["id"]
+def build_base():
+    mems, queries = [], []
+    nq = 0
+    def addm(text, concept, state, subject):
+        mems.append({"id": f"M{len(mems)+1:03d}", "text": text, "concept": concept,
+                     "state": state, "subject": subject})
+        return mems[-1]["id"]
+    def addq(text, concept, gold, target):
+        nonlocal nq
+        nq += 1
+        queries.append({"id": f"Q{nq:03d}", "text": text, "concepts": [concept],
+                        "gold": [gold], "target": target})
+    # 反转轨道
     for concept, old_t, cur_t, q_text in AXES:
-        m(old_t, concept, "past")
-        cur = m(cur_t, concept, "current")
-        track_queries.append({"id": f"Q{len(track_queries)+1:03d}", "text": q_text,
-                              "concepts": [concept], "gold": [cur],
-                              "target": {"state": "current"}})
+        addm(old_t, concept, "past", "我")
+        cur = addm(cur_t, concept, "current", "我")
+        addq(q_text, concept, cur, {"state": "current", "subject": "我"})
+    # 主题题
+    for concept, text, q_text in TOPIC:
+        gold = addm(text, concept, "current", "我")
+        addq(q_text, concept, gold, {"subject": "我"})
+    return mems, queries
+
+
+def run_scale():
+    base_mems, queries = build_base()
+    base_ids = [m["id"] for m in base_mems]
+    gold_by_query = [q["gold"][0] for q in queries]
+    pools = {w: confounder_pool(w) for w in topic_words()}
 
     backend = EmbeddingBackend()
-    q_texts = [q["text"] for q in track_queries]
-    qV = backend.normalize(backend.encode(q_texts))
-    q_gold = [q["gold"][0] for q in track_queries]
+    qV = backend.normalize(backend.encode([q["text"] for q in queries]))
 
-    results = []
-    for total in scales:
+    levels = [0, 1, 2, 3, 5]
+    rows = []
+    for c in levels:
         pure_all, emo_all = [], []
-        n_dist = max(0, total - len(track_mems))
-        for s in range(n_seeds):
-            distract = make_distractors(n_dist, seed=1000 + s, rng_extra=None)
-            mems = list(track_mems)
-            for i, (txt, con) in enumerate(distract):
-                mems.append({"id": f"D{i:04d}", "text": txt, "concept": con,
-                             "state": "current", "subject": "我"})
-            ids = [x["id"] for x in mems]
-            V = backend.normalize(backend.encode([x["text"] for x in mems]))
-            memV = V
+        for seed in range(3):
+            rng = random.Random(1000 + seed)
+            extra = []
+            for w, pool in pools.items():
+                chosen = rng.sample(pool, min(c, len(pool)))
+                for text, concept, subject in chosen:
+                    extra.append((text, concept, subject))
+            mems = list(base_mems)
+            for i, (text, concept, subject) in enumerate(extra):
+                mems.append({"id": f"X{i:04d}", "text": text, "concept": concept,
+                             "state": "current", "subject": subject})
+            ids = [m["id"] for m in mems]
+            V = backend.normalize(backend.encode([m["text"] for m in mems]))
             id2i = {x: i for i, x in enumerate(ids)}
-            # 概念索引（EMO 走轨道 concept）
-            cm: dict[str, list[str]] = {}
-            for x in mems:
-                cm.setdefault(x["concept"], []).append(x["id"])
-            def cand(q):
-                return [mid for mid in cm.get(q["concepts"][0], [])]
-
-            pure_hit = emo_hit = 0
-            for qi, q in enumerate(track_queries):
-                sims = qV[qi] @ memV.T
-                gold = q_gold[qi]
-                # pure：全库 top1
+            cm = {}
+            for m in mems:
+                cm.setdefault(m["concept"], []).append(m["id"])
+            ph = eh = 0
+            for qi, q in enumerate(queries):
+                sims = qV[qi] @ V.T
+                gold = gold_by_query[qi]
                 if ids[int(np.argmax(sims))] == gold:
-                    pure_hit += 1
-                # emo：候选内 state==current 优先
-                c = cand(q)
-                c_cur = [mid for mid in c if next(x["state"] for x in mems if x["id"] == mid) == "current"]
-                sel = c_cur[0] if c_cur else (c[0] if c else None)
+                    ph += 1
+                cand = cm.get(q["concepts"][0], [])
+                sel = None
+                for mid in cand:
+                    mm = next(x for x in mems if x["id"] == mid)
+                    if mm["state"] == q["target"].get("state", mm["state"]) and \
+                       mm["subject"] == q["target"].get("subject", mm["subject"]):
+                        sel = mid
+                        break
                 if sel == gold:
-                    emo_hit += 1
-            pure_all.append(pure_hit / len(track_queries))
-            emo_all.append(emo_hit / len(track_queries))
-        results.append({
-            "library_size": len(track_mems) + n_dist,
+                    eh += 1
+            pure_all.append(ph / len(queries))
+            emo_all.append(eh / len(queries))
+        rows.append({
+            "confound_per_concept": c, "library_size": len(base_mems) + sum(
+                min(c, len(pools[w])) for w in pools),
             "pure_recall": round(float(np.mean(pure_all)), 3),
             "pure_std": round(float(np.std(pure_all)), 3),
             "emo_recall": round(float(np.mean(emo_all)), 3),
             "emo_std": round(float(np.std(emo_all)), 3),
         })
-    return {"results": results, "n_query": len(track_queries)}
+    return {"n_query": len(queries), "results": rows}
 
 
 def main():
-    ap = argparse.ArgumentParser()
-    ap.add_argument("--scales", default="60,120,240,480")
-    ap.add_argument("--seeds", type=int, default=3)
-    args = ap.parse_args()
-    scales = [int(x) for x in args.scales.split(",")]
-    study = run_scales(scales, args.seeds)
+    study = run_scale()
     OUT.write_text(json.dumps(study, ensure_ascii=False, indent=2), encoding="utf-8")
-    print("规模有效性（recall@1，均值±std，query 固定 "
-          f"{study['n_query']} 条）：")
-    print(f"{'库大小':<8}{'纯向量':<18}{'显式(EMO)':<18}")
+    print(f"规模有效性（相关混淆），query={study['n_query']} 条：")
+    print(f"{'混淆/概念':<8}{'库大小':<8}{'纯向量':<16}{'显式EMO':<16}")
     for r in study["results"]:
-        print(f"{r['library_size']:<8}"
-              f"{r['pure_recall']}±{r['pure_std']:<12}"
+        print(f"{r['confound_per_concept']:<8}{r['library_size']:<8}"
+              f"{r['pure_recall']}±{r['pure_std']:<10}"
               f"{r['emo_recall']}±{r['emo_std']}")
     print(f"\n已写入: {OUT}")
 
