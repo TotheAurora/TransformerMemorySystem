@@ -22,7 +22,7 @@ GitHub（**私有**，分支 `main`）：`https://github.com/Cloudtrace0/Transfo
 2. **`docs/README.md`** —— docs 地图：每个目录放什么、**会话记录规约**（见下）。
 3. **`docs/handoff/HANDOFF.md`** —— 交接：角色铁律、立即待办、硬知识、未决点。
 4. **`docs/handoff/SESSION_….md`** —— 前任完整记忆（全部讨论/决策/批判）。
-5. **按时间倒序读 `docs/sessions/` 会话记录** —— 看最近一次保存前发生了什么（含"未完成"线索）。
+5. **`docs/sessions/README.md`**（存储/导出机制 + 索引）→ **按 日期 倒序读 `docs/sessions/` 各天文件夹** —— 看最近一次保存前发生了什么（含"未完成"线索）。
 6. **`docs/spec/memory_unit_spec.md`** + `docs/spec/MEMORY_UNIT_DISCUSSION.md` —— Memory Unit 定稿现状与讨论。
 7. **`ROADMAP.md` → `PLAN.md` → `EXPERIMENT_LOG.md`**（仓库根）—— 路线 / 实验细则 / 逐次运行记录。
 8. 环境：**`docs/env/SETUP_env_rebuild.md`**（换机/试验机重建）。
@@ -54,11 +54,9 @@ GitHub（**私有**，分支 `main`）：`https://github.com/Cloudtrace0/Transfo
 
 ## 📂 文档结构与规约
 
-- **会话记录规约**（`docs/sessions/`）：每次会话 = **三件套**，同一基名：
+- **会话记录规约**（`docs/sessions/`，**每天一个文件夹**）：每次会话 = **三件套**，同一基名，并排放进当天文件夹 `docs/sessions/<YYYY-MM-DD>_<当日摘要>/`：
   `<基名>_正文记录.md`（agent 整理，含决策）· `<基名>_readable.md`（从 jsonl 抽的可读全文）· `<基名>_raw.jsonl`（宿主逐字）。
-  基名 = `session_<YYYY-MM-DD>-<NN>_<短主题>`（NN=当天第几场，**多机同天不冲突**；取号规则见 `docs/README.md`）。当前：
-  - `session_2026-09-05-1_lab_build_*`（前任：从空目录搭实验 M0–M5）
-  - `session_2026-09-05-2_memoryunit_y_正文记录.md`（本期：Memory Unit + Y，三件套已齐）
+  基名 = `session_<YYYY-MM-DD>-<NN>_<短主题>`（NN=当天第几场，**多机同天不冲突**；取号规则 + 完整导出/存储流程见 `docs/sessions/README.md`）。
 - **报告规约**：实验报告 `experiment_report_<编号>.md` → `docs/experiment_reports/`。
 - docs 全目录见 **`docs/README.md`**。
 

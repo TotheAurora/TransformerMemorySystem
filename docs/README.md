@@ -10,7 +10,7 @@
 1. 仓库根 `README.md`（项目/状态/接续清单）
 2. **本文**（docs 地图 + 命名规约）
 3. `handoff/HANDOFF.md` → `handoff/SESSION_….md`
-4. `sessions/`（按 日期-序号 **倒序**，读最新）
+4. `sessions/README.md`（存储/导出机制 + 索引）→ `sessions/<日期>_…/` 各天文件夹（按 日期 **倒序**，读最新）
 5. `spec/` → 仓库根 `ROADMAP/PLAN/EXPERIMENT_LOG`
 6. `env/SETUP_env_rebuild.md`
 
@@ -42,13 +42,15 @@ NN   = 当天第几场（从 1 开始；01、02… 或 1、2 均可，排序建�
 
 **取号规则（避免多机冲突）**：新建会话前，先 `git fetch` 看远程当天**已存在的最大 NN**，新会话取 **max+1**；不确定就先 pull 再写。
 
-**三件套**（同基名，存 `sessions/`）：
+**存放（每天一文件夹）**：同一天所有会话三件套并排放进 `sessions/<YYYY-MM-DD>_<当日几词摘要>/`（如 `2026-09-06_MemoryUnit定稿与换机L0`）；文件名保留完整基名，靠 `-<NN>` 区分场次。
+
+**三件套**（同基名，放同一天文件夹）：
 ```
 <基名>_正文记录.md   # agent 整理：user/assistant 实质往来 + 决策（快读）
 <基名>_readable.md   # 从 raw.jsonl 抽的可读全文
 <基名>_raw.jsonl     # 宿主逐字（仅 Cherry 能导出）
 ```
-> 流程：会话结束 → 复制宿主 `.claude/projects/…jsonl` → `<基名>_raw.jsonl` → 跑 `uv run python scripts/jsonl_to_md.py <基名>_raw.jsonl <基名>_readable.md` → 写 `<基名>_正文记录.md`。
+> 📌 完整导出/存储流程（取号 → 宿主 raw → 脚本 readable → 写正文 → 更新索引 → 提交）见 **`sessions/README.md`**。
 
 ### ② 实验报告
 `experiment_report_<编号>.md`（001 起补零 3 位）→ `experiment_reports/`。编号取已有最大 +1。
@@ -66,10 +68,14 @@ NN   = 当天第几场（从 1 开始；01、02… 或 1、2 均可，排序建�
 - `HANDOFF.md` — 交接（立即待办 / 硬知识 / 未决点）——**每次会话后更新**
 - `SESSION_2026-09-05_CognitiveMemoryArchitecture.md` — 前任完整记忆
 
-### sessions/（按 日期-序号 倒序）
-- `session_2026-09-06-1_memoryunit_spec_*` — **最新**：Memory Unit spec v1.0 + 涌现/研究分支（三件套齐）
-- `session_2026-09-05-2_memoryunit_y_正文记录.md` — Memory Unit + Y/Qwen + 环境（三件套齐）
-- `session_2026-09-05-1_lab_build_正文记录/readable/raw` — 从零搭实验 M0–M5
+### sessions/（每天一文件夹；按 日期 倒序，读最新）
+> 存储/导出机制与完整索引见 `sessions/README.md`。
+- `2026-09-06_MemoryUnit定稿与换机L0/`
+  - `session_2026-09-06-2_env_l0_*` — **最新**：换机环境重建 + L0-A2/A3（三件套齐）
+  - `session_2026-09-06-1_memoryunit_spec_*` — Memory Unit spec 拍点收敛 v1.0 + 涌现/研究分支（三件套齐）
+- `2026-09-05_实验搭建MemoryUnit与Y/`
+  - `session_2026-09-05-2_memoryunit_y_*` — Memory Unit + Y/Qwen + 环境（三件套齐）
+  - `session_2026-09-05-1_lab_build_*` — 从空目录搭实验 M0–M5
 
 ### spec/
 - `memory_unit_spec.md`（v0.1，含 §5 待拍点）

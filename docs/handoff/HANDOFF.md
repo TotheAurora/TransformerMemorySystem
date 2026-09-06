@@ -56,12 +56,12 @@
 1. `docs/README.md`（docs 地图）
 2. `docs/SESSION_….md`（前任记忆/决策/批判/待办）
 3. `docs/handoff/HANDOFF.md`(本文件)、`docs/EXPERIMENT_LOG.md`?→ 实验记录在**仓库根** `EXPERIMENT_LOG.md`
-4. `docs/sessions/session_2026-09-05-2_memoryunit_y_正文记录.md`（本期 Memory Unit+Y）
+4. `docs/sessions/2026-09-05_实验搭建MemoryUnit与Y/session_2026-09-05-2_memoryunit_y_正文记录.md`（Memory Unit+Y）
 5. `docs/spec/memory_unit_spec.md`、`docs/experiment_reports/experiment_report_001.md`
 6. `docs/env/SETUP_env_rebuild.md`（换机/试验机）
 7. 代码：`experiments/001_addressing/`、`src/tms/`
 8. 新增(09-06)：`docs/spec/plan_emergence.md`(涌现路线)、`docs/research/`(5 研究分支)、`docs/discussions/`(5 讨论点)；docs 地图已更新(`docs/README.md`)。
-9. 本会话(09-06-2,换机+L0)：`docs/sessions/session_2026-09-06-2_*_正文记录.md`、`docs/experiment_reports/experiment_report_002.md`(L0-A3 小样现象)、`data/eval/l0_scenarios_big.out.json` + `data/synthetic/l0_scenarios_big.json`(待弱机分析)。
+9. 本会话(09-06-2,换机+L0)：`docs/sessions/2026-09-06_MemoryUnit定稿与换机L0/session_2026-09-06-2_env_l0_正文记录.md`、`docs/experiment_reports/experiment_report_002.md`(L0-A3 小样现象)、`data/eval/l0_scenarios_big.out.json` + `data/synthetic/l0_scenarios_big.json`(待弱机分析)。
 
 ## 8. 和用户继续时怎么开口
 复述一句当前状态 + 问："搬机后是先做 L0-A3 数据分析（待办 3），还是写 emo.py（待办 1），还是先试 L0 提示词压粒度（待办 4）？" 中文、通俗、一次一事。
