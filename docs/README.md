@@ -67,7 +67,8 @@ NN   = 当天第几场（从 1 开始；01、02… 或 1、2 均可，排序建�
 - `SESSION_2026-09-05_CognitiveMemoryArchitecture.md` — 前任完整记忆
 
 ### sessions/（按 日期-序号 倒序）
-- `session_2026-09-05-2_memoryunit_y_正文记录.md` — **最新**：Memory Unit + Y/Qwen + 环境（三件套齐）
+- `session_2026-09-06-1_memoryunit_spec_*` — **最新**：Memory Unit spec v1.0 + 涌现/研究分支（三件套齐）
+- `session_2026-09-05-2_memoryunit_y_正文记录.md` — Memory Unit + Y/Qwen + 环境（三件套齐）
 - `session_2026-09-05-1_lab_build_正文记录/readable/raw` — 从零搭实验 M0–M5
 
 ### spec/
