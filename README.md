@@ -34,17 +34,18 @@ GitHub（**私有**，分支 `main`）：`https://github.com/Cloudtrace0/Transfo
 ## 📋 接续清单（上次保存时：未完成 / 待解决 / 接下来）
 
 **未完成（卡在这）：**
-1. **Memory Unit spec v0.1 → v1.0 + `src/tms/memory/emo.py` 未落地**。已收 4 份方案，待用户拍 4 点：
-   type 用 attribute 取代 fact？validity 三态？modal 不单列 preference？relation 处理？（详见 `docs/spec/memory_unit_spec.md` §5 与 `HANDOFF.md`）
+1. **Memory Unit spec v1.0 + `src/tms/memory/emo.py` 待落盘**。拍点已收敛（09-06）：A1 id、A2 goal 统一三态、A3 C骨R肉、A4 type(relation 保留待实验)、B1 validity 留 S 机制独立、B2 source 可空小参数、B3 modal 不单列 preference、B6 append+supersede。收敛史见 `docs/discussions/memory_unit_convergence.md`。
 2. **L0-A2 全量评测未跑**（Qwen 已能跑；40+ 句 × 50s，可后台）。
 
 **待解决（未决问题）：**
-- **Memory Unit 的 level 归属**：L1-L3 到底是"同一对象成熟度"还是"不同抽象对象类"——003 老矛盾，**挂起**，勿仓促拍死，留 L1-L3/Consolidation 里程碑。
+- **Memory Unit 的 level 归属**：L1-L3 是"同一对象成熟度"还是"不同抽象对象类"——003 老矛盾，**挂起**；甲乙模型 + 裁定实验见 `docs/discussions/l1_l3_level_definition.md`。
+- **relation 并入 attribute 否**：v1.0 暂保留 type，**待实验**（见 `docs/discussions/relation_type_pending.md`）。
+- **涌现 / 研究分支**：`docs/spec/plan_emergence.md` + `docs/research/`(5 分支) 已登记待研。
 - **L0 概念粒度口径需先统一**（避免上次 19% 的口径污染）。
 - **M5-b 密度曲线**：已判为已知（M5-b 已覆盖 in-cluster 噪声，微降非断崖）；除非用户想验证，否则不再追。
 
 **接下来（建议顺序）：**
-1. 拍 Memory Unit 4 点 → 升 spec v1.0 + 写 emo.py。
+1. 把已收敛拍点写进 `memory_unit_spec.md` 升 v1.0 + 写 emo.py（最小子集）。
 2. 跑 L0-A2 评测（对比 死规则 19% / oracle 100%）。
 3. 换试验机则按 `docs/env/SETUP_env_rebuild.md` 重建环境。
 4. 论文补齐（外部基线 / 消融表 / 多 seed 误差线）在 L0 有结果后做。
@@ -79,5 +80,5 @@ src/tms/            源码包（EMO 待实现）
 experiments/001_addressing/   实验脚本（实际逻辑所在）
 data/               语料 + 结果（论文素材）
 models/             模型权重（不入库）
-docs/               交接/会话/规格/环境/报告
+docs/               交接/会话/规格/环境/报告/研究分支/讨论点
 ```

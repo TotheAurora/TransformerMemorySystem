@@ -27,6 +27,8 @@
   | `spec/` | 架构定稿 / 讨论 / 方案 | `memory_unit_spec`、`plan_<主题>` 等 |
   | `env/` | 环境重建 / 网络坑 | `SETUP_…` |
   | `experiment_reports/` | 实验报告 | `experiment_report_<编号>` |
+  | `research/` | 研究分支种子（未拍板架构想法） | `<分支名>` |
+  | `discussions/` | 开放讨论点/矛盾点归档（未闭环问题） | `<主题>` |
 
 - 文件名：小写 + `snake_case`（会话/短主题用短横/下划线均可）；跨目录引用写 `docs/<目录>/<文件>`。
 
@@ -75,6 +77,18 @@ NN   = 当天第几场（从 1 开始；01、02… 或 1、2 均可，排序建�
 
 ### env/
 - `SETUP_env_rebuild.md` — 换机/试验机重建 + Qwen 下载 + 网络坑
+
+### research/（研究分支种子，未拍板）
+- `README.md` — 分支索引 + 如何新增
+- `emergence.md` / `graph_unit.md` / `epistemic_views.md` / `multi_user_branch.md` / `param_dynamics.md` — 待研架构想法
+
+### discussions/（开放讨论点/矛盾点，未闭环）
+- `README.md` — 讨论点索引
+- `l1_l3_level_definition.md` — L1-L3 level 定位（甲乙模型 + 裁定实验）
+- `relation_type_pending.md` — relation 并入 attribute 否（待实验）
+- `memory_unit_convergence.md` — Memory Unit 取舍史（B1-B6 + 正交轴纪律）
+- `positioning_003.md` — 003 体系定位矛盾（正交 vs 分层）
+- （现有 `spec/MEMORY_UNIT_DISCUSSION.md` 不搬动，此处登记+链接）
 
 ### experiment_reports/
 - `experiment_report_001.md` — 受控寻址机制成果
