@@ -1,0 +1,712 @@
+{
+  "desc": "L0-A3 大样本:一段情景含多unit提取 gold(显/隐混合+干扰)。",
+  "scenarios": [
+    {
+      "id": "S01",
+      "text": "我以前总熬夜到凌晨，最近开始十一点就睡了。",
+      "has_implicit": false,
+      "gold": [
+        {
+          "concept": "作息",
+          "state": "past",
+          "subject": "我",
+          "kind": "显",
+          "text": "我以前总熬夜到凌晨"
+        },
+        {
+          "concept": "作息",
+          "state": "current",
+          "subject": "我",
+          "kind": "显",
+          "text": "最近开始十一点就睡了"
+        }
+      ]
+    },
+    {
+      "id": "S02",
+      "text": "我以前喝咖啡总爱加很多糖，最近戒糖了，改喝无糖美式。",
+      "has_implicit": false,
+      "gold": [
+        {
+          "concept": "咖啡",
+          "state": "past",
+          "subject": "我",
+          "kind": "显",
+          "text": "以前喝咖啡总爱加很多糖"
+        },
+        {
+          "concept": "咖啡",
+          "state": "current",
+          "subject": "我",
+          "kind": "显",
+          "text": "最近戒糖了，改喝无糖美式"
+        }
+      ]
+    },
+    {
+      "id": "S03",
+      "text": "我弟弟特别喜欢打篮球，是校队的。",
+      "has_implicit": false,
+      "gold": [
+        {
+          "concept": "篮球",
+          "state": "current",
+          "subject": "弟弟",
+          "kind": "显",
+          "text": "我弟弟特别喜欢打篮球，是校队的"
+        }
+      ]
+    },
+    {
+      "id": "S04",
+      "text": "我每周都会去楼下那家店买一块提拉米苏带回家。",
+      "has_implicit": true,
+      "gold": [
+        {
+          "concept": "甜食",
+          "state": "current",
+          "subject": "我",
+          "kind": "隐",
+          "text": "我喜欢楼下那家店的提拉米苏"
+        }
+      ]
+    },
+    {
+      "id": "S05",
+      "text": "我去年年底做了近视激光手术。",
+      "has_implicit": true,
+      "gold": [
+        {
+          "concept": "近视",
+          "state": "current",
+          "subject": "我",
+          "kind": "隐",
+          "text": "我现在视力正常，不用戴眼镜了"
+        }
+      ]
+    },
+    {
+      "id": "S06",
+      "text": "我以前天天打游戏，现在高三了，不玩了。每周还去两趟健身房。",
+      "has_implicit": true,
+      "gold": [
+        {
+          "concept": "游戏",
+          "state": "past",
+          "subject": "我",
+          "kind": "显",
+          "text": "我以前天天打游戏"
+        },
+        {
+          "concept": "游戏",
+          "state": "current",
+          "subject": "我",
+          "kind": "显",
+          "text": "现在高三了，不玩了"
+        },
+        {
+          "concept": "健身",
+          "state": "current",
+          "subject": "我",
+          "kind": "隐",
+          "text": "我现在有规律健身的习惯"
+        }
+      ]
+    },
+    {
+      "id": "S07",
+      "text": "我朋友上个月换了份程序员工作，还搬到了上海。",
+      "has_implicit": false,
+      "gold": [
+        {
+          "concept": "工作",
+          "state": "current",
+          "subject": "朋友",
+          "kind": "显",
+          "text": "换了份程序员工作"
+        },
+        {
+          "concept": "居住地",
+          "state": "current",
+          "subject": "朋友",
+          "kind": "显",
+          "text": "搬到了上海"
+        }
+      ]
+    },
+    {
+      "id": "S08",
+      "text": "我外婆做菜特别好吃，每次我去她家都吃撑。",
+      "has_implicit": true,
+      "gold": [
+        {
+          "concept": "烹饪",
+          "state": "current",
+          "subject": "外婆",
+          "kind": "显",
+          "text": "我外婆做菜特别好吃"
+        },
+        {
+          "concept": "饮食",
+          "state": "current",
+          "subject": "我",
+          "kind": "隐",
+          "text": "我喜欢去外婆家吃饭"
+        }
+      ]
+    },
+    {
+      "id": "S09",
+      "text": "我以前觉得养宠物很麻烦。",
+      "has_implicit": false,
+      "gold": [
+        {
+          "concept": "养宠物",
+          "state": "past",
+          "subject": "我",
+          "kind": "显",
+          "text": "我以前觉得养宠物很麻烦"
+        }
+      ]
+    },
+    {
+      "id": "S10",
+      "text": "我朋友上个月搬去上海工作了。今天下雨，我带了两把伞。",
+      "has_implicit": false,
+      "gold": [
+        {
+          "concept": "居住地",
+          "state": "current",
+          "subject": "朋友",
+          "kind": "显",
+          "text": "我朋友上个月搬去上海工作了"
+        }
+      ]
+    },
+    {
+      "id": "S11",
+      "text": "我以前爱喝碳酸饮料，现在改喝白开水了。",
+      "has_implicit": false,
+      "gold": [
+        {
+          "concept": "碳酸饮料",
+          "state": "past",
+          "subject": "我",
+          "kind": "显",
+          "text": "以前爱喝碳酸饮料"
+        },
+        {
+          "concept": "碳酸饮料",
+          "state": "current",
+          "subject": "我",
+          "kind": "显",
+          "text": "现在改喝白开水了"
+        }
+      ]
+    },
+    {
+      "id": "S12",
+      "text": "我过去只看纸质书，最近都改用电子书了。",
+      "has_implicit": false,
+      "gold": [
+        {
+          "concept": "阅读载体",
+          "state": "past",
+          "subject": "我",
+          "kind": "显",
+          "text": "过去只看纸质书"
+        },
+        {
+          "concept": "阅读载体",
+          "state": "current",
+          "subject": "我",
+          "kind": "显",
+          "text": "最近改用电子书了"
+        }
+      ]
+    },
+    {
+      "id": "S13",
+      "text": "我以前坚持天天跑步，现在膝盖不好，改成游泳了。",
+      "has_implicit": false,
+      "gold": [
+        {
+          "concept": "运动",
+          "state": "past",
+          "subject": "我",
+          "kind": "显",
+          "text": "以前坚持天天跑步"
+        },
+        {
+          "concept": "运动",
+          "state": "current",
+          "subject": "我",
+          "kind": "显",
+          "text": "改成游泳了"
+        }
+      ]
+    },
+    {
+      "id": "S14",
+      "text": "我以前爱吃油炸食品，减肥之后戒了。",
+      "has_implicit": false,
+      "gold": [
+        {
+          "concept": "油炸",
+          "state": "past",
+          "subject": "我",
+          "kind": "显",
+          "text": "以前爱吃油炸食品"
+        },
+        {
+          "concept": "油炸",
+          "state": "current",
+          "subject": "我",
+          "kind": "显",
+          "text": "减肥之后戒了"
+        }
+      ]
+    },
+    {
+      "id": "S15",
+      "text": "我以前一刷短视频就停不下来，备考后戒了。",
+      "has_implicit": false,
+      "gold": [
+        {
+          "concept": "短视频",
+          "state": "past",
+          "subject": "我",
+          "kind": "显",
+          "text": "以前刷短视频停不下来"
+        },
+        {
+          "concept": "短视频",
+          "state": "current",
+          "subject": "我",
+          "kind": "显",
+          "text": "备考后戒了"
+        }
+      ]
+    },
+    {
+      "id": "S16",
+      "text": "我以前想学吉他一直没学，今年报班终于开练了。",
+      "has_implicit": false,
+      "gold": [
+        {
+          "concept": "学吉他",
+          "state": "past",
+          "subject": "我",
+          "kind": "显",
+          "text": "以前想学吉他没学"
+        },
+        {
+          "concept": "学吉他",
+          "state": "current",
+          "subject": "我",
+          "kind": "显",
+          "text": "今年报班在学"
+        }
+      ]
+    },
+    {
+      "id": "S17",
+      "text": "我朋友以前天天通宵打游戏，最近戒了，开始健身。",
+      "has_implicit": false,
+      "gold": [
+        {
+          "concept": "游戏",
+          "state": "past",
+          "subject": "朋友",
+          "kind": "显",
+          "text": "以前天天通宵打游戏"
+        },
+        {
+          "concept": "游戏",
+          "state": "current",
+          "subject": "朋友",
+          "kind": "显",
+          "text": "最近戒了"
+        },
+        {
+          "concept": "健身",
+          "state": "current",
+          "subject": "朋友",
+          "kind": "显",
+          "text": "开始健身"
+        }
+      ]
+    },
+    {
+      "id": "S18",
+      "text": "我以前周末总睡懒觉，现在每天六点起来晨跑。",
+      "has_implicit": false,
+      "gold": [
+        {
+          "concept": "作息",
+          "state": "past",
+          "subject": "我",
+          "kind": "显",
+          "text": "以前周末总睡懒觉"
+        },
+        {
+          "concept": "作息",
+          "state": "current",
+          "subject": "我",
+          "kind": "显",
+          "text": "每天六点起来晨跑"
+        }
+      ]
+    },
+    {
+      "id": "S19",
+      "text": "我弟弟特别爱吃甜食，最近也开始控糖了。",
+      "has_implicit": false,
+      "gold": [
+        {
+          "concept": "甜食",
+          "state": "past",
+          "subject": "弟弟",
+          "kind": "显",
+          "text": "特别爱吃甜食"
+        },
+        {
+          "concept": "甜食",
+          "state": "current",
+          "subject": "弟弟",
+          "kind": "显",
+          "text": "最近开始控糖"
+        }
+      ]
+    },
+    {
+      "id": "S20",
+      "text": "我爸是中学物理老师，我妈是社区医院的医生。",
+      "has_implicit": false,
+      "gold": [
+        {
+          "concept": "工作",
+          "state": "current",
+          "subject": "爸爸",
+          "kind": "显",
+          "text": "中学物理老师"
+        },
+        {
+          "concept": "工作",
+          "state": "current",
+          "subject": "妈妈",
+          "kind": "显",
+          "text": "社区医院的医生"
+        }
+      ]
+    },
+    {
+      "id": "S21",
+      "text": "我朋友在上海工作，是租房子住的。",
+      "has_implicit": false,
+      "gold": [
+        {
+          "concept": "居住地",
+          "state": "current",
+          "subject": "朋友",
+          "kind": "显",
+          "text": "在上海工作"
+        },
+        {
+          "concept": "居住地",
+          "state": "current",
+          "subject": "朋友",
+          "kind": "显",
+          "text": "租房子住"
+        }
+      ]
+    },
+    {
+      "id": "S22",
+      "text": "我表弟今年高三，想考计算机专业。",
+      "has_implicit": false,
+      "gold": [
+        {
+          "concept": "学业阶段",
+          "state": "current",
+          "subject": "表弟",
+          "kind": "显",
+          "text": "今年高三"
+        },
+        {
+          "concept": "学业目标",
+          "state": "current",
+          "subject": "表弟",
+          "kind": "显",
+          "text": "想考计算机专业"
+        }
+      ]
+    },
+    {
+      "id": "S23",
+      "text": "我邻居家养了一条特别大的狗。",
+      "has_implicit": false,
+      "gold": [
+        {
+          "concept": "宠物",
+          "state": "current",
+          "subject": "邻居",
+          "kind": "显",
+          "text": "养了一条特别大的狗"
+        }
+      ]
+    },
+    {
+      "id": "S24",
+      "text": "我每天通勤都要绕路去那家咖啡店买杯拿铁。",
+      "has_implicit": true,
+      "gold": [
+        {
+          "concept": "咖啡",
+          "state": "current",
+          "subject": "我",
+          "kind": "隐",
+          "text": "我喜欢那家咖啡店的拿铁"
+        }
+      ]
+    },
+    {
+      "id": "S25",
+      "text": "我朋友顿顿都点那家川菜馆的外卖。",
+      "has_implicit": true,
+      "gold": [
+        {
+          "concept": "饮食偏好",
+          "state": "current",
+          "subject": "朋友",
+          "kind": "隐",
+          "text": "我朋友喜欢那家川菜馆"
+        }
+      ]
+    },
+    {
+      "id": "S26",
+      "text": "我每周末雷打不动去游泳馆游两小时。",
+      "has_implicit": true,
+      "gold": [
+        {
+          "concept": "运动",
+          "state": "current",
+          "subject": "我",
+          "kind": "隐",
+          "text": "我有规律游泳的习惯"
+        }
+      ]
+    },
+    {
+      "id": "S27",
+      "text": "我枕头边总放着一本推理小说。",
+      "has_implicit": true,
+      "gold": [
+        {
+          "concept": "阅读",
+          "state": "current",
+          "subject": "我",
+          "kind": "隐",
+          "text": "我爱看推理小说"
+        }
+      ]
+    },
+    {
+      "id": "S28",
+      "text": "我高考完那个暑假就学会了开车。",
+      "has_implicit": true,
+      "gold": [
+        {
+          "concept": "驾驶",
+          "state": "current",
+          "subject": "我",
+          "kind": "隐",
+          "text": "我现在会开车"
+        }
+      ]
+    },
+    {
+      "id": "S29",
+      "text": "我初中学过三年钢琴。",
+      "has_implicit": true,
+      "gold": [
+        {
+          "concept": "乐器",
+          "state": "current",
+          "subject": "我",
+          "kind": "隐",
+          "text": "我会弹一些钢琴"
+        }
+      ]
+    },
+    {
+      "id": "S30",
+      "text": "我外婆每天早晚都去公园打太极。",
+      "has_implicit": true,
+      "gold": [
+        {
+          "concept": "运动",
+          "state": "current",
+          "subject": "外婆",
+          "kind": "隐",
+          "text": "外婆有规律打太极的习惯"
+        }
+      ]
+    },
+    {
+      "id": "S31",
+      "text": "我今天下班顺路买了瓶酱油。其实我一直在自己学做菜。",
+      "has_implicit": false,
+      "gold": [
+        {
+          "concept": "烹饪",
+          "state": "current",
+          "subject": "我",
+          "kind": "显",
+          "text": "一直在自己学做菜"
+        }
+      ]
+    },
+    {
+      "id": "S32",
+      "text": "我手机屏摔碎了拿去修了。我养了只猫叫小白，特别黏人。",
+      "has_implicit": false,
+      "gold": [
+        {
+          "concept": "宠物",
+          "state": "current",
+          "subject": "我",
+          "kind": "显",
+          "text": "养了只猫叫小白"
+        }
+      ]
+    },
+    {
+      "id": "S33",
+      "text": "我姐姐在杭州当老师，已经五年了。",
+      "has_implicit": false,
+      "gold": [
+        {
+          "concept": "工作",
+          "state": "current",
+          "subject": "姐姐",
+          "kind": "显",
+          "text": "在杭州当老师五年"
+        }
+      ]
+    },
+    {
+      "id": "S34",
+      "text": "我女朋友学的是建筑设计。",
+      "has_implicit": false,
+      "gold": [
+        {
+          "concept": "专业",
+          "state": "current",
+          "subject": "女朋友",
+          "kind": "显",
+          "text": "学建筑设计"
+        }
+      ]
+    },
+    {
+      "id": "S35",
+      "text": "我放学总绕到操场看别人打篮球。",
+      "has_implicit": true,
+      "gold": [
+        {
+          "concept": "篮球",
+          "state": "current",
+          "subject": "我",
+          "kind": "隐",
+          "text": "我喜欢看人打篮球"
+        }
+      ]
+    },
+    {
+      "id": "S36",
+      "text": "我室友每晚都泡图书馆，回宿舍也看书。",
+      "has_implicit": false,
+      "gold": [
+        {
+          "concept": "学习习惯",
+          "state": "current",
+          "subject": "室友",
+          "kind": "显",
+          "text": "每晚泡图书馆看书"
+        }
+      ]
+    },
+    {
+      "id": "S37",
+      "text": "我以前住在学校宿舍，这学期搬出来自己租了。",
+      "has_implicit": false,
+      "gold": [
+        {
+          "concept": "居住地",
+          "state": "past",
+          "subject": "我",
+          "kind": "显",
+          "text": "以前住在学校宿舍"
+        },
+        {
+          "concept": "居住地",
+          "state": "current",
+          "subject": "我",
+          "kind": "显",
+          "text": "这学期自己租了"
+        }
+      ]
+    },
+    {
+      "id": "S38",
+      "text": "我去年冬天学会了滑雪。",
+      "has_implicit": true,
+      "gold": [
+        {
+          "concept": "运动",
+          "state": "current",
+          "subject": "我",
+          "kind": "隐",
+          "text": "我现在会滑雪"
+        }
+      ]
+    },
+    {
+      "id": "S39",
+      "text": "我以前嗜甜如命，现在基本不碰甜的了。",
+      "has_implicit": false,
+      "gold": [
+        {
+          "concept": "甜食",
+          "state": "past",
+          "subject": "我",
+          "kind": "显",
+          "text": "以前嗜甜如命"
+        },
+        {
+          "concept": "甜食",
+          "state": "current",
+          "subject": "我",
+          "kind": "显",
+          "text": "现在基本不碰甜的"
+        }
+      ]
+    },
+    {
+      "id": "S40",
+      "text": "我大二那年考过了日语N2。",
+      "has_implicit": true,
+      "gold": [
+        {
+          "concept": "语言",
+          "state": "current",
+          "subject": "我",
+          "kind": "隐",
+          "text": "我日语达到N2水平"
+        }
+      ]
+    }
+  ]
+}

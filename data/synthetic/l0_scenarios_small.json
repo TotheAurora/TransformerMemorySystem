@@ -1,0 +1,51 @@
+{
+  "desc": "L0-A3 小样：一段情景含多个 memory unit 的提取 gold。kind=显(explicit)/隐(implicit)。隐式=行为->偏好 / 事件->当前状态。text 为隐式 unit 的参考句(非字面)。",
+  "scenarios": [
+    {"id": "S01", "text": "我以前总熬夜到凌晨，最近开始十一点就睡了。", "has_implicit": false,
+     "gold": [
+       {"concept": "作息", "state": "past", "subject": "我", "kind": "显", "text": "我以前总熬夜到凌晨"},
+       {"concept": "作息", "state": "current", "subject": "我", "kind": "显", "text": "最近开始十一点就睡了"}
+     ]},
+    {"id": "S02", "text": "我以前喝咖啡总爱加很多糖，最近戒糖了，改喝无糖美式。", "has_implicit": false,
+     "gold": [
+       {"concept": "咖啡", "state": "past", "subject": "我", "kind": "显", "text": "以前喝咖啡总爱加很多糖"},
+       {"concept": "咖啡", "state": "current", "subject": "我", "kind": "显", "text": "最近戒糖了，改喝无糖美式"}
+     ]},
+    {"id": "S03", "text": "我弟弟特别喜欢打篮球，是校队的。", "has_implicit": false,
+     "gold": [
+       {"concept": "篮球", "state": "current", "subject": "弟弟", "kind": "显", "text": "我弟弟特别喜欢打篮球，是校队的"}
+     ]},
+    {"id": "S04", "text": "我每周都会去楼下那家店买一块提拉米苏带回家。", "has_implicit": true,
+     "gold": [
+       {"concept": "甜食", "state": "current", "subject": "我", "kind": "隐", "text": "我喜欢楼下那家店的提拉米苏"}
+     ]},
+    {"id": "S05", "text": "我去年年底做了近视激光手术。", "has_implicit": true,
+     "gold": [
+       {"concept": "近视", "state": "current", "subject": "我", "kind": "隐", "text": "我现在视力正常，不用戴眼镜了"}
+     ]},
+    {"id": "S06", "text": "我以前天天打游戏，现在高三了，不玩了。每周还去两趟健身房。", "has_implicit": true,
+     "gold": [
+       {"concept": "游戏", "state": "past", "subject": "我", "kind": "显", "text": "我以前天天打游戏"},
+       {"concept": "游戏", "state": "current", "subject": "我", "kind": "显", "text": "现在高三了，不玩了"},
+       {"concept": "健身", "state": "current", "subject": "我", "kind": "隐", "text": "我现在有规律健身的习惯"}
+     ]},
+    {"id": "S07", "text": "我朋友上个月换了份程序员工作，还搬到了上海。", "has_implicit": false,
+     "gold": [
+       {"concept": "工作", "state": "current", "subject": "朋友", "kind": "显", "text": "换了份程序员工作"},
+       {"concept": "居住地", "state": "current", "subject": "朋友", "kind": "显", "text": "搬到了上海"}
+     ]},
+    {"id": "S08", "text": "我外婆做菜特别好吃，每次我去她家都吃撑。", "has_implicit": true,
+     "gold": [
+       {"concept": "烹饪", "state": "current", "subject": "外婆", "kind": "显", "text": "我外婆做菜特别好吃"},
+       {"concept": "饮食", "state": "current", "subject": "我", "kind": "隐", "text": "我喜欢去外婆家吃饭"}
+     ]},
+    {"id": "S09", "text": "我以前觉得养宠物很麻烦。", "has_implicit": false,
+     "gold": [
+       {"concept": "养宠物", "state": "past", "subject": "我", "kind": "显", "text": "我以前觉得养宠物很麻烦"}
+     ]},
+    {"id": "S10", "text": "我朋友上个月搬去上海工作了。今天下雨，我带了两把伞。", "has_implicit": false,
+     "gold": [
+       {"concept": "居住地", "state": "current", "subject": "朋友", "kind": "显", "text": "我朋友上个月搬去上海工作了"}
+     ]}
+  ]
+}

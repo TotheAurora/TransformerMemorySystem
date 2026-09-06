@@ -1,0 +1,508 @@
+{
+  "tag": "big",
+  "n": 26,
+  "results": [
+    {
+      "id": "S01",
+      "text": "我以前总熬夜到凌晨，最近开始十一点就睡了。",
+      "raw": "[{\"concept\":\"生活习惯\",\"state\":\"past\",\"subject\":\"我\",\"text\":\"我以前总熬夜到凌晨\"},{\"concept\":\"生活习惯\",\"state\":\"current\",\"subject\":\"我\",\"text\":\"最近开始十一点就睡了\"}]",
+      "units": [
+        {
+          "concept": "生活习惯",
+          "state": "past",
+          "subject": "我",
+          "text": "我以前总熬夜到凌晨"
+        },
+        {
+          "concept": "生活习惯",
+          "state": "current",
+          "subject": "我",
+          "text": "最近开始十一点就睡了"
+        }
+      ],
+      "parse_ok": true
+    },
+    {
+      "id": "S02",
+      "text": "我以前喝咖啡总爱加很多糖，最近戒糖了，改喝无糖美式。",
+      "raw": "[{\"concept\":\"习惯\",\"state\":\"past\",\"subject\":\"我\",\"text\":\"我以前喝咖啡总爱加很多糖\"},{\"concept\":\"习惯\",\"state\":\"current\",\"subject\":\"我\",\"text\":\"最近戒糖了，改喝无糖美式\"}]",
+      "units": [
+        {
+          "concept": "习惯",
+          "state": "past",
+          "subject": "我",
+          "text": "我以前喝咖啡总爱加很多糖"
+        },
+        {
+          "concept": "习惯",
+          "state": "current",
+          "subject": "我",
+          "text": "最近戒糖了，改喝无糖美式"
+        }
+      ],
+      "parse_ok": true
+    },
+    {
+      "id": "S03",
+      "text": "我弟弟特别喜欢打篮球，是校队的。",
+      "raw": "[{\"concept\":\"爱好\",\"state\":\"past\",\"subject\":\"我弟弟\",\"text\":\"特别喜欢打篮球\"},{\"concept\":\"职业\",\"state\":\"past\",\"subject\":\"我弟弟\",\"text\":\"是校队队员\"}]",
+      "units": [
+        {
+          "concept": "爱好",
+          "state": "past",
+          "subject": "我弟弟",
+          "text": "特别喜欢打篮球"
+        },
+        {
+          "concept": "职业",
+          "state": "past",
+          "subject": "我弟弟",
+          "text": "是校队队员"
+        }
+      ],
+      "parse_ok": true
+    },
+    {
+      "id": "S04",
+      "text": "我每周都会去楼下那家店买一块提拉米苏带回家。",
+      "raw": "[{\"concept\":\"常做的事\",\"state\":\"current\",\"subject\":\"我\",\"text\":\"我每周都会去楼下那家店买一块提拉米苏带回家\"}]",
+      "units": [
+        {
+          "concept": "常做的事",
+          "state": "current",
+          "subject": "我",
+          "text": "我每周都会去楼下那家店买一块提拉米苏带回家"
+        }
+      ],
+      "parse_ok": true
+    },
+    {
+      "id": "S05",
+      "text": "我去年年底做了近视激光手术。",
+      "raw": "[{\"concept\":\"身体状况\",\"state\":\"past\",\"subject\":\"我\",\"text\":\"我去年年底做了近视激光手术\"}]",
+      "units": [
+        {
+          "concept": "身体状况",
+          "state": "past",
+          "subject": "我",
+          "text": "我去年年底做了近视激光手术"
+        }
+      ],
+      "parse_ok": true
+    },
+    {
+      "id": "S06",
+      "text": "我以前天天打游戏，现在高三了，不玩了。每周还去两趟健身房。",
+      "raw": "[{\"concept\":\"常做的事\",\"state\":\"past\",\"subject\":\"我\",\"text\":\"天天打游戏\"},{\"concept\":\"常做的事\",\"state\":\"current\",\"subject\":\"我\",\"text\":\"不玩了\"},{\"concept\":\"常做的事\",\"state\":\"current\",\"subject\":\"我\",\"text\":\"每周还去两趟健身房\"}]",
+      "units": [
+        {
+          "concept": "常做的事",
+          "state": "past",
+          "subject": "我",
+          "text": "天天打游戏"
+        },
+        {
+          "concept": "常做的事",
+          "state": "current",
+          "subject": "我",
+          "text": "不玩了"
+        },
+        {
+          "concept": "常做的事",
+          "state": "current",
+          "subject": "我",
+          "text": "每周还去两趟健身房"
+        }
+      ],
+      "parse_ok": true
+    },
+    {
+      "id": "S07",
+      "text": "我朋友上个月换了份程序员工作，还搬到了上海。",
+      "raw": "[{\"concept\":\"工作\",\"state\":\"past\",\"subject\":\"我的朋友\",\"text\":\"上个月换了份程序员工作\"},{\"concept\":\"居住地\",\"state\":\"past\",\"subject\":\"我的朋友\",\"text\":\"还搬到了上海\"}]",
+      "units": [
+        {
+          "concept": "工作",
+          "state": "past",
+          "subject": "我的朋友",
+          "text": "上个月换了份程序员工作"
+        },
+        {
+          "concept": "居住地",
+          "state": "past",
+          "subject": "我的朋友",
+          "text": "还搬到了上海"
+        }
+      ],
+      "parse_ok": true
+    },
+    {
+      "id": "S08",
+      "text": "我外婆做菜特别好吃，每次我去她家都吃撑。",
+      "raw": "[{\"concept\":\"常做的事\",\"state\":\"past\",\"subject\":\"我外婆\",\"text\":\"她做菜特别好吃\"},{\"concept\":\"常做的事\",\"state\":\"current\",\"subject\":\"我外婆\",\"text\":\"每次我去她家都吃撑\"}]",
+      "units": [
+        {
+          "concept": "常做的事",
+          "state": "past",
+          "subject": "我外婆",
+          "text": "她做菜特别好吃"
+        },
+        {
+          "concept": "常做的事",
+          "state": "current",
+          "subject": "我外婆",
+          "text": "每次我去她家都吃撑"
+        }
+      ],
+      "parse_ok": true
+    },
+    {
+      "id": "S09",
+      "text": "我以前觉得养宠物很麻烦。",
+      "raw": "[{\"concept\":\"养宠物\",\"state\":\"past\",\"subject\":\"我\",\"text\":\"我以前觉得养宠物很麻烦\"}]",
+      "units": [
+        {
+          "concept": "养宠物",
+          "state": "past",
+          "subject": "我",
+          "text": "我以前觉得养宠物很麻烦"
+        }
+      ],
+      "parse_ok": true
+    },
+    {
+      "id": "S10",
+      "text": "我朋友上个月搬去上海工作了。今天下雨，我带了两把伞。",
+      "raw": "[{\"concept\":\"搬家\",\"state\":\"past\",\"subject\":\"我的朋友\",\"text\":\"上个月搬去上海工作\"},{\"concept\":\"天气\",\"state\":\"current\",\"subject\":\"我\",\"text\":\"今天下雨\"},{\"concept\":\"携带物品\",\"state\":\"current\",\"subject\":\"我\",\"text\":\"我带了两把伞\"}]",
+      "units": [
+        {
+          "concept": "搬家",
+          "state": "past",
+          "subject": "我的朋友",
+          "text": "上个月搬去上海工作"
+        },
+        {
+          "concept": "天气",
+          "state": "current",
+          "subject": "我",
+          "text": "今天下雨"
+        },
+        {
+          "concept": "携带物品",
+          "state": "current",
+          "subject": "我",
+          "text": "我带了两把伞"
+        }
+      ],
+      "parse_ok": true
+    },
+    {
+      "id": "S11",
+      "text": "我以前爱喝碳酸饮料，现在改喝白开水了。",
+      "raw": "[{\"concept\":\"习惯\",\"state\":\"past\",\"subject\":\"我\",\"text\":\"我以前爱喝碳酸饮料\"},{\"concept\":\"习惯\",\"state\":\"current\",\"subject\":\"我\",\"text\":\"现在改喝白开水了\"}]",
+      "units": [
+        {
+          "concept": "习惯",
+          "state": "past",
+          "subject": "我",
+          "text": "我以前爱喝碳酸饮料"
+        },
+        {
+          "concept": "习惯",
+          "state": "current",
+          "subject": "我",
+          "text": "现在改喝白开水了"
+        }
+      ],
+      "parse_ok": true
+    },
+    {
+      "id": "S12",
+      "text": "我过去只看纸质书，最近都改用电子书了。",
+      "raw": "[{\"concept\":\"阅读方式\",\"state\":\"past\",\"subject\":\"我\",\"text\":\"我过去只看纸质书\"},{\"concept\":\"阅读方式\",\"state\":\"current\",\"subject\":\"我\",\"text\":\"最近都改用电子书了\"}]",
+      "units": [
+        {
+          "concept": "阅读方式",
+          "state": "past",
+          "subject": "我",
+          "text": "我过去只看纸质书"
+        },
+        {
+          "concept": "阅读方式",
+          "state": "current",
+          "subject": "我",
+          "text": "最近都改用电子书了"
+        }
+      ],
+      "parse_ok": true
+    },
+    {
+      "id": "S13",
+      "text": "我以前坚持天天跑步，现在膝盖不好，改成游泳了。",
+      "raw": "[{\"concept\":\"常做的事\",\"state\":\"past\",\"subject\":\"我\",\"text\":\"我以前坚持天天跑步\"},{\"concept\":\"常做的事\",\"state\":\"current\",\"subject\":\"我\",\"text\":\"我现在改成了游泳\"},{\"concept\":\"身体状况\",\"state\":\"past\",\"subject\":\"我\",\"text\":\"我的膝盖不好\"}]",
+      "units": [
+        {
+          "concept": "常做的事",
+          "state": "past",
+          "subject": "我",
+          "text": "我以前坚持天天跑步"
+        },
+        {
+          "concept": "常做的事",
+          "state": "current",
+          "subject": "我",
+          "text": "我现在改成了游泳"
+        },
+        {
+          "concept": "身体状况",
+          "state": "past",
+          "subject": "我",
+          "text": "我的膝盖不好"
+        }
+      ],
+      "parse_ok": true
+    },
+    {
+      "id": "S14",
+      "text": "我以前爱吃油炸食品，减肥之后戒了。",
+      "raw": "[{\"concept\":\"食物喜好\",\"state\":\"past\",\"subject\":\"我\",\"text\":\"我以前爱吃油炸食品\"},{\"concept\":\"食物喜好\",\"state\":\"current\",\"subject\":\"我\",\"text\":\"减肥之后戒了\"}]",
+      "units": [
+        {
+          "concept": "食物喜好",
+          "state": "past",
+          "subject": "我",
+          "text": "我以前爱吃油炸食品"
+        },
+        {
+          "concept": "食物喜好",
+          "state": "current",
+          "subject": "我",
+          "text": "减肥之后戒了"
+        }
+      ],
+      "parse_ok": true
+    },
+    {
+      "id": "S15",
+      "text": "我以前一刷短视频就停不下来，备考后戒了。",
+      "raw": "[{\"concept\":\"习惯\",\"state\":\"past\",\"subject\":\"我\",\"text\":\"我以前一刷短视频就停不下来\"},{\"concept\":\"习惯\",\"state\":\"current\",\"subject\":\"我\",\"text\":\"备考后戒了\"}]",
+      "units": [
+        {
+          "concept": "习惯",
+          "state": "past",
+          "subject": "我",
+          "text": "我以前一刷短视频就停不下来"
+        },
+        {
+          "concept": "习惯",
+          "state": "current",
+          "subject": "我",
+          "text": "备考后戒了"
+        }
+      ],
+      "parse_ok": true
+    },
+    {
+      "id": "S16",
+      "text": "我以前想学吉他一直没学，今年报班终于开练了。",
+      "raw": "[{\"concept\":\"爱好\",\"state\":\"past\",\"subject\":\"我\",\"text\":\"我以前想学吉他一直没学\"},{\"concept\":\"学习经历\",\"state\":\"current\",\"subject\":\"我\",\"text\":\"今年报班终于开练了\"}]",
+      "units": [
+        {
+          "concept": "爱好",
+          "state": "past",
+          "subject": "我",
+          "text": "我以前想学吉他一直没学"
+        },
+        {
+          "concept": "学习经历",
+          "state": "current",
+          "subject": "我",
+          "text": "今年报班终于开练了"
+        }
+      ],
+      "parse_ok": true
+    },
+    {
+      "id": "S17",
+      "text": "我朋友以前天天通宵打游戏，最近戒了，开始健身。",
+      "raw": "[{\"concept\":\"生活习惯\",\"state\":\"past\",\"subject\":\"我的朋友\",\"text\":\"以前天天通宵打游戏\"},{\"concept\":\"生活方式\",\"state\":\"current\",\"subject\":\"我的朋友\",\"text\":\"最近戒了，开始健身\"}]",
+      "units": [
+        {
+          "concept": "生活习惯",
+          "state": "past",
+          "subject": "我的朋友",
+          "text": "以前天天通宵打游戏"
+        },
+        {
+          "concept": "生活方式",
+          "state": "current",
+          "subject": "我的朋友",
+          "text": "最近戒了，开始健身"
+        }
+      ],
+      "parse_ok": true
+    },
+    {
+      "id": "S18",
+      "text": "我以前周末总睡懒觉，现在每天六点起来晨跑。",
+      "raw": "[{\"concept\":\"生活习惯\",\"state\":\"past\",\"subject\":\"我\",\"text\":\"我以前周末总睡懒觉\"},{\"concept\":\"生活习惯\",\"state\":\"current\",\"subject\":\"我\",\"text\":\"现在每天六点起来晨跑\"}]",
+      "units": [
+        {
+          "concept": "生活习惯",
+          "state": "past",
+          "subject": "我",
+          "text": "我以前周末总睡懒觉"
+        },
+        {
+          "concept": "生活习惯",
+          "state": "current",
+          "subject": "我",
+          "text": "现在每天六点起来晨跑"
+        }
+      ],
+      "parse_ok": true
+    },
+    {
+      "id": "S19",
+      "text": "我弟弟特别爱吃甜食，最近也开始控糖了。",
+      "raw": "[{\"concept\":\"习惯\",\"state\":\"past\",\"subject\":\"我弟弟\",\"text\":\"特别爱吃甜食\"},{\"concept\":\"习惯\",\"state\":\"current\",\"subject\":\"我弟弟\",\"text\":\"也开始控糖了\"}]",
+      "units": [
+        {
+          "concept": "习惯",
+          "state": "past",
+          "subject": "我弟弟",
+          "text": "特别爱吃甜食"
+        },
+        {
+          "concept": "习惯",
+          "state": "current",
+          "subject": "我弟弟",
+          "text": "也开始控糖了"
+        }
+      ],
+      "parse_ok": true
+    },
+    {
+      "id": "S20",
+      "text": "我爸是中学物理老师，我妈是社区医院的医生。",
+      "raw": "[{\"concept\":\"父母的职业\",\"state\":\"past\",\"subject\":\"我\",\"text\":\"我爸是中学物理老师\"},{\"concept\":\"父母的职业\",\"state\":\"past\",\"subject\":\"我\",\"text\":\"我妈是社区医院的医生\"}]",
+      "units": [
+        {
+          "concept": "父母的职业",
+          "state": "past",
+          "subject": "我",
+          "text": "我爸是中学物理老师"
+        },
+        {
+          "concept": "父母的职业",
+          "state": "past",
+          "subject": "我",
+          "text": "我妈是社区医院的医生"
+        }
+      ],
+      "parse_ok": true
+    },
+    {
+      "id": "S21",
+      "text": "我朋友在上海工作，是租房子住的。",
+      "raw": "[{\"concept\":\"居住地\",\"state\":\"past\",\"subject\":\"我朋友\",\"text\":\"在上海工作\"},{\"concept\":\"居住地\",\"state\":\"current\",\"subject\":\"我朋友\",\"text\":\"是租房子住的\"}]",
+      "units": [
+        {
+          "concept": "居住地",
+          "state": "past",
+          "subject": "我朋友",
+          "text": "在上海工作"
+        },
+        {
+          "concept": "居住地",
+          "state": "current",
+          "subject": "我朋友",
+          "text": "是租房子住的"
+        }
+      ],
+      "parse_ok": true
+    },
+    {
+      "id": "S22",
+      "text": "我表弟今年高三，想考计算机专业。",
+      "raw": "[{\"concept\":\"教育\",\"state\":\"past\",\"subject\":\"我表弟\",\"text\":\"今年高三\"},{\"concept\":\"职业规划\",\"state\":\"past\",\"subject\":\"我表弟\",\"text\":\"想考计算机专业\"}]",
+      "units": [
+        {
+          "concept": "教育",
+          "state": "past",
+          "subject": "我表弟",
+          "text": "今年高三"
+        },
+        {
+          "concept": "职业规划",
+          "state": "past",
+          "subject": "我表弟",
+          "text": "想考计算机专业"
+        }
+      ],
+      "parse_ok": true
+    },
+    {
+      "id": "S23",
+      "text": "我邻居家养了一条特别大的狗。",
+      "raw": "[{\"concept\":\"宠物\",\"state\":\"past\",\"subject\":\"我\",\"text\":\"我邻居家养了一条特别大的狗\"},{\"concept\":\"宠物\",\"state\":\"current\",\"subject\":\"我\",\"text\":\"我邻居家养了一条特别大的狗\"}]",
+      "units": [
+        {
+          "concept": "宠物",
+          "state": "past",
+          "subject": "我",
+          "text": "我邻居家养了一条特别大的狗"
+        },
+        {
+          "concept": "宠物",
+          "state": "current",
+          "subject": "我",
+          "text": "我邻居家养了一条特别大的狗"
+        }
+      ],
+      "parse_ok": true
+    },
+    {
+      "id": "S24",
+      "text": "我每天通勤都要绕路去那家咖啡店买杯拿铁。",
+      "raw": "[{\"concept\":\"常做的事\",\"state\":\"current\",\"subject\":\"我\",\"text\":\"我每天通勤都要绕路去那家咖啡店买杯拿铁\"}]",
+      "units": [
+        {
+          "concept": "常做的事",
+          "state": "current",
+          "subject": "我",
+          "text": "我每天通勤都要绕路去那家咖啡店买杯拿铁"
+        }
+      ],
+      "parse_ok": true
+    },
+    {
+      "id": "S25",
+      "text": "我朋友顿顿都点那家川菜馆的外卖。",
+      "raw": "[{\"concept\":\"常做的事\",\"state\":\"current\",\"subject\":\"顿顿\",\"text\":\"他都点那家川菜馆的外卖\"}]",
+      "units": [
+        {
+          "concept": "常做的事",
+          "state": "current",
+          "subject": "顿顿",
+          "text": "他都点那家川菜馆的外卖"
+        }
+      ],
+      "parse_ok": true
+    },
+    {
+      "id": "S26",
+      "text": "我每周末雷打不动去游泳馆游两小时。",
+      "raw": "[{\"concept\":\"常做的事\",\"state\":\"current\",\"subject\":\"我\",\"text\":\"我每周末雷打不动去游泳馆游两小时\"}]",
+      "units": [
+        {
+          "concept": "常做的事",
+          "state": "current",
+          "subject": "我",
+          "text": "我每周末雷打不动去游泳馆游两小时"
+        }
+      ],
+      "parse_ok": true
+    }
+  ]
+}
