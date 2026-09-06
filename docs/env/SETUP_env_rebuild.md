@@ -78,6 +78,15 @@ stat -c %s "$F"   # 应 = 3087467144
 4. **Python 大文件下载走系统代理 → SSL EOF** → 用 `curl --noproxy '*'` 直连 + `-C -` 循环续传。
 5. 下载模型禁符号链接警告：`HF_HUB_DISABLE_SYMLINKS_WARNING=1`。
 
+### 5.2.1 试验机网络新坑（2026-09-06 新机实测，务必先读）
+本机（新试验机）实测还有两个**文档没记过的**坑，会让 uv / 模型下载莫名失败：
+1. **IPv6 路由黑洞**：python 对双栈主机（hf-mirror/pypi 等）先试 IPv6 → 一直挂到超时，不回落 IPv4（tuna 能通则因解析先给 IPv4，误以为网络通）。症状：`ConnectTimeout: handshake timed out`。
+   - **修**：在 venv 的 `site-packages/sitecustomize.py` 里过滤 `socket.getaddrinfo` 只留 IPv4（已配好，见下方）。
+2. **Windows 注册表系统代理 127.0.0.1:7890**：尽管 `ProxyEnable=0`，httpx/urllib 仍从注册表 `ProxyServer` 读到它并对 python 做不稳定 TLS（症状 `SSL: UNEXPECTED_EOF_WHILE_READING`）。在进程里清环境变量无效。
+   - **修**：同一 sitecustomize 里把 `urllib.request.getproxies` 打成返回 `{}`（httpx 在 import 时才 `from urllib.request import getproxies`，早打好补丁即对 httpx 生效）。
+   - **绕开注册表后走 IPv4 直连 hf-mirror 即可下载**（裸 socket IPv4 TLS 实测通；urllib 无代理能收到服务器应答）。
+3. 换机重建后如遇上述症状：**确认 venv 里存在 `.venv/Lib/site-packages/sitecustomize.py`**（不入 git，uv 重建 venv 会丢）。重建方法：`copy scripts\sitecustomize_net_fix.py .venv\Lib\site-packages\sitecustomize.py`。模型下载命令与 §5 相同，但可去掉 curl 改用 huggingface_hub 自动下（bge 已验证自动下成功）。
+
 ---
 
 ## 6. 交给"新 agent / 换机"的钥匙文件（docs/）
