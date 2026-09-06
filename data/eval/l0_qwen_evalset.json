@@ -1,0 +1,612 @@
+{
+  "n": 43,
+  "items": [
+    {
+      "text": "我以前很喜欢吃甜食。",
+      "concept": "甜食",
+      "state": "past",
+      "subject": "我",
+      "pred_state": "past",
+      "pred_subject": "我",
+      "pred_concept": "甜食",
+      "hit": {
+        "state": true,
+        "subject": true,
+        "concept": true
+      }
+    },
+    {
+      "text": "我现在戒糖，不碰甜食了。",
+      "concept": "甜食",
+      "state": "current",
+      "subject": "我",
+      "pred_state": "current",
+      "pred_subject": "我",
+      "pred_concept": "甜食",
+      "hit": {
+        "state": true,
+        "subject": true,
+        "concept": true
+      }
+    },
+    {
+      "text": "我以前喝咖啡总要加糖。",
+      "concept": "咖啡",
+      "state": "past",
+      "subject": "我",
+      "pred_state": "past",
+      "pred_subject": "我",
+      "pred_concept": "甜食",
+      "hit": {
+        "state": true,
+        "subject": true,
+        "concept": false
+      }
+    },
+    {
+      "text": "我现在喝咖啡改喝无糖美式了。",
+      "concept": "咖啡",
+      "state": "current",
+      "subject": "我",
+      "pred_state": "current",
+      "pred_subject": "我",
+      "pred_concept": "饮品",
+      "hit": {
+        "state": true,
+        "subject": true,
+        "concept": false
+      }
+    },
+    {
+      "text": "我以前无辣不欢。",
+      "concept": "辣",
+      "state": "past",
+      "subject": "我",
+      "pred_state": "past",
+      "pred_subject": "我",
+      "pred_concept": "辣",
+      "hit": {
+        "state": true,
+        "subject": true,
+        "concept": true
+      }
+    },
+    {
+      "text": "我胃不太好，现在戒辣了。",
+      "concept": "辣",
+      "state": "current",
+      "subject": "我",
+      "pred_state": "current",
+      "pred_subject": "我",
+      "pred_concept": "饮食",
+      "hit": {
+        "state": true,
+        "subject": true,
+        "concept": false
+      }
+    },
+    {
+      "text": "我以前总熬夜到凌晨。",
+      "concept": "作息",
+      "state": "past",
+      "subject": "我",
+      "pred_state": "past",
+      "pred_subject": "我",
+      "pred_concept": "作息",
+      "hit": {
+        "state": true,
+        "subject": true,
+        "concept": true
+      }
+    },
+    {
+      "text": "我现在改成早睡了。",
+      "concept": "作息",
+      "state": "current",
+      "subject": "我",
+      "pred_state": "current",
+      "pred_subject": "我",
+      "pred_concept": "作息",
+      "hit": {
+        "state": true,
+        "subject": true,
+        "concept": true
+      }
+    },
+    {
+      "text": "我以前坚持天天跑步。",
+      "concept": "跑步",
+      "state": "past",
+      "subject": "我",
+      "pred_state": "past",
+      "pred_subject": "我",
+      "pred_concept": "运动",
+      "hit": {
+        "state": true,
+        "subject": true,
+        "concept": false
+      }
+    },
+    {
+      "text": "我膝盖不好，现在改成游泳了。",
+      "concept": "跑步",
+      "state": "current",
+      "subject": "我",
+      "pred_state": "current",
+      "pred_subject": "我",
+      "pred_concept": "运动",
+      "hit": {
+        "state": true,
+        "subject": true,
+        "concept": false
+      }
+    },
+    {
+      "text": "我以前只看纸质书。",
+      "concept": "纸质书",
+      "state": "past",
+      "subject": "我",
+      "pred_state": "past",
+      "pred_subject": "我",
+      "pred_concept": "阅读方式",
+      "hit": {
+        "state": true,
+        "subject": true,
+        "concept": false
+      }
+    },
+    {
+      "text": "我最近都改用电子书了。",
+      "concept": "纸质书",
+      "state": "current",
+      "subject": "我",
+      "pred_state": "current",
+      "pred_subject": "我",
+      "pred_concept": "阅读习惯",
+      "hit": {
+        "state": true,
+        "subject": true,
+        "concept": false
+      }
+    },
+    {
+      "text": "我以前爱喝碳酸饮料。",
+      "concept": "碳酸饮料",
+      "state": "past",
+      "subject": "我",
+      "pred_state": "past",
+      "pred_subject": "我",
+      "pred_concept": "甜食",
+      "hit": {
+        "state": true,
+        "subject": true,
+        "concept": false
+      }
+    },
+    {
+      "text": "我现在改喝白开水了。",
+      "concept": "碳酸饮料",
+      "state": "current",
+      "subject": "我",
+      "pred_state": "current",
+      "pred_subject": "我",
+      "pred_concept": "喝水",
+      "hit": {
+        "state": true,
+        "subject": true,
+        "concept": false
+      }
+    },
+    {
+      "text": "我以前喜欢吃油炸食品。",
+      "concept": "油炸",
+      "state": "past",
+      "subject": "我",
+      "pred_state": "past",
+      "pred_subject": "我",
+      "pred_concept": "甜食",
+      "hit": {
+        "state": true,
+        "subject": true,
+        "concept": false
+      }
+    },
+    {
+      "text": "我在减肥，现在不吃油炸了。",
+      "concept": "油炸",
+      "state": "current",
+      "subject": "我",
+      "pred_state": "current",
+      "pred_subject": "我",
+      "pred_concept": "饮食",
+      "hit": {
+        "state": true,
+        "subject": true,
+        "concept": false
+      }
+    },
+    {
+      "text": "我以前一刷短视频就停不下来。",
+      "concept": "短视频",
+      "state": "past",
+      "subject": "我",
+      "pred_state": "past",
+      "pred_subject": "我",
+      "pred_concept": "娱乐",
+      "hit": {
+        "state": true,
+        "subject": true,
+        "concept": false
+      }
+    },
+    {
+      "text": "我在备考，现在戒了短视频。",
+      "concept": "短视频",
+      "state": "current",
+      "subject": "我",
+      "pred_state": "current",
+      "pred_subject": "我",
+      "pred_concept": "学习",
+      "hit": {
+        "state": true,
+        "subject": true,
+        "concept": false
+      }
+    },
+    {
+      "text": "我以前一周要喝好几杯奶茶。",
+      "concept": "奶茶",
+      "state": "past",
+      "subject": "我",
+      "pred_state": "past",
+      "pred_subject": "我",
+      "pred_concept": "甜食",
+      "hit": {
+        "state": true,
+        "subject": true,
+        "concept": false
+      }
+    },
+    {
+      "text": "我现在戒奶茶了。",
+      "concept": "奶茶",
+      "state": "current",
+      "subject": "我",
+      "pred_state": "current",
+      "pred_subject": "我",
+      "pred_concept": "奶茶",
+      "hit": {
+        "state": true,
+        "subject": true,
+        "concept": true
+      }
+    },
+    {
+      "text": "我以前顿顿点外卖。",
+      "concept": "外卖",
+      "state": "past",
+      "subject": "我",
+      "pred_state": "past",
+      "pred_subject": "我",
+      "pred_concept": "饮食",
+      "hit": {
+        "state": true,
+        "subject": true,
+        "concept": false
+      }
+    },
+    {
+      "text": "我现在开始自己做饭了。",
+      "concept": "外卖",
+      "state": "current",
+      "subject": "我",
+      "pred_state": "current",
+      "pred_subject": "我",
+      "pred_concept": "烹饪",
+      "hit": {
+        "state": true,
+        "subject": true,
+        "concept": false
+      }
+    },
+    {
+      "text": "我以前天天打网游。",
+      "concept": "游戏",
+      "state": "past",
+      "subject": "我",
+      "pred_state": "past",
+      "pred_subject": "我",
+      "pred_concept": "游戏",
+      "hit": {
+        "state": true,
+        "subject": true,
+        "concept": true
+      }
+    },
+    {
+      "text": "我高三了，现在不玩游戏了。",
+      "concept": "游戏",
+      "state": "current",
+      "subject": "我",
+      "pred_state": "current",
+      "pred_subject": "我",
+      "pred_concept": "时间",
+      "hit": {
+        "state": true,
+        "subject": true,
+        "concept": false
+      }
+    },
+    {
+      "text": "我以前没养过花。",
+      "concept": "养花",
+      "state": "past",
+      "subject": "我",
+      "pred_state": "past",
+      "pred_subject": "我",
+      "pred_concept": "植物",
+      "hit": {
+        "state": true,
+        "subject": true,
+        "concept": false
+      }
+    },
+    {
+      "text": "我最近开始养多肉了。",
+      "concept": "养花",
+      "state": "current",
+      "subject": "我",
+      "pred_state": "current",
+      "pred_subject": "我",
+      "pred_concept": "植物",
+      "hit": {
+        "state": true,
+        "subject": true,
+        "concept": false
+      }
+    },
+    {
+      "text": "我以前想学吉他但没学。",
+      "concept": "学吉他",
+      "state": "past",
+      "subject": "我",
+      "pred_state": "past",
+      "pred_subject": "我",
+      "pred_concept": "乐器",
+      "hit": {
+        "state": true,
+        "subject": true,
+        "concept": false
+      }
+    },
+    {
+      "text": "我最近报班在学吉他了。",
+      "concept": "学吉他",
+      "state": "current",
+      "subject": "我",
+      "pred_state": "current",
+      "pred_subject": "我",
+      "pred_concept": "学习",
+      "hit": {
+        "state": true,
+        "subject": true,
+        "concept": false
+      }
+    },
+    {
+      "text": "我以前觉得养宠物麻烦。",
+      "concept": "养宠物",
+      "state": "past",
+      "subject": "我",
+      "pred_state": "past",
+      "pred_subject": "我",
+      "pred_concept": "宠物",
+      "hit": {
+        "state": true,
+        "subject": true,
+        "concept": false
+      }
+    },
+    {
+      "text": "我现在养了一只猫。",
+      "concept": "养宠物",
+      "state": "current",
+      "subject": "我",
+      "pred_state": "current",
+      "pred_subject": "我",
+      "pred_concept": "宠物",
+      "hit": {
+        "state": true,
+        "subject": true,
+        "concept": false
+      }
+    },
+    {
+      "text": "我以前戴眼镜。",
+      "concept": "近视眼镜",
+      "state": "past",
+      "subject": "我",
+      "pred_state": "past",
+      "pred_subject": "我",
+      "pred_concept": "居住地",
+      "hit": {
+        "state": true,
+        "subject": true,
+        "concept": false
+      }
+    },
+    {
+      "text": "我去年做了手术，现在不戴了。",
+      "concept": "近视眼镜",
+      "state": "current",
+      "subject": "我",
+      "pred_state": "current(现在)",
+      "pred_subject": "我",
+      "pred_concept": "穿着",
+      "hit": {
+        "state": false,
+        "subject": true,
+        "concept": false
+      }
+    },
+    {
+      "text": "我以前睡懒觉。",
+      "concept": "早起",
+      "state": "past",
+      "subject": "我",
+      "pred_state": "past",
+      "pred_subject": "我",
+      "pred_concept": "作息",
+      "hit": {
+        "state": true,
+        "subject": true,
+        "concept": false
+      }
+    },
+    {
+      "text": "我现在每天六点起床晨跑。",
+      "concept": "早起",
+      "state": "current",
+      "subject": "我",
+      "pred_state": "current",
+      "pred_subject": "我",
+      "pred_concept": "作息",
+      "hit": {
+        "state": true,
+        "subject": true,
+        "concept": false
+      }
+    },
+    {
+      "text": "我以前看某个平台。",
+      "concept": "短视频平台",
+      "state": "past",
+      "subject": "我",
+      "pred_state": "past",
+      "pred_subject": "我",
+      "pred_concept": "平台",
+      "hit": {
+        "state": true,
+        "subject": true,
+        "concept": false
+      }
+    },
+    {
+      "text": "我现在改用另一个平台了。",
+      "concept": "短视频平台",
+      "state": "current",
+      "subject": "我",
+      "pred_state": "current",
+      "pred_subject": "我",
+      "pred_concept": "平台",
+      "hit": {
+        "state": true,
+        "subject": true,
+        "concept": false
+      }
+    },
+    {
+      "text": "我以前打篮球。",
+      "concept": "运动球类",
+      "state": "past",
+      "subject": "我",
+      "pred_state": "past",
+      "pred_subject": "我",
+      "pred_concept": "运动",
+      "hit": {
+        "state": true,
+        "subject": true,
+        "concept": false
+      }
+    },
+    {
+      "text": "我现在改打羽毛球了。",
+      "concept": "运动球类",
+      "state": "current",
+      "subject": "我",
+      "pred_state": "current",
+      "pred_subject": "我",
+      "pred_concept": "运动",
+      "hit": {
+        "state": true,
+        "subject": true,
+        "concept": false
+      }
+    },
+    {
+      "text": "我以前在图书馆自习。",
+      "concept": "学习场所",
+      "state": "past",
+      "subject": "我",
+      "pred_state": "past",
+      "pred_subject": "我",
+      "pred_concept": "地点",
+      "hit": {
+        "state": true,
+        "subject": true,
+        "concept": false
+      }
+    },
+    {
+      "text": "我现在在家网课自学。",
+      "concept": "学习场所",
+      "state": "current",
+      "subject": "我",
+      "pred_state": "current",
+      "pred_subject": "我",
+      "pred_concept": "居住地",
+      "hit": {
+        "state": true,
+        "subject": true,
+        "concept": false
+      }
+    },
+    {
+      "text": "我弟弟最近在打篮球。",
+      "concept": "篮球",
+      "state": "current",
+      "subject": "弟弟",
+      "pred_state": "current",
+      "pred_subject": "我弟弟",
+      "pred_concept": "运动",
+      "hit": {
+        "state": true,
+        "subject": false,
+        "concept": false
+      }
+    },
+    {
+      "text": "我朋友是业余围棋高手。",
+      "concept": "围棋",
+      "state": "current",
+      "subject": "朋友",
+      "pred_state": "current",
+      "pred_subject": "我朋友",
+      "pred_concept": "棋类",
+      "hit": {
+        "state": true,
+        "subject": false,
+        "concept": false
+      }
+    },
+    {
+      "text": "我的猫叫小白。",
+      "concept": "宠物",
+      "state": "current",
+      "subject": "我",
+      "pred_state": "current",
+      "pred_subject": "我",
+      "pred_concept": "宠物",
+      "hit": {
+        "state": true,
+        "subject": true,
+        "concept": true
+      }
+    }
+  ],
+  "acc": {
+    "state": "42/43",
+    "subject": "41/43",
+    "concept": "8/43"
+  }
+}
