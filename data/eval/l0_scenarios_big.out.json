@@ -1,6 +1,6 @@
 {
   "tag": "big",
-  "n": 26,
+  "n": 40,
   "results": [
     {
       "id": "S01",
@@ -500,6 +500,244 @@
           "state": "current",
           "subject": "我",
           "text": "我每周末雷打不动去游泳馆游两小时"
+        }
+      ],
+      "parse_ok": true
+    },
+    {
+      "id": "S27",
+      "text": "我枕头边总放着一本推理小说。",
+      "raw": "[{\"concept\":\"习惯\",\"state\":\"current\",\"subject\":\"我\",\"text\":\"我枕头边总放着一本推理小说\"}]",
+      "units": [
+        {
+          "concept": "习惯",
+          "state": "current",
+          "subject": "我",
+          "text": "我枕头边总放着一本推理小说"
+        }
+      ],
+      "parse_ok": true
+    },
+    {
+      "id": "S28",
+      "text": "我高考完那个暑假就学会了开车。",
+      "raw": "[{\"concept\":\"常做的事\",\"state\":\"past\",\"subject\":\"我\",\"text\":\"我高考完那个暑假就学会了开车\"}]",
+      "units": [
+        {
+          "concept": "常做的事",
+          "state": "past",
+          "subject": "我",
+          "text": "我高考完那个暑假就学会了开车"
+        }
+      ],
+      "parse_ok": true
+    },
+    {
+      "id": "S29",
+      "text": "我初中学过三年钢琴。",
+      "raw": "[{\"concept\":\"常做的事\",\"state\":\"past\",\"subject\":\"我\",\"text\":\"我初中学过三年钢琴\"}]",
+      "units": [
+        {
+          "concept": "常做的事",
+          "state": "past",
+          "subject": "我",
+          "text": "我初中学过三年钢琴"
+        }
+      ],
+      "parse_ok": true
+    },
+    {
+      "id": "S30",
+      "text": "我外婆每天早晚都去公园打太极。",
+      "raw": "[{\"concept\":\"常做的事\",\"state\":\"past\",\"subject\":\"我外婆\",\"text\":\"每天早晚都去公园打太极\"},{\"concept\":\"常做的事\",\"state\":\"current\",\"subject\":\"我外婆\",\"text\":\"每天早晚都去公园打太极\"}]",
+      "units": [
+        {
+          "concept": "常做的事",
+          "state": "past",
+          "subject": "我外婆",
+          "text": "每天早晚都去公园打太极"
+        },
+        {
+          "concept": "常做的事",
+          "state": "current",
+          "subject": "我外婆",
+          "text": "每天早晚都去公园打太极"
+        }
+      ],
+      "parse_ok": true
+    },
+    {
+      "id": "S31",
+      "text": "我今天下班顺路买了瓶酱油。其实我一直在自己学做菜。",
+      "raw": "[{\"concept\":\"常做的事\",\"state\":\"current\",\"subject\":\"我\",\"text\":\"我今天下班顺路买了瓶酱油\"},{\"concept\":\"常做的事\",\"state\":\"past\",\"subject\":\"我\",\"text\":\"其实我一直在自己学做菜\"}]",
+      "units": [
+        {
+          "concept": "常做的事",
+          "state": "current",
+          "subject": "我",
+          "text": "我今天下班顺路买了瓶酱油"
+        },
+        {
+          "concept": "常做的事",
+          "state": "past",
+          "subject": "我",
+          "text": "其实我一直在自己学做菜"
+        }
+      ],
+      "parse_ok": true
+    },
+    {
+      "id": "S32",
+      "text": "我手机屏摔碎了拿去修了。我养了只猫叫小白，特别黏人。",
+      "raw": "[{\"concept\":\"常做的事\",\"state\":\"past\",\"subject\":\"我\",\"text\":\"我手机屏摔碎了拿去修了\"},{\"concept\":\"宠物\",\"state\":\"past\",\"subject\":\"我\",\"text\":\"我养了只猫叫小白，特别黏人\"}]",
+      "units": [
+        {
+          "concept": "常做的事",
+          "state": "past",
+          "subject": "我",
+          "text": "我手机屏摔碎了拿去修了"
+        },
+        {
+          "concept": "宠物",
+          "state": "past",
+          "subject": "我",
+          "text": "我养了只猫叫小白，特别黏人"
+        }
+      ],
+      "parse_ok": true
+    },
+    {
+      "id": "S33",
+      "text": "我姐姐在杭州当老师，已经五年了。",
+      "raw": "[{\"concept\":\"职业\",\"state\":\"past\",\"subject\":\"我姐姐\",\"text\":\"她当老师\"},{\"concept\":\"职业\",\"state\":\"current\",\"subject\":\"我姐姐\",\"text\":\"已经五年了\"}]",
+      "units": [
+        {
+          "concept": "职业",
+          "state": "past",
+          "subject": "我姐姐",
+          "text": "她当老师"
+        },
+        {
+          "concept": "职业",
+          "state": "current",
+          "subject": "我姐姐",
+          "text": "已经五年了"
+        }
+      ],
+      "parse_ok": true
+    },
+    {
+      "id": "S34",
+      "text": "我女朋友学的是建筑设计。",
+      "raw": "[{\"concept\":\"专业\",\"state\":\"past\",\"subject\":\"我女朋友\",\"text\":\"她学的是建筑设计\"},{\"concept\":\"专业\",\"state\":\"current\",\"subject\":\"我女朋友\",\"text\":\"她学的是建筑设计\"}]",
+      "units": [
+        {
+          "concept": "专业",
+          "state": "past",
+          "subject": "我女朋友",
+          "text": "她学的是建筑设计"
+        },
+        {
+          "concept": "专业",
+          "state": "current",
+          "subject": "我女朋友",
+          "text": "她学的是建筑设计"
+        }
+      ],
+      "parse_ok": true
+    },
+    {
+      "id": "S35",
+      "text": "我放学总绕到操场看别人打篮球。",
+      "raw": "[{\"concept\":\"常做的事\",\"state\":\"past\",\"subject\":\"我\",\"text\":\"我放学总绕到操场看别人打篮球\"}]",
+      "units": [
+        {
+          "concept": "常做的事",
+          "state": "past",
+          "subject": "我",
+          "text": "我放学总绕到操场看别人打篮球"
+        }
+      ],
+      "parse_ok": true
+    },
+    {
+      "id": "S36",
+      "text": "我室友每晚都泡图书馆，回宿舍也看书。",
+      "raw": "[{\"concept\":\"常做的事\",\"state\":\"current\",\"subject\":\"我\",\"text\":\"我室友每晚都泡图书馆，回宿舍也看书\"}]",
+      "units": [
+        {
+          "concept": "常做的事",
+          "state": "current",
+          "subject": "我",
+          "text": "我室友每晚都泡图书馆，回宿舍也看书"
+        }
+      ],
+      "parse_ok": true
+    },
+    {
+      "id": "S37",
+      "text": "我以前住在学校宿舍，这学期搬出来自己租了。",
+      "raw": "[{\"concept\":\"居住地\",\"state\":\"past\",\"subject\":\"我\",\"text\":\"我以前住在学校宿舍\"},{\"concept\":\"居住地\",\"state\":\"current\",\"subject\":\"我\",\"text\":\"这学期搬出来自己租了\"}]",
+      "units": [
+        {
+          "concept": "居住地",
+          "state": "past",
+          "subject": "我",
+          "text": "我以前住在学校宿舍"
+        },
+        {
+          "concept": "居住地",
+          "state": "current",
+          "subject": "我",
+          "text": "这学期搬出来自己租了"
+        }
+      ],
+      "parse_ok": true
+    },
+    {
+      "id": "S38",
+      "text": "我去年冬天学会了滑雪。",
+      "raw": "[{\"concept\":\"爱好\",\"state\":\"past\",\"subject\":\"我\",\"text\":\"我去年冬天学会了滑雪\"}]",
+      "units": [
+        {
+          "concept": "爱好",
+          "state": "past",
+          "subject": "我",
+          "text": "我去年冬天学会了滑雪"
+        }
+      ],
+      "parse_ok": true
+    },
+    {
+      "id": "S39",
+      "text": "我以前嗜甜如命，现在基本不碰甜的了。",
+      "raw": "[{\"concept\":\"习惯\",\"state\":\"past\",\"subject\":\"我\",\"text\":\"我以前嗜甜如命\"},{\"concept\":\"习惯\",\"state\":\"current\",\"subject\":\"我\",\"text\":\"现在基本不碰甜的了\"}]",
+      "units": [
+        {
+          "concept": "习惯",
+          "state": "past",
+          "subject": "我",
+          "text": "我以前嗜甜如命"
+        },
+        {
+          "concept": "习惯",
+          "state": "current",
+          "subject": "我",
+          "text": "现在基本不碰甜的了"
+        }
+      ],
+      "parse_ok": true
+    },
+    {
+      "id": "S40",
+      "text": "我大二那年考过了日语N2。",
+      "raw": "[{\"concept\":\"语言能力\",\"state\":\"past\",\"subject\":\"我\",\"text\":\"我大二那年考过了日语N2\"}]",
+      "units": [
+        {
+          "concept": "语言能力",
+          "state": "past",
+          "subject": "我",
+          "text": "我大二那年考过了日语N2"
         }
       ],
       "parse_ok": true

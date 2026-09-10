@@ -4,6 +4,8 @@
 > 让任何新会话/新电脑能凭此无缝接续。配套：`SETUP_env_rebuild.md`(环境重建)、
 > `experiment_report_001.md`、`EXPERIMENT_LOG.md`、`PLAN.md`、`ROADMAP.md`。
 > 环境已按 git 管理于 `C:\TransformerMemorySystem`（拷目录即带走）。
+> ⚠️ **本文是 2026-09-05 会话结束时的历史快照**（其中"待办"多已在 09-06 推进：spec v1.0 已落盘、L0-A2/A3 已跑）。**当前状态一律以 `docs/handoff/HANDOFF.md` 为准。**
+> ⚠️ **机器术语**：本文写于 2026-09-05。文中「工作机 / 新机 i5」＝现行「**试验机(i5-1340P)**」；「弱机 / 旧机 i3」＝现行「**固定机(i3-4130)**」。规约见 `docs/env/SETUP_env_rebuild.md` §0.2。
 
 ---
 

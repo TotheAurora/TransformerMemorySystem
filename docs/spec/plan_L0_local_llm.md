@@ -1,5 +1,13 @@
 # L0-A2 规划：用"本地小模型"做概念归纳（Y 路线）—— 大白话版
 
+> ⚠️ **历史文档（2026-09-10 标注）**：本方案 §3 技术表写的 **GGUF Q4_K_M + llama.cpp 运行器已废弃**
+> （缺 C++ 编译器、免编译轮子源被墙，见 `uv.toml` 注释与 `SETUP_env_rebuild.md` §5）。
+> **实际采用**：`transformers` + **原版 safetensors 全量权重（3.09GB，fp16）**，
+> 落盘 `models/qwen15/`，下载见 `scripts/download_qwen15_chunked.ps1`。
+> 本文件保留价值：§0 为何走到这一步、§2 名词科普、§4 评测口径思路（**注意 §4「统一口径」的
+> 具体做法后来被证明有缺陷，见 `principles/failure_case_2026-09-10_concept_eval.md`**）。
+> **当前进度以 `ROADMAP.md`（权威）与 `EXPERIMENT_LOG.md` 为准。**
+
 > 写给高中生/论文读者看的通俗规划。技术细节在后半段，名词都解释。
 > 目标：让一个"住在本机、不联网、不花钱"的小 AI，自动把一句话归到它讲的"概念/维度"。
 

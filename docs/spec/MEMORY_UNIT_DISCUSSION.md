@@ -1,7 +1,7 @@
 # Memory Unit 讨论记录（本会话整理版）
 
 > 性质：**整理版，非逐字对话**。记录本会话中"我(研究协同官)与用户"围绕 Memory Unit 的直接讨论。
-> 正式定稿结构见 **`docs/spec/memory_unit_spec.md`(spec v0.1)**。本文是讨论过程与理由的沉淀，供回看、决策与论文引用。
+> 正式定稿结构见 **`docs/spec/memory_unit_spec.md`(spec v1.0，拍点已收敛)**。本文是讨论过程与理由的沉淀，供回看、决策与论文引用（文中提及的 "spec v0.1" 为当时版本，属历史记录）。
 > 日期：2026-09-05 ｜ 本会话。
 
 ---
@@ -129,6 +129,8 @@ evidence 不能只是一串"文本+时间戳"，将来是 Memory Graph / 逻辑�
 ---
 
 ## 7. 尚未拍板 / 待确认项(指向 spec §5)
+
+> 🏁 **后续（2026-09-06 第 1 场已拍，本节保留为当时快照）**：四点均已收敛 —— ① type 以 attribute 取代 fact（C 骨 R 肉）；② validity 保留三态含 future；③ modal **不**单列 preference；④ relation 暂保留为独立 type 类，**留待实验裁定**。另 A1 id 全局唯一、A2 goal 统一三态、B1 validity 机制独立于 S、B2 source 可空、B6 append+supersede。详见 `docs/discussions/memory_unit_convergence.md` 与 **spec v1.0**。
 
 1. **type 用 attribute 取代 fact**(fact∪state 合并)——草案已按此写，待确认。
 2. **validity 含 future 档**——草案已按此写，待确认。

@@ -7,6 +7,10 @@
 
 ## 🧭 接班顺序（从仓库根一路读）
 
+> 🔴 **第 0 步（最高优先级，先于一切）：`principles/PRINCIPLES.md`**
+> 项目最高约束：**结构服务于需求**；**实验前必须声明价值/意义/必要性/参考价值**。
+> 附失误案例 `principles/failure_case_2026-09-10_concept_eval.md`（勿重犯）。
+
 1. 仓库根 `README.md`（项目/状态/接续清单）
 2. **本文**（docs 地图 + 命名规约）
 3. `handoff/HANDOFF.md` → `handoff/SESSION_….md`
@@ -20,8 +24,10 @@
 
 ### 通用规约
 - 目录名：小写、语义化。`docs/` 下按类别分：
+
   | 目录 | 放什么 | 目录内文件前缀 |
   |---|---|---|
+  | 🔴 **`principles/`** | **项目最高约束（原则 + 失误案例）——先读这里** | `PRINCIPLES`、`failure_case_…` |
   | `handoff/` | 交接 + 历史记忆 | `HANDOFF`、`SESSION_…` |
   | `sessions/` | 会话记录（三件套） | `session_<日期>-<序号>_<主题>` |
   | `spec/` | 架构定稿 / 讨论 / 方案 | `memory_unit_spec`、`plan_<主题>` 等 |
@@ -31,6 +37,11 @@
   | `discussions/` | 开放讨论点/矛盾点归档（未闭环问题） | `<主题>` |
 
 - 文件名：小写 + `snake_case`（会话/短主题用短横/下划线均可）；跨目录引用写 `docs/<目录>/<文件>`。
+
+> 🔴 **`principles/` 为最高优先级**：与任何文档冲突时以此为准。
+> **做任何设计 / 实验 / 结论前，先读 `principles/PRINCIPLES.md`**：
+> ① 结构服务于需求（说得出"适应什么、干什么、要达到什么效果"）；
+> ② 实验前必须先声明**价值 / 意义 / 必要性 / 参考价值**并冻结口径。
 
 ### ① 会话命名（关键）——带当天序号
 **为何带序号**：同一天可能多台机子各跑一个会话，光靠日期会撞名。
@@ -66,10 +77,13 @@ NN   = 当天第几场（从 1 开始；01、02… 或 1、2 均可，排序建�
 
 ### handoff/
 - `HANDOFF.md` — 交接（立即待办 / 硬知识 / 未决点）——**每次会话后更新**
-- `SESSION_2026-09-05_CognitiveMemoryArchitecture.md` — 前任完整记忆
+- `SESSION_2026-09-05_CognitiveMemoryArchitecture.md` — 前任完整记忆（09-05）
+- `SESSION_2026-09-06_MemoryUnitSpecResearch.md` — Memory Unit 拍点收敛期记忆（09-06）
 
 ### sessions/（每天一文件夹；按 日期 倒序，读最新）
 > 存储/导出机制与完整索引见 `sessions/README.md`。
+- `2026-09-10_L0端到端与体系覆盖缺口/`
+  - `session_2026-09-10-1_l0_e2e_addressing_*` — **最新**：L0-A3 分析 + 提示词迭代 + **L0 端到端（受控 1.0 → 0.444）** + 体系覆盖缺口（三件套齐）
 - `2026-09-06_MemoryUnit定稿与换机L0/`
   - `session_2026-09-06-2_env_l0_*` — **最新**：换机环境重建 + L0-A2/A3（三件套齐）
   - `session_2026-09-06-1_memoryunit_spec_*` — Memory Unit spec 拍点收敛 v1.0 + 涌现/研究分支（三件套齐）
@@ -78,16 +92,23 @@ NN   = 当天第几场（从 1 开始；01、02… 或 1、2 均可，排序建�
   - `session_2026-09-05-1_lab_build_*` — 从空目录搭实验 M0–M5
 
 ### spec/
-- `memory_unit_spec.md`（v0.1，含 §5 待拍点）
+- `memory_unit_spec.md`（**v1.0**，拍点已收敛；可据此写 `src/tms/memory/emo.py`）
 - `MEMORY_UNIT_DISCUSSION.md` — Memory Unit 讨论记录
 - `plan_L0_local_llm.md` — L0 本地小模型方案
+- `plan_emergence.md` — 涌现路线（09-06 新增）
 
 ### env/
-- `SETUP_env_rebuild.md` — 换机/试验机重建 + Qwen 下载 + 网络坑
+- `SETUP_env_rebuild.md` — 环境重建 + Qwen 下载 + 网络坑
+- **`MIGRATION_CHECKLIST.md`** — 🖥 **换机专用**：带走什么/重建什么/验证清单/风险（自动核对 `scripts/migration_check.py`）
 
 ### research/（研究分支种子，未拍板）
 - `README.md` — 分支索引 + 如何新增
 - `emergence.md` / `graph_unit.md` / `epistemic_views.md` / `multi_user_branch.md` / `param_dynamics.md` — 待研架构想法
+
+### principles/（🔴 最高优先级——先读这里）
+- `PRINCIPLES.md` — **四原则**：① 结构服务于需求 ② 实验前声明价值/意义/必要性/参考价值 ③ 结论回指需求 ④ 诚实优先
+- `OPEN_ISSUES.md` — **全部遗留问题清单**（A 口径 / B 覆盖 / C 统计 / D 工程 / E 文档 / F 待补）
+- `failure_case_2026-09-10_concept_eval.md` — 失误案例：概念评估脱离需求（含用户原话）
 
 ### discussions/（开放讨论点/矛盾点，未闭环）
 - `README.md` — 讨论点索引
@@ -95,10 +116,14 @@ NN   = 当天第几场（从 1 开始；01、02… 或 1、2 均可，排序建�
 - `relation_type_pending.md` — relation 并入 attribute 否（待实验）
 - `memory_unit_convergence.md` — Memory Unit 取舍史（B1-B6 + 正交轴纪律）
 - `positioning_003.md` — 003 体系定位矛盾（正交 vs 分层）
+- **`architecture_vs_experiments.md`** — **体系设想 vs 实验覆盖**（"活跃 L1/向上爬/向下找"追问；层级从未走到、激活机制空白；论文主贡献 (a)/(b)/(c) 待拍）
 - （现有 `spec/MEMORY_UNIT_DISCUSSION.md` 不搬动，此处登记+链接）
 
 ### experiment_reports/
 - `experiment_report_001.md` — 受控寻址机制成果
+- `experiment_report_002.md` — L0-A3 段落级多-unit 提取（阶段一小样：空返回/无隐式推断/大筐/时态误标等现象）
+- `experiment_report_003.md` — L0-A3 全量定量分析（40 段）+ 提示词迭代。⚠️ **核心指标口径污染**（头部已加更正声明）：严格/大筐率**不可用**；「可定位轴 .295」(人工同轴)相对可靠。仍有效：提示词三变体、时态归因修正、度量陷阱方法论
+- `experiment_report_004.md` — **L0 端到端（去 gold 注入）**：① gold 1.000 / ② 仅state AI .889/.833 / ③ 仅concept AI .611/.389 / ④ **全端到端 .444/.222** / ⑤ **④+回退 .722/.556**（纯向量 .611）。⚠️ **"概念层负收益"已推翻**（头部 + §2.3 均有更正）：**两侧自洽时 recall = A 0.889 / C 1.000** → 系统能工作，损失来自两侧用词不一致
 
 ---
 

@@ -1,0 +1,865 @@
+{
+  "meta": {
+    "tag": "big",
+    "n_scenarios": 40,
+    "missing_scenarios": [],
+    "parse_fail": [],
+    "has_pairing": true
+  },
+  "units": {
+    "gold": 61,
+    "pred": 70,
+    "unpaired_pred": null,
+    "duplicates": 3
+  },
+  "distribution": {
+    "container": 43,
+    "exact": 10,
+    "same_axis": 8
+  },
+  "calibers": {
+    "1_strict_exact": {
+      "hit": 10,
+      "recall": 0.164
+    },
+    "2_locatable_axis": {
+      "hit": 18,
+      "recall": 0.295
+    },
+    "3_loose_container": {
+      "hit": 61,
+      "recall": 1.0
+    },
+    "umbrella_rate": 0.705,
+    "strict_algo_crosscheck": 10
+  },
+  "by_kind": {
+    "显": {
+      "n": 47,
+      "locatable": 17,
+      "exact": 10,
+      "recall_locatable": 0.362,
+      "recall_exact": 0.213
+    },
+    "隐": {
+      "n": 14,
+      "locatable": 1,
+      "exact": 0,
+      "recall_locatable": 0.071,
+      "recall_exact": 0.0
+    }
+  },
+  "implicit_capture": {
+    "literal_only": 14
+  },
+  "M1_umbrella": {
+    "n_distinct_pred_labels": 22,
+    "n_distinct_gold_concepts": 28,
+    "top1_share": 0.286,
+    "top3_share": 0.514,
+    "collision_labels": {
+      "生活习惯": [
+        "作息",
+        "游戏"
+      ],
+      "习惯": [
+        "咖啡",
+        "甜食",
+        "短视频",
+        "碳酸饮料",
+        "阅读"
+      ],
+      "爱好": [
+        "学吉他",
+        "篮球",
+        "运动"
+      ],
+      "常做的事": [
+        "乐器",
+        "健身",
+        "咖啡",
+        "学习习惯",
+        "游戏",
+        "烹饪",
+        "甜食",
+        "篮球",
+        "运动",
+        "饮食",
+        "饮食偏好",
+        "驾驶"
+      ],
+      "生活方式": [
+        "健身",
+        "游戏"
+      ]
+    }
+  },
+  "M3_state": {
+    "多从句": {
+      "n": 46,
+      "ok": 33,
+      "acc": 0.717,
+      "n_locatable": 14,
+      "acc_locatable": 0.357,
+      "confusion": {
+        "gold=past/pred=past": 14,
+        "gold=current/pred=current": 19,
+        "gold=current/pred=past": 13
+      }
+    },
+    "单从句": {
+      "n": 15,
+      "ok": 9,
+      "acc": 0.6,
+      "n_locatable": 4,
+      "acc_locatable": 0.75,
+      "confusion": {
+        "gold=current/pred=current": 8,
+        "gold=current/pred=past": 6,
+        "gold=past/pred=past": 1
+      }
+    }
+  },
+  "M5_subject": {
+    "n": 61,
+    "ok": 38,
+    "acc": 0.623
+  },
+  "M3b_state_bias": {
+    "past": {
+      "n": 15,
+      "ok": 15,
+      "recall": 1.0
+    },
+    "current": {
+      "n": 46,
+      "ok": 27,
+      "recall": 0.587
+    },
+    "error_directions": {
+      "current->past": 19
+    }
+  },
+  "label_freq": [
+    [
+      "常做的事",
+      20
+    ],
+    [
+      "习惯",
+      11
+    ],
+    [
+      "生活习惯",
+      5
+    ],
+    [
+      "居住地",
+      5
+    ],
+    [
+      "爱好",
+      3
+    ],
+    [
+      "职业",
+      3
+    ],
+    [
+      "宠物",
+      3
+    ],
+    [
+      "身体状况",
+      2
+    ],
+    [
+      "阅读方式",
+      2
+    ],
+    [
+      "食物喜好",
+      2
+    ],
+    [
+      "父母的职业",
+      2
+    ],
+    [
+      "专业",
+      2
+    ],
+    [
+      "工作",
+      1
+    ],
+    [
+      "养宠物",
+      1
+    ],
+    [
+      "搬家",
+      1
+    ],
+    [
+      "天气",
+      1
+    ],
+    [
+      "携带物品",
+      1
+    ],
+    [
+      "学习经历",
+      1
+    ],
+    [
+      "生活方式",
+      1
+    ],
+    [
+      "教育",
+      1
+    ],
+    [
+      "职业规划",
+      1
+    ],
+    [
+      "语言能力",
+      1
+    ]
+  ],
+  "per_scenario": [
+    {
+      "id": "S01",
+      "clauses": 2,
+      "gold_units": 2,
+      "pred_units": 2,
+      "gold_concepts": [
+        "作息",
+        "作息"
+      ],
+      "pred_concepts": [
+        "生活习惯",
+        "生活习惯"
+      ],
+      "unpaired_pred": [],
+      "paired": true
+    },
+    {
+      "id": "S02",
+      "clauses": 3,
+      "gold_units": 2,
+      "pred_units": 2,
+      "gold_concepts": [
+        "咖啡",
+        "咖啡"
+      ],
+      "pred_concepts": [
+        "习惯",
+        "习惯"
+      ],
+      "unpaired_pred": [],
+      "paired": true
+    },
+    {
+      "id": "S03",
+      "clauses": 2,
+      "gold_units": 1,
+      "pred_units": 2,
+      "gold_concepts": [
+        "篮球"
+      ],
+      "pred_concepts": [
+        "爱好",
+        "职业"
+      ],
+      "unpaired_pred": [
+        "职业"
+      ],
+      "paired": true
+    },
+    {
+      "id": "S04",
+      "clauses": 1,
+      "gold_units": 1,
+      "pred_units": 1,
+      "gold_concepts": [
+        "甜食"
+      ],
+      "pred_concepts": [
+        "常做的事"
+      ],
+      "unpaired_pred": [],
+      "paired": true
+    },
+    {
+      "id": "S05",
+      "clauses": 1,
+      "gold_units": 1,
+      "pred_units": 1,
+      "gold_concepts": [
+        "近视"
+      ],
+      "pred_concepts": [
+        "身体状况"
+      ],
+      "unpaired_pred": [],
+      "paired": true
+    },
+    {
+      "id": "S06",
+      "clauses": 4,
+      "gold_units": 3,
+      "pred_units": 3,
+      "gold_concepts": [
+        "游戏",
+        "游戏",
+        "健身"
+      ],
+      "pred_concepts": [
+        "常做的事",
+        "常做的事",
+        "常做的事"
+      ],
+      "unpaired_pred": [],
+      "paired": true
+    },
+    {
+      "id": "S07",
+      "clauses": 2,
+      "gold_units": 2,
+      "pred_units": 2,
+      "gold_concepts": [
+        "工作",
+        "居住地"
+      ],
+      "pred_concepts": [
+        "工作",
+        "居住地"
+      ],
+      "unpaired_pred": [],
+      "paired": true
+    },
+    {
+      "id": "S08",
+      "clauses": 2,
+      "gold_units": 2,
+      "pred_units": 2,
+      "gold_concepts": [
+        "烹饪",
+        "饮食"
+      ],
+      "pred_concepts": [
+        "常做的事",
+        "常做的事"
+      ],
+      "unpaired_pred": [],
+      "paired": true
+    },
+    {
+      "id": "S09",
+      "clauses": 1,
+      "gold_units": 1,
+      "pred_units": 1,
+      "gold_concepts": [
+        "养宠物"
+      ],
+      "pred_concepts": [
+        "养宠物"
+      ],
+      "unpaired_pred": [],
+      "paired": true
+    },
+    {
+      "id": "S10",
+      "clauses": 3,
+      "gold_units": 1,
+      "pred_units": 3,
+      "gold_concepts": [
+        "居住地"
+      ],
+      "pred_concepts": [
+        "搬家",
+        "天气",
+        "携带物品"
+      ],
+      "unpaired_pred": [
+        "天气",
+        "携带物品"
+      ],
+      "paired": true
+    },
+    {
+      "id": "S11",
+      "clauses": 2,
+      "gold_units": 2,
+      "pred_units": 2,
+      "gold_concepts": [
+        "碳酸饮料",
+        "碳酸饮料"
+      ],
+      "pred_concepts": [
+        "习惯",
+        "习惯"
+      ],
+      "unpaired_pred": [],
+      "paired": true
+    },
+    {
+      "id": "S12",
+      "clauses": 2,
+      "gold_units": 2,
+      "pred_units": 2,
+      "gold_concepts": [
+        "阅读载体",
+        "阅读载体"
+      ],
+      "pred_concepts": [
+        "阅读方式",
+        "阅读方式"
+      ],
+      "unpaired_pred": [],
+      "paired": true
+    },
+    {
+      "id": "S13",
+      "clauses": 3,
+      "gold_units": 2,
+      "pred_units": 3,
+      "gold_concepts": [
+        "运动",
+        "运动"
+      ],
+      "pred_concepts": [
+        "常做的事",
+        "常做的事",
+        "身体状况"
+      ],
+      "unpaired_pred": [
+        "身体状况"
+      ],
+      "paired": true
+    },
+    {
+      "id": "S14",
+      "clauses": 2,
+      "gold_units": 2,
+      "pred_units": 2,
+      "gold_concepts": [
+        "油炸",
+        "油炸"
+      ],
+      "pred_concepts": [
+        "食物喜好",
+        "食物喜好"
+      ],
+      "unpaired_pred": [],
+      "paired": true
+    },
+    {
+      "id": "S15",
+      "clauses": 2,
+      "gold_units": 2,
+      "pred_units": 2,
+      "gold_concepts": [
+        "短视频",
+        "短视频"
+      ],
+      "pred_concepts": [
+        "习惯",
+        "习惯"
+      ],
+      "unpaired_pred": [],
+      "paired": true
+    },
+    {
+      "id": "S16",
+      "clauses": 2,
+      "gold_units": 2,
+      "pred_units": 2,
+      "gold_concepts": [
+        "学吉他",
+        "学吉他"
+      ],
+      "pred_concepts": [
+        "爱好",
+        "学习经历"
+      ],
+      "unpaired_pred": [],
+      "paired": true
+    },
+    {
+      "id": "S17",
+      "clauses": 3,
+      "gold_units": 3,
+      "pred_units": 2,
+      "gold_concepts": [
+        "游戏",
+        "游戏",
+        "健身"
+      ],
+      "pred_concepts": [
+        "生活习惯",
+        "生活方式"
+      ],
+      "unpaired_pred": [],
+      "paired": true
+    },
+    {
+      "id": "S18",
+      "clauses": 2,
+      "gold_units": 2,
+      "pred_units": 2,
+      "gold_concepts": [
+        "作息",
+        "作息"
+      ],
+      "pred_concepts": [
+        "生活习惯",
+        "生活习惯"
+      ],
+      "unpaired_pred": [],
+      "paired": true
+    },
+    {
+      "id": "S19",
+      "clauses": 2,
+      "gold_units": 2,
+      "pred_units": 2,
+      "gold_concepts": [
+        "甜食",
+        "甜食"
+      ],
+      "pred_concepts": [
+        "习惯",
+        "习惯"
+      ],
+      "unpaired_pred": [],
+      "paired": true
+    },
+    {
+      "id": "S20",
+      "clauses": 2,
+      "gold_units": 2,
+      "pred_units": 2,
+      "gold_concepts": [
+        "工作",
+        "工作"
+      ],
+      "pred_concepts": [
+        "父母的职业",
+        "父母的职业"
+      ],
+      "unpaired_pred": [],
+      "paired": true
+    },
+    {
+      "id": "S21",
+      "clauses": 2,
+      "gold_units": 2,
+      "pred_units": 2,
+      "gold_concepts": [
+        "居住地",
+        "居住地"
+      ],
+      "pred_concepts": [
+        "居住地",
+        "居住地"
+      ],
+      "unpaired_pred": [],
+      "paired": true
+    },
+    {
+      "id": "S22",
+      "clauses": 2,
+      "gold_units": 2,
+      "pred_units": 2,
+      "gold_concepts": [
+        "学业阶段",
+        "学业目标"
+      ],
+      "pred_concepts": [
+        "教育",
+        "职业规划"
+      ],
+      "unpaired_pred": [],
+      "paired": true
+    },
+    {
+      "id": "S23",
+      "clauses": 1,
+      "gold_units": 1,
+      "pred_units": 2,
+      "gold_concepts": [
+        "宠物"
+      ],
+      "pred_concepts": [
+        "宠物",
+        "宠物"
+      ],
+      "unpaired_pred": [
+        "宠物"
+      ],
+      "paired": true
+    },
+    {
+      "id": "S24",
+      "clauses": 1,
+      "gold_units": 1,
+      "pred_units": 1,
+      "gold_concepts": [
+        "咖啡"
+      ],
+      "pred_concepts": [
+        "常做的事"
+      ],
+      "unpaired_pred": [],
+      "paired": true
+    },
+    {
+      "id": "S25",
+      "clauses": 1,
+      "gold_units": 1,
+      "pred_units": 1,
+      "gold_concepts": [
+        "饮食偏好"
+      ],
+      "pred_concepts": [
+        "常做的事"
+      ],
+      "unpaired_pred": [],
+      "paired": true
+    },
+    {
+      "id": "S26",
+      "clauses": 1,
+      "gold_units": 1,
+      "pred_units": 1,
+      "gold_concepts": [
+        "运动"
+      ],
+      "pred_concepts": [
+        "常做的事"
+      ],
+      "unpaired_pred": [],
+      "paired": true
+    },
+    {
+      "id": "S27",
+      "clauses": 1,
+      "gold_units": 1,
+      "pred_units": 1,
+      "gold_concepts": [
+        "阅读"
+      ],
+      "pred_concepts": [
+        "习惯"
+      ],
+      "unpaired_pred": [],
+      "paired": true
+    },
+    {
+      "id": "S28",
+      "clauses": 1,
+      "gold_units": 1,
+      "pred_units": 1,
+      "gold_concepts": [
+        "驾驶"
+      ],
+      "pred_concepts": [
+        "常做的事"
+      ],
+      "unpaired_pred": [],
+      "paired": true
+    },
+    {
+      "id": "S29",
+      "clauses": 1,
+      "gold_units": 1,
+      "pred_units": 1,
+      "gold_concepts": [
+        "乐器"
+      ],
+      "pred_concepts": [
+        "常做的事"
+      ],
+      "unpaired_pred": [],
+      "paired": true
+    },
+    {
+      "id": "S30",
+      "clauses": 1,
+      "gold_units": 1,
+      "pred_units": 2,
+      "gold_concepts": [
+        "运动"
+      ],
+      "pred_concepts": [
+        "常做的事",
+        "常做的事"
+      ],
+      "unpaired_pred": [
+        "常做的事"
+      ],
+      "paired": true
+    },
+    {
+      "id": "S31",
+      "clauses": 2,
+      "gold_units": 1,
+      "pred_units": 2,
+      "gold_concepts": [
+        "烹饪"
+      ],
+      "pred_concepts": [
+        "常做的事",
+        "常做的事"
+      ],
+      "unpaired_pred": [
+        "常做的事"
+      ],
+      "paired": true
+    },
+    {
+      "id": "S32",
+      "clauses": 3,
+      "gold_units": 1,
+      "pred_units": 2,
+      "gold_concepts": [
+        "宠物"
+      ],
+      "pred_concepts": [
+        "常做的事",
+        "宠物"
+      ],
+      "unpaired_pred": [
+        "常做的事"
+      ],
+      "paired": true
+    },
+    {
+      "id": "S33",
+      "clauses": 2,
+      "gold_units": 1,
+      "pred_units": 2,
+      "gold_concepts": [
+        "工作"
+      ],
+      "pred_concepts": [
+        "职业",
+        "职业"
+      ],
+      "unpaired_pred": [
+        "职业"
+      ],
+      "paired": true
+    },
+    {
+      "id": "S34",
+      "clauses": 1,
+      "gold_units": 1,
+      "pred_units": 2,
+      "gold_concepts": [
+        "专业"
+      ],
+      "pred_concepts": [
+        "专业",
+        "专业"
+      ],
+      "unpaired_pred": [
+        "专业"
+      ],
+      "paired": true
+    },
+    {
+      "id": "S35",
+      "clauses": 1,
+      "gold_units": 1,
+      "pred_units": 1,
+      "gold_concepts": [
+        "篮球"
+      ],
+      "pred_concepts": [
+        "常做的事"
+      ],
+      "unpaired_pred": [],
+      "paired": true
+    },
+    {
+      "id": "S36",
+      "clauses": 2,
+      "gold_units": 1,
+      "pred_units": 1,
+      "gold_concepts": [
+        "学习习惯"
+      ],
+      "pred_concepts": [
+        "常做的事"
+      ],
+      "unpaired_pred": [],
+      "paired": true
+    },
+    {
+      "id": "S37",
+      "clauses": 2,
+      "gold_units": 2,
+      "pred_units": 2,
+      "gold_concepts": [
+        "居住地",
+        "居住地"
+      ],
+      "pred_concepts": [
+        "居住地",
+        "居住地"
+      ],
+      "unpaired_pred": [],
+      "paired": true
+    },
+    {
+      "id": "S38",
+      "clauses": 1,
+      "gold_units": 1,
+      "pred_units": 1,
+      "gold_concepts": [
+        "运动"
+      ],
+      "pred_concepts": [
+        "爱好"
+      ],
+      "unpaired_pred": [],
+      "paired": true
+    },
+    {
+      "id": "S39",
+      "clauses": 2,
+      "gold_units": 2,
+      "pred_units": 2,
+      "gold_concepts": [
+        "甜食",
+        "甜食"
+      ],
+      "pred_concepts": [
+        "习惯",
+        "习惯"
+      ],
+      "unpaired_pred": [],
+      "paired": true
+    },
+    {
+      "id": "S40",
+      "clauses": 1,
+      "gold_units": 1,
+      "pred_units": 1,
+      "gold_concepts": [
+        "语言"
+      ],
+      "pred_concepts": [
+        "语言能力"
+      ],
+      "unpaired_pred": [],
+      "paired": true
+    }
+  ]
+}

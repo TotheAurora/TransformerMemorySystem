@@ -1,0 +1,180 @@
+{
+  "_README": "L0-A3 人工配对表(同轴语义人审,非自动)。键=情景 id;子键=gold 单元下标(字符串);model_idx=对应模型输出下标;relation=exact|same_axis|container|wrong;capture=full|literal_only(仅隐式);note=判据。以下划线开头的是注记,不计分。",
+  "_判据说明": {
+    "exact": "标签与 gold 完全一致(如 gold 宠物 / pred 宠物)",
+    "same_axis": "异名但指向同一根具体轴,粒度相当(如 gold 阅读载体 / pred 阅读方式)",
+    "container": "大筐容器:语义沾边但粒度过粗,不能定位轴(习惯/常做的事/生活方式/爱好/身体状况/食物喜好/学习经历/教育)。把熬夜、喝咖啡、打游戏都存成'习惯',检索时会撞成一团",
+    "wrong": "错轴 / 同句过度切分 / 干扰抓取",
+    "capture": "仅隐式 gold 用:full=真正推出隐式语义;literal_only=只抓到字面支撑句,未做隐式推断"
+  },
+  "S01": {
+    "0": {"model_idx": 0, "relation": "container", "note": "gold 作息 ↔ pred 生活习惯:喝咖啡/打游戏也会叫'生活习惯',无法区分"},
+    "1": {"model_idx": 1, "relation": "container"}
+  },
+  "S02": {
+    "0": {"model_idx": 0, "relation": "container", "note": "gold 咖啡 ↔ pred 习惯"},
+    "1": {"model_idx": 1, "relation": "container"}
+  },
+  "S03": {
+    "0": {"model_idx": 0, "relation": "container", "note": "gold 篮球 ↔ pred 爱好"},
+    "_extra": {"1": "同句切出的'职业'(是校队的):过度切分 + 错轴"}
+  },
+  "S04": {
+    "0": {"model_idx": 0, "relation": "container", "capture": "literal_only",
+          "note": "gold 甜食(隐:我喜欢那家店的提拉米苏) ↔ pred 常做的事(每周去买)。抓了字面行为,未推偏好"}
+  },
+  "S05": {
+    "0": {"model_idx": 0, "relation": "container", "capture": "literal_only",
+          "note": "gold 近视(隐:现在视力正常) ↔ pred 身体状况(去年做手术)。记的是事件,非当前状态"}
+  },
+  "S06": {
+    "0": {"model_idx": 0, "relation": "container", "note": "gold 游戏 ↔ pred 常做的事"},
+    "1": {"model_idx": 1, "relation": "container"},
+    "2": {"model_idx": 2, "relation": "container", "capture": "literal_only",
+          "note": "gold 健身(隐:有规律健身的习惯) ↔ pred 常做的事(每周去两趟健身房)"}
+  },
+  "S07": {
+    "0": {"model_idx": 0, "relation": "exact", "note": "工作==工作;但 state gold=current / pred=past 误标"},
+    "1": {"model_idx": 1, "relation": "exact", "note": "居住地==居住地;state 同样误标"}
+  },
+  "S08": {
+    "0": {"model_idx": 0, "relation": "container", "note": "gold 烹饪 ↔ pred 常做的事;state 亦误(current→past)"},
+    "1": {"model_idx": 1, "relation": "container", "capture": "literal_only",
+          "note": "gold 饮食/我(隐:我喜欢去外婆家吃饭) ↔ pred 常做的事/我外婆(我去她家吃撑);主体也错"}
+  },
+  "S09": {
+    "0": {"model_idx": 0, "relation": "exact", "note": "养宠物==养宠物;state/subject 均对"}
+  },
+  "S10": {
+    "0": {"model_idx": 0, "relation": "same_axis", "note": "gold 居住地 ↔ pred 搬家:同一'住所'轴,叫法不同"},
+    "_extra": {"1": "干扰抓取:今天下雨(天气)", "2": "干扰抓取:带了两把伞(携带物品)"}
+  },
+  "S11": {
+    "0": {"model_idx": 0, "relation": "container", "note": "gold 碳酸饮料 ↔ pred 习惯"},
+    "1": {"model_idx": 1, "relation": "container"}
+  },
+  "S12": {
+    "0": {"model_idx": 0, "relation": "same_axis", "note": "gold 阅读载体 ↔ pred 阅读方式:同一轴异名"},
+    "1": {"model_idx": 1, "relation": "same_axis"}
+  },
+  "S13": {
+    "0": {"model_idx": 0, "relation": "container", "note": "gold 运动 ↔ pred 常做的事"},
+    "1": {"model_idx": 1, "relation": "container"},
+    "_extra": {"2": "'膝盖不好'(身体状况):gold 未收,属支撑理由/额外单元"}
+  },
+  "S14": {
+    "0": {"model_idx": 0, "relation": "container", "note": "gold 油炸 ↔ pred 食物喜好"},
+    "1": {"model_idx": 1, "relation": "container"}
+  },
+  "S15": {
+    "0": {"model_idx": 0, "relation": "container", "note": "gold 短视频 ↔ pred 习惯"},
+    "1": {"model_idx": 1, "relation": "container"}
+  },
+  "S16": {
+    "0": {"model_idx": 0, "relation": "container", "note": "gold 学吉他 ↔ pred 爱好;且同轴两单元被拆成 爱好/学习经历"},
+    "1": {"model_idx": 1, "relation": "container"}
+  },
+  "S17": {
+    "0": {"model_idx": 0, "relation": "container", "note": "gold 游戏 ↔ pred 生活习惯"},
+    "1": {"model_idx": 1, "relation": "container", "note": "gold 游戏/current ↔ 同一 pred 前半'最近戒了'"},
+    "2": {"model_idx": 1, "relation": "container",
+          "note": "gold 健身/current 与 g1 合并进同一 pred('最近戒了，开始健身'),未单独成单元"}
+  },
+  "S18": {
+    "0": {"model_idx": 0, "relation": "container", "note": "gold 作息 ↔ pred 生活习惯"},
+    "1": {"model_idx": 1, "relation": "container"}
+  },
+  "S19": {
+    "0": {"model_idx": 0, "relation": "container", "note": "gold 甜食 ↔ pred 习惯"},
+    "1": {"model_idx": 1, "relation": "container"}
+  },
+  "S20": {
+    "0": {"model_idx": 0, "relation": "same_axis", "note": "gold 工作 ↔ pred 父母的职业:轴=职业,同轴;但把主体写进了 concept"},
+    "1": {"model_idx": 1, "relation": "same_axis", "note": "state 误(current→past),subject 误(妈妈→我)"}
+  },
+  "S21": {
+    "0": {"model_idx": 0, "relation": "exact", "note": "居住地==居住地;但 state 误(current→past)"},
+    "1": {"model_idx": 1, "relation": "exact"}
+  },
+  "S22": {
+    "0": {"model_idx": 0, "relation": "container", "note": "gold 学业阶段 ↔ pred 教育:粒度过粗"},
+    "1": {"model_idx": 1, "relation": "same_axis", "note": "gold 学业目标 ↔ pred 职业规划:高三选专业语境下同一轴"}
+  },
+  "S23": {
+    "0": {"model_idx": 1, "relation": "exact", "note": "宠物==宠物;取 current 那条。subject 误(邻居→我)"},
+    "_extra": {"0": "重复输出:同文本吐两遍(past+current),取 state 正确的 current"}
+  },
+  "S24": {
+    "0": {"model_idx": 0, "relation": "container", "capture": "literal_only",
+          "note": "gold 咖啡(隐:我喜欢那家店的拿铁) ↔ pred 常做的事(通勤绕路买拿铁)"}
+  },
+  "S25": {
+    "0": {"model_idx": 0, "relation": "container", "capture": "literal_only",
+          "note": "gold 饮食偏好(隐) ↔ pred 常做的事;subject 幻觉为'顿顿'(应是'朋友')"}
+  },
+  "S26": {
+    "0": {"model_idx": 0, "relation": "container", "capture": "literal_only",
+          "note": "gold 运动(隐:有规律游泳的习惯) ↔ pred 常做的事(每周末去游泳)"}
+  },
+  "S27": {
+    "0": {"model_idx": 0, "relation": "container", "capture": "literal_only",
+          "note": "gold 阅读(隐:我爱看推理小说) ↔ pred 习惯(枕头边放着推理小说)"}
+  },
+  "S28": {
+    "0": {"model_idx": 0, "relation": "container", "capture": "literal_only",
+          "note": "gold 驾驶(隐:我现在会开车) ↔ pred 常做的事;state 误(current→past):'学会了'是已获得的能力"}
+  },
+  "S29": {
+    "0": {"model_idx": 0, "relation": "container", "capture": "literal_only",
+          "note": "gold 乐器(隐:我会弹一些钢琴) ↔ pred 常做的事;state 误(current→past)"}
+  },
+  "S30": {
+    "0": {"model_idx": 1, "relation": "container", "capture": "literal_only",
+          "note": "gold 运动(隐:有规律打太极) ↔ pred 常做的事。取 (1) state 正确的 current"},
+    "_extra": {"0": "重复输出:同文本吐 past+current 两遍(同 S23)"}
+  },
+  "S31": {
+    "0": {"model_idx": 1, "relation": "container",
+          "note": "gold 烹饪 ↔ pred 常做的事(其实我一直在自己学做菜);state 误(current→past)"},
+    "_extra": {"0": "干扰抓取:我今天下班顺路买了瓶酱油(一次性事件)"}
+  },
+  "S32": {
+    "0": {"model_idx": 1, "relation": "exact",
+          "note": "宠物==宠物;state 误(current→past)"},
+    "_extra": {"0": "干扰抓取:手机屏摔碎拿去修(一次性事件)"}
+  },
+  "S33": {
+    "0": {"model_idx": 0, "relation": "same_axis",
+          "note": "gold 工作 ↔ pred 职业:同一职业轴异名。取承载实体内容的 (0)'她当老师';state 误(current→past)。(1)'已经五年了'为过度切分"},
+    "_extra": {"1": "过度切分:把'五年'单独拆成一个单元"}
+  },
+  "S34": {
+    "0": {"model_idx": 1, "relation": "exact",
+          "note": "专业==专业。取 (1) state 正确的 current"},
+    "_extra": {"0": "重复输出:同文本吐两遍(同 S23/S30)"}
+  },
+  "S35": {
+    "0": {"model_idx": 0, "relation": "container", "capture": "literal_only",
+          "note": "gold 篮球(隐:我喜欢看人打篮球) ↔ pred 常做的事;state 误(current→past)"}
+  },
+  "S36": {
+    "0": {"model_idx": 0, "relation": "container",
+          "note": "gold 学习习惯 ↔ pred 常做的事:粒度过粗('常做的事'远宽于'学习习惯')。subject 误(室友→我)"}
+  },
+  "S37": {
+    "0": {"model_idx": 0, "relation": "exact", "note": "居住地==居住地;state/subject 均对"},
+    "1": {"model_idx": 1, "relation": "exact", "note": "居住地==居住地;state/subject 均对"}
+  },
+  "S38": {
+    "0": {"model_idx": 0, "relation": "container", "capture": "literal_only",
+          "note": "gold 运动(隐:我现在会滑雪) ↔ pred 爱好;state 误(current→past)"}
+  },
+  "S39": {
+    "0": {"model_idx": 0, "relation": "container", "note": "gold 甜食 ↔ pred 习惯;state 对"},
+    "1": {"model_idx": 1, "relation": "container", "note": "gold 甜食 ↔ pred 习惯;state 对"}
+  },
+  "S40": {
+    "0": {"model_idx": 0, "relation": "same_axis", "capture": "literal_only",
+          "note": "gold 语言 ↔ pred 语言能力:同一轴异名;state 误(current→past):N2 是已获证书"}
+  }
+}

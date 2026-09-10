@@ -1,0 +1,348 @@
+{
+  "n_scenarios": 26,
+  "parse_fail": 0,
+  "n_gold": 45,
+  "n_model": 49,
+  "recall": 0.8444,
+  "precision": 0.7755,
+  "matched": 38,
+  "missed_gold": 7,
+  "spurious": 11,
+  "state_err": 11,
+  "state_over_past": 11,
+  "state_over_current": 0,
+  "concept_exact_match": 6,
+  "generic_units": 33,
+  "generic_rate": 0.6735,
+  "model_concept_top10": [
+    [
+      "常做的事",
+      11
+    ],
+    [
+      "习惯",
+      8
+    ],
+    [
+      "生活习惯",
+      5
+    ],
+    [
+      "居住地",
+      3
+    ],
+    [
+      "爱好",
+      2
+    ],
+    [
+      "身体状况",
+      2
+    ],
+    [
+      "阅读方式",
+      2
+    ],
+    [
+      "食物喜好",
+      2
+    ],
+    [
+      "父母的职业",
+      2
+    ],
+    [
+      "宠物",
+      2
+    ]
+  ],
+  "implicit_n_scenarios": 7,
+  "per_scenario": [
+    {
+      "sid": "S01",
+      "has_implicit": false,
+      "n_gold": 2,
+      "n_model": 2,
+      "n_matched": 2,
+      "n_missed_g": 0,
+      "n_spurious": 0,
+      "state_err": 0,
+      "generic_n": 2
+    },
+    {
+      "sid": "S02",
+      "has_implicit": false,
+      "n_gold": 2,
+      "n_model": 2,
+      "n_matched": 2,
+      "n_missed_g": 0,
+      "n_spurious": 0,
+      "state_err": 0,
+      "generic_n": 2
+    },
+    {
+      "sid": "S03",
+      "has_implicit": false,
+      "n_gold": 1,
+      "n_model": 2,
+      "n_matched": 1,
+      "n_missed_g": 0,
+      "n_spurious": 1,
+      "state_err": 1,
+      "generic_n": 1
+    },
+    {
+      "sid": "S04",
+      "has_implicit": true,
+      "n_gold": 1,
+      "n_model": 1,
+      "n_matched": 1,
+      "n_missed_g": 0,
+      "n_spurious": 0,
+      "state_err": 0,
+      "generic_n": 1
+    },
+    {
+      "sid": "S05",
+      "has_implicit": true,
+      "n_gold": 1,
+      "n_model": 1,
+      "n_matched": 0,
+      "n_missed_g": 1,
+      "n_spurious": 1,
+      "state_err": 0,
+      "generic_n": 1
+    },
+    {
+      "sid": "S06",
+      "has_implicit": true,
+      "n_gold": 3,
+      "n_model": 3,
+      "n_matched": 2,
+      "n_missed_g": 1,
+      "n_spurious": 1,
+      "state_err": 0,
+      "generic_n": 3
+    },
+    {
+      "sid": "S07",
+      "has_implicit": false,
+      "n_gold": 2,
+      "n_model": 2,
+      "n_matched": 2,
+      "n_missed_g": 0,
+      "n_spurious": 0,
+      "state_err": 2,
+      "generic_n": 1
+    },
+    {
+      "sid": "S08",
+      "has_implicit": true,
+      "n_gold": 2,
+      "n_model": 2,
+      "n_matched": 1,
+      "n_missed_g": 1,
+      "n_spurious": 1,
+      "state_err": 1,
+      "generic_n": 2
+    },
+    {
+      "sid": "S09",
+      "has_implicit": false,
+      "n_gold": 1,
+      "n_model": 1,
+      "n_matched": 1,
+      "n_missed_g": 0,
+      "n_spurious": 0,
+      "state_err": 0,
+      "generic_n": 0
+    },
+    {
+      "sid": "S10",
+      "has_implicit": false,
+      "n_gold": 1,
+      "n_model": 3,
+      "n_matched": 1,
+      "n_missed_g": 0,
+      "n_spurious": 2,
+      "state_err": 1,
+      "generic_n": 0
+    },
+    {
+      "sid": "S11",
+      "has_implicit": false,
+      "n_gold": 2,
+      "n_model": 2,
+      "n_matched": 2,
+      "n_missed_g": 0,
+      "n_spurious": 0,
+      "state_err": 0,
+      "generic_n": 2
+    },
+    {
+      "sid": "S12",
+      "has_implicit": false,
+      "n_gold": 2,
+      "n_model": 2,
+      "n_matched": 2,
+      "n_missed_g": 0,
+      "n_spurious": 0,
+      "state_err": 0,
+      "generic_n": 0
+    },
+    {
+      "sid": "S13",
+      "has_implicit": false,
+      "n_gold": 2,
+      "n_model": 3,
+      "n_matched": 1,
+      "n_missed_g": 1,
+      "n_spurious": 2,
+      "state_err": 0,
+      "generic_n": 3
+    },
+    {
+      "sid": "S14",
+      "has_implicit": false,
+      "n_gold": 2,
+      "n_model": 2,
+      "n_matched": 2,
+      "n_missed_g": 0,
+      "n_spurious": 0,
+      "state_err": 0,
+      "generic_n": 2
+    },
+    {
+      "sid": "S15",
+      "has_implicit": false,
+      "n_gold": 2,
+      "n_model": 2,
+      "n_matched": 2,
+      "n_missed_g": 0,
+      "n_spurious": 0,
+      "state_err": 0,
+      "generic_n": 2
+    },
+    {
+      "sid": "S16",
+      "has_implicit": false,
+      "n_gold": 2,
+      "n_model": 2,
+      "n_matched": 2,
+      "n_missed_g": 0,
+      "n_spurious": 0,
+      "state_err": 0,
+      "generic_n": 2
+    },
+    {
+      "sid": "S17",
+      "has_implicit": false,
+      "n_gold": 3,
+      "n_model": 2,
+      "n_matched": 2,
+      "n_missed_g": 1,
+      "n_spurious": 0,
+      "state_err": 0,
+      "generic_n": 2
+    },
+    {
+      "sid": "S18",
+      "has_implicit": false,
+      "n_gold": 2,
+      "n_model": 2,
+      "n_matched": 2,
+      "n_missed_g": 0,
+      "n_spurious": 0,
+      "state_err": 0,
+      "generic_n": 2
+    },
+    {
+      "sid": "S19",
+      "has_implicit": false,
+      "n_gold": 2,
+      "n_model": 2,
+      "n_matched": 2,
+      "n_missed_g": 0,
+      "n_spurious": 0,
+      "state_err": 0,
+      "generic_n": 2
+    },
+    {
+      "sid": "S20",
+      "has_implicit": false,
+      "n_gold": 2,
+      "n_model": 2,
+      "n_matched": 2,
+      "n_missed_g": 0,
+      "n_spurious": 0,
+      "state_err": 2,
+      "generic_n": 0
+    },
+    {
+      "sid": "S21",
+      "has_implicit": false,
+      "n_gold": 2,
+      "n_model": 2,
+      "n_matched": 2,
+      "n_missed_g": 0,
+      "n_spurious": 0,
+      "state_err": 1,
+      "generic_n": 0
+    },
+    {
+      "sid": "S22",
+      "has_implicit": false,
+      "n_gold": 2,
+      "n_model": 2,
+      "n_matched": 2,
+      "n_missed_g": 0,
+      "n_spurious": 0,
+      "state_err": 2,
+      "generic_n": 0
+    },
+    {
+      "sid": "S23",
+      "has_implicit": false,
+      "n_gold": 1,
+      "n_model": 2,
+      "n_matched": 1,
+      "n_missed_g": 0,
+      "n_spurious": 1,
+      "state_err": 1,
+      "generic_n": 0
+    },
+    {
+      "sid": "S24",
+      "has_implicit": true,
+      "n_gold": 1,
+      "n_model": 1,
+      "n_matched": 0,
+      "n_missed_g": 1,
+      "n_spurious": 1,
+      "state_err": 0,
+      "generic_n": 1
+    },
+    {
+      "sid": "S25",
+      "has_implicit": true,
+      "n_gold": 1,
+      "n_model": 1,
+      "n_matched": 1,
+      "n_missed_g": 0,
+      "n_spurious": 0,
+      "state_err": 0,
+      "generic_n": 1
+    },
+    {
+      "sid": "S26",
+      "has_implicit": true,
+      "n_gold": 1,
+      "n_model": 1,
+      "n_matched": 0,
+      "n_missed_g": 1,
+      "n_spurious": 1,
+      "state_err": 0,
+      "generic_n": 1
+    }
+  ]
+}

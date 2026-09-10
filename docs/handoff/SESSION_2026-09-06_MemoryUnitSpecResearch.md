@@ -2,6 +2,8 @@
 
 > 目的：**项目流动用**。本文件写全 2026-09-06 本会话的讨论、决策、理由、产出与待办，使任何新会话/新电脑凭此无缝接续。配套：`docs/spec/memory_unit_spec.md`(v1.0)、`docs/spec/plan_emergence.md`、`docs/research/`、`docs/discussions/`、`docs/README.md`、`docs/handoff/HANDOFF.md`。
 > 关联前任：`docs/handoff/SESSION_2026-09-05_CognitiveMemoryArchitecture.md`。
+> ⚠️ **本文是 09-06 会话（当天第 1 场）结束时的快照**；其列出的待办（如"L0-A2 全量评测未跑"）已被**当天第 2 场**（`docs/sessions/2026-09-06_MemoryUnit定稿与换机L0/session_2026-09-06-2_env_l0_正文记录.md`）推进。**当前状态一律以 `docs/handoff/HANDOFF.md` 为准。**
+> ⚠️ **机器术语**：本文写于 2026-09-06。文中「工作机 / 新机 i5」＝现行「**试验机(i5-1340P)**」；「弱机 / 旧机 i3」＝现行「**固定机(i3-4130)**」。规约见 `docs/env/SETUP_env_rebuild.md` §0.2。
 
 ---
 

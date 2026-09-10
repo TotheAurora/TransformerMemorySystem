@@ -7,3 +7,9 @@ __pycache__/
 # 操作系统临时
 .DS_Store
 Thumbs.db
+
+# 本地快照/打包（如 TransformerMemorySystem_20260910.7z）：非源码，勿入库
+*.7z
+*.zip
+*.tar.gz
+backup*/

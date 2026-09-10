@@ -7,6 +7,8 @@
 落盘:data/eval/l0_scenarios_{tag}.out.json(逐段原文输出 + 解析后单元,供弱机分析)。
 
 用法:uv run python experiments/001_addressing/l0_qwen_scenario.py --tag small
+断点续跑(已有输出里跑过的段自动跳过,只补剩余):
+    uv run python experiments/001_addressing/l0_qwen_scenario.py --tag big --resume
 """
 from __future__ import annotations
 
@@ -85,24 +87,44 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--tag", default="small")
     ap.add_argument("--max", type=int, default=0, help="只跑前 N 段(0=全部)")
+    ap.add_argument("--resume", action="store_true",
+                    help="读取已有输出,跳过已跑过的段,只补剩余(结果按 gold 顺序合并)")
     args = ap.parse_args()
     tok, model, scen = load(args.tag)
     scenarios = scen["scenarios"]
     if args.max:
         scenarios = scenarios[:args.max]
     out = PROJECT_ROOT / "data" / "eval" / f"l0_scenarios_{args.tag}.out.json"
+
+    # 断点续跑:已有结果的段直接复用,不再喂模型(避免全量重跑)
+    prev: dict = {}
+    if args.resume and out.exists():
+        try:
+            old = json.loads(out.read_text("utf-8"))
+            prev = {r["id"]: r for r in old.get("results", []) if r.get("id")}
+            print(f"[续跑] 已有 {len(prev)} 段,将跳过: {', '.join(sorted(prev))}", flush=True)
+        except Exception as e:
+            print(f"[续跑] 旧输出读取失败({e}),改为全量跑", flush=True)
+            prev = {}
+
     results = []
     t_all = 0.0
+    n_run = 0
     t_start = time.time()
     for k, sc in enumerate(scenarios, 1):
+        sid = sc["id"]
+        if sid in prev:
+            results.append(prev[sid])  # 复用旧结果,保持 gold 顺序
+            continue
         t0 = time.time()
         ans = ask(tok, model, sc["text"])
         dt = time.time() - t0
         t_all += dt
+        n_run += 1
         units = parse_array(ans)
-        results.append({"id": sc["id"], "text": sc["text"],
+        results.append({"id": sid, "text": sc["text"],
                         "raw": ans, "units": units, "parse_ok": units is not None})
-        print(f"[{k}/{len(scenarios)}] {sc['id']}  ({dt:.0f}s)  累计{(time.time()-t_start)/60:.1f}min", flush=True)
+        print(f"[{k}/{len(scenarios)}] {sid}  ({dt:.0f}s)  累计{(time.time()-t_start)/60:.1f}min", flush=True)
         if units is None:
             print(f"  [解析失败] 原始: {ans[:120]}")
         else:
@@ -113,7 +135,8 @@ def main():
                                    "results": results}, ensure_ascii=False, indent=2), "utf-8")
         print(flush=True)
 
-    print(f"\n[完成] {out}  平均{t_all/len(scenarios):.0f}s/段, 总{(time.time()-t_start)/60:.1f}min")
+    avg = f"{t_all/n_run:.0f}s/段" if n_run else "无新跑段"
+    print(f"\n[完成] {out}  本次新跑{n_run}段, 平均{avg}, 总耗时{(time.time()-t_start)/60:.1f}min")
 
 
 if __name__ == "__main__":

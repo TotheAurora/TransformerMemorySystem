@@ -1,0 +1,330 @@
+{
+  "A": {
+    "n_fail": 9,
+    "blame": {
+      "仅 query 侧错": 4,
+      "仅记忆侧错": 3,
+      "两侧皆错": 2
+    },
+    "tree_recover": {
+      "不可救回": 7,
+      "可救回": 2
+    },
+    "rows": [
+      {
+        "q": "Q03",
+        "trap": "偏好反转",
+        "gold_concept": "咖啡",
+        "query_concept": "甜食",
+        "mem_concept": "咖啡",
+        "query_ok": false,
+        "mem_ok": true,
+        "blame": "仅 query 侧错",
+        "query_dir": "无关",
+        "mem_dir": "—",
+        "tree_recoverable": false
+      },
+      {
+        "q": "Q05",
+        "trap": "偏好反转",
+        "gold_concept": "作息",
+        "query_concept": "作息",
+        "mem_concept": "生活",
+        "query_ok": true,
+        "mem_ok": false,
+        "blame": "仅记忆侧错",
+        "query_dir": "—",
+        "mem_dir": "粗(是祖先)",
+        "tree_recoverable": true
+      },
+      {
+        "q": "Q06",
+        "trap": "偏好反转",
+        "gold_concept": "运动习惯",
+        "query_concept": "运动习惯",
+        "mem_concept": "游泳",
+        "query_ok": true,
+        "mem_ok": false,
+        "blame": "仅记忆侧错",
+        "query_dir": "—",
+        "mem_dir": "无关",
+        "tree_recoverable": false
+      },
+      {
+        "q": "Q07",
+        "trap": "偏好反转",
+        "gold_concept": "阅读习惯",
+        "query_concept": "读书习惯",
+        "mem_concept": "书籍",
+        "query_ok": false,
+        "mem_ok": false,
+        "blame": "两侧皆错",
+        "query_dir": "无关",
+        "mem_dir": "无关",
+        "tree_recoverable": false
+      },
+      {
+        "q": "Q08",
+        "trap": "主体区分",
+        "gold_concept": "篮球",
+        "query_concept": "篮球",
+        "mem_concept": "运动",
+        "query_ok": true,
+        "mem_ok": false,
+        "blame": "仅记忆侧错",
+        "query_dir": "—",
+        "mem_dir": "粗(是祖先)",
+        "tree_recoverable": true
+      },
+      {
+        "q": "Q10",
+        "trap": "主体区分",
+        "gold_concept": "钢琴",
+        "query_concept": "any",
+        "mem_concept": "钢琴",
+        "query_ok": false,
+        "mem_ok": true,
+        "blame": "仅 query 侧错",
+        "query_dir": "无关",
+        "mem_dir": "—",
+        "tree_recoverable": false
+      },
+      {
+        "q": "Q11",
+        "trap": "一词多义",
+        "gold_concept": "水果",
+        "query_concept": "苹果公司",
+        "mem_concept": "水果",
+        "query_ok": false,
+        "mem_ok": true,
+        "blame": "仅 query 侧错",
+        "query_dir": "无关",
+        "mem_dir": "—",
+        "tree_recoverable": false
+      },
+      {
+        "q": "Q13",
+        "trap": "普通",
+        "gold_concept": "数学",
+        "query_concept": "编程",
+        "mem_concept": "数学",
+        "query_ok": false,
+        "mem_ok": true,
+        "blame": "仅 query 侧错",
+        "query_dir": "无关",
+        "mem_dir": "—",
+        "tree_recoverable": false
+      },
+      {
+        "q": "Q15",
+        "trap": "普通",
+        "gold_concept": "英语",
+        "query_concept": "any",
+        "mem_concept": "学习",
+        "query_ok": false,
+        "mem_ok": false,
+        "blame": "两侧皆错",
+        "query_dir": "无关",
+        "mem_dir": "无关",
+        "tree_recoverable": false
+      }
+    ],
+    "queries_using_parent_concept": []
+  },
+  "C": {
+    "n_fail": 14,
+    "blame": {
+      "仅记忆侧错": 3,
+      "两侧皆错": 8,
+      "仅 query 侧错": 3
+    },
+    "tree_recover": {
+      "不可救回": 14
+    },
+    "rows": [
+      {
+        "q": "Q02",
+        "trap": "偏好反转",
+        "gold_concept": "甜食",
+        "query_concept": "甜食",
+        "mem_concept": "饮食习惯",
+        "query_ok": true,
+        "mem_ok": false,
+        "blame": "仅记忆侧错",
+        "query_dir": "—",
+        "mem_dir": "无关",
+        "tree_recoverable": false
+      },
+      {
+        "q": "Q04",
+        "trap": "偏好反转",
+        "gold_concept": "辣",
+        "query_concept": "辣",
+        "mem_concept": "饮食习惯",
+        "query_ok": true,
+        "mem_ok": false,
+        "blame": "仅记忆侧错",
+        "query_dir": "—",
+        "mem_dir": "无关",
+        "tree_recoverable": false
+      },
+      {
+        "q": "Q05",
+        "trap": "偏好反转",
+        "gold_concept": "作息",
+        "query_concept": "作息",
+        "mem_concept": "睡眠时间",
+        "query_ok": true,
+        "mem_ok": false,
+        "blame": "仅记忆侧错",
+        "query_dir": "—",
+        "mem_dir": "无关",
+        "tree_recoverable": false
+      },
+      {
+        "q": "Q06",
+        "trap": "偏好反转",
+        "gold_concept": "运动习惯",
+        "query_concept": "跑步",
+        "mem_concept": "游泳",
+        "query_ok": false,
+        "mem_ok": false,
+        "blame": "两侧皆错",
+        "query_dir": "无关",
+        "mem_dir": "无关",
+        "tree_recoverable": false
+      },
+      {
+        "q": "Q07",
+        "trap": "偏好反转",
+        "gold_concept": "阅读习惯",
+        "query_concept": "看书",
+        "mem_concept": "阅读方式",
+        "query_ok": false,
+        "mem_ok": false,
+        "blame": "两侧皆错",
+        "query_dir": "无关",
+        "mem_dir": "无关",
+        "tree_recoverable": false
+      },
+      {
+        "q": "Q10",
+        "trap": "主体区分",
+        "gold_concept": "钢琴",
+        "query_concept": "钢琴考级",
+        "mem_concept": "练习乐器",
+        "query_ok": false,
+        "mem_ok": false,
+        "blame": "两侧皆错",
+        "query_dir": "无关",
+        "mem_dir": "无关",
+        "tree_recoverable": false
+      },
+      {
+        "q": "Q11",
+        "trap": "一词多义",
+        "gold_concept": "水果",
+        "query_concept": "苹果",
+        "mem_concept": "食物",
+        "query_ok": false,
+        "mem_ok": false,
+        "blame": "两侧皆错",
+        "query_dir": "无关",
+        "mem_dir": "无关",
+        "tree_recoverable": false
+      },
+      {
+        "q": "Q12",
+        "trap": "一词多义",
+        "gold_concept": "谷物",
+        "query_concept": "小米粥",
+        "mem_concept": "早餐",
+        "query_ok": false,
+        "mem_ok": false,
+        "blame": "两侧皆错",
+        "query_dir": "无关",
+        "mem_dir": "无关",
+        "tree_recoverable": false
+      },
+      {
+        "q": "Q13",
+        "trap": "普通",
+        "gold_concept": "数学",
+        "query_concept": "任何",
+        "mem_concept": "数学",
+        "query_ok": false,
+        "mem_ok": true,
+        "blame": "仅 query 侧错",
+        "query_dir": "无关",
+        "mem_dir": "—",
+        "tree_recoverable": false
+      },
+      {
+        "q": "Q14",
+        "trap": "普通",
+        "gold_concept": "数学",
+        "query_concept": "数论",
+        "mem_concept": "数学",
+        "query_ok": false,
+        "mem_ok": true,
+        "blame": "仅 query 侧错",
+        "query_dir": "无关",
+        "mem_dir": "—",
+        "tree_recoverable": false
+      },
+      {
+        "q": "Q15",
+        "trap": "普通",
+        "gold_concept": "英语",
+        "query_concept": "任何",
+        "mem_concept": "雅思考试",
+        "query_ok": false,
+        "mem_ok": false,
+        "blame": "两侧皆错",
+        "query_dir": "无关",
+        "mem_dir": "无关",
+        "tree_recoverable": false
+      },
+      {
+        "q": "Q16",
+        "trap": "普通",
+        "gold_concept": "宠物",
+        "query_concept": "猫",
+        "mem_concept": "宠物",
+        "query_ok": false,
+        "mem_ok": true,
+        "blame": "仅 query 侧错",
+        "query_dir": "无关",
+        "mem_dir": "—",
+        "tree_recoverable": false
+      },
+      {
+        "q": "Q17",
+        "trap": "普通",
+        "gold_concept": "食物",
+        "query_concept": "居住地",
+        "mem_concept": "早餐",
+        "query_ok": false,
+        "mem_ok": false,
+        "blame": "两侧皆错",
+        "query_dir": "无关",
+        "mem_dir": "无关",
+        "tree_recoverable": false
+      },
+      {
+        "q": "Q18",
+        "trap": "普通",
+        "gold_concept": "运动习惯",
+        "query_concept": "游泳/跑步",
+        "mem_concept": "游泳",
+        "query_ok": false,
+        "mem_ok": false,
+        "blame": "两侧皆错",
+        "query_dir": "无关",
+        "mem_dir": "无关",
+        "tree_recoverable": false
+      }
+    ],
+    "queries_using_parent_concept": []
+  }
+}

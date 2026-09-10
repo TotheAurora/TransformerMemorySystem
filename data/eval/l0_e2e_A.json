@@ -1,0 +1,2230 @@
+{
+  "vocab": [
+    "生活",
+    "学业",
+    "运动",
+    "科技",
+    "居住地",
+    "甜食",
+    "咖啡",
+    "辣",
+    "作息",
+    "运动习惯",
+    "阅读习惯",
+    "宠物",
+    "食物",
+    "水果",
+    "谷物",
+    "数学",
+    "英语",
+    "编程",
+    "篮球",
+    "围棋",
+    "游泳",
+    "钢琴",
+    "苹果公司",
+    "小米公司"
+  ],
+  "mem_acc": 0.562,
+  "q_acc": 0.556,
+  "state_acc": 0.656,
+  "pure_vector": 0.611,
+  "conditions": {
+    "① 全gold": {
+      "all18": {
+        "n": 18,
+        "recall1": 1.0,
+        "gold_in_cand": 1.0
+      },
+      "ex15": {
+        "n": 15,
+        "recall1": 1.0,
+        "gold_in_cand": 1.0
+      }
+    },
+    "② 仅state/subject AI": {
+      "all18": {
+        "n": 18,
+        "recall1": 0.889,
+        "gold_in_cand": 1.0
+      },
+      "ex15": {
+        "n": 15,
+        "recall1": 0.867,
+        "gold_in_cand": 1.0
+      }
+    },
+    "③ 仅concept AI": {
+      "all18": {
+        "n": 18,
+        "recall1": 0.611,
+        "gold_in_cand": 0.611
+      },
+      "ex15": {
+        "n": 15,
+        "recall1": 0.6,
+        "gold_in_cand": 0.6
+      }
+    },
+    "④ 全端到端": {
+      "all18": {
+        "n": 18,
+        "recall1": 0.444,
+        "gold_in_cand": 0.5
+      },
+      "ex15": {
+        "n": 15,
+        "recall1": 0.467,
+        "gold_in_cand": 0.533
+      }
+    },
+    "⑤ ④+候选空回退": {
+      "all18": {
+        "n": 18,
+        "recall1": 0.722,
+        "gold_in_cand": 0.889
+      },
+      "ex15": {
+        "n": 15,
+        "recall1": 0.667,
+        "gold_in_cand": 0.867
+      }
+    }
+  },
+  "extract_mem": {
+    "M01": {
+      "raw": "{\"concept\":\"居住地\",\"state\":\"past\",\"subject\":\"我\"}",
+      "ok": true,
+      "concept": "居住地",
+      "canon": "exact",
+      "state": "past",
+      "subject": "我",
+      "concept_raw": "居住地"
+    },
+    "M02": {
+      "raw": "{\"concept\":\"居住地\",\"state\":\"current\",\"subject\":\"我\"}",
+      "ok": true,
+      "concept": "居住地",
+      "canon": "exact",
+      "state": "current",
+      "subject": "我",
+      "concept_raw": "居住地"
+    },
+    "M03": {
+      "raw": "{\"concept\":\"甜食\",\"state\":\"past\",\"subject\":\"我\"}",
+      "ok": true,
+      "concept": "甜食",
+      "canon": "exact",
+      "state": "past",
+      "subject": "我",
+      "concept_raw": "甜食"
+    },
+    "M04": {
+      "raw": "{\"concept\":\"甜食\",\"state\":\"current\",\"subject\":\"我\"}",
+      "ok": true,
+      "concept": "甜食",
+      "canon": "exact",
+      "state": "current",
+      "subject": "我",
+      "concept_raw": "甜食"
+    },
+    "M05": {
+      "raw": "{\"concept\":\"咖啡\",\"state\":\"past\",\"subject\":\"我\"}",
+      "ok": true,
+      "concept": "咖啡",
+      "canon": "exact",
+      "state": "past",
+      "subject": "我",
+      "concept_raw": "咖啡"
+    },
+    "M06": {
+      "raw": "{\"concept\":\"咖啡\",\"state\":\"current\",\"subject\":\"我\"}",
+      "ok": true,
+      "concept": "咖啡",
+      "canon": "exact",
+      "state": "current",
+      "subject": "我",
+      "concept_raw": "咖啡"
+    },
+    "M07": {
+      "raw": "{\"concept\":\"辣味\",\"state\":\"past\",\"subject\":\"我\"}",
+      "ok": true,
+      "concept": "辣",
+      "canon": "contains_leaf",
+      "state": "past",
+      "subject": "我",
+      "concept_raw": "辣味"
+    },
+    "M08": {
+      "raw": "{\"concept\":\"辣\",\"state\":\"past\",\"subject\":\"我\"}",
+      "ok": true,
+      "concept": "辣",
+      "canon": "exact",
+      "state": "past",
+      "subject": "我",
+      "concept_raw": "辣"
+    },
+    "M09": {
+      "raw": "{\"concept\":\"生活习惯\",\"state\":\"past\",\"subject\":\"我\"}",
+      "ok": true,
+      "concept": "生活习惯",
+      "canon": "unmatched",
+      "state": "past",
+      "subject": "我",
+      "concept_raw": "生活习惯"
+    },
+    "M10": {
+      "raw": "{\"concept\":\"生活习惯\",\"state\":\"current\",\"subject\":\"我\"}",
+      "ok": true,
+      "concept": "生活习惯",
+      "canon": "unmatched",
+      "state": "current",
+      "subject": "我",
+      "concept_raw": "生活习惯"
+    },
+    "M11": {
+      "raw": "{\"concept\":\"运动\",\"state\":\"past\",\"subject\":\"我\"}",
+      "ok": true,
+      "concept": "运动",
+      "canon": "exact",
+      "state": "past",
+      "subject": "我",
+      "concept_raw": "运动"
+    },
+    "M12": {
+      "raw": "{\"concept\":\"游泳\",\"state\":\"current\",\"subject\":\"我\"}",
+      "ok": true,
+      "concept": "游泳",
+      "canon": "exact",
+      "state": "current",
+      "subject": "我",
+      "concept_raw": "游泳"
+    },
+    "M13": {
+      "raw": "{\"concept\":\"书籍\",\"state\":\"past\",\"subject\":\"我\"}",
+      "ok": true,
+      "concept": "书籍",
+      "canon": "unmatched",
+      "state": "past",
+      "subject": "我",
+      "concept_raw": "书籍"
+    },
+    "M14": {
+      "raw": "{\"concept\":\"书籍\",\"state\":\"past\",\"subject\":\"我\"}",
+      "ok": true,
+      "concept": "书籍",
+      "canon": "unmatched",
+      "state": "past",
+      "subject": "我",
+      "concept_raw": "书籍"
+    },
+    "M15": {
+      "raw": "{\"concept\":\"运动\",\"state\":\"current\",\"subject\":\"弟弟\"}",
+      "ok": true,
+      "concept": "运动",
+      "canon": "exact",
+      "state": "current",
+      "subject": "弟弟",
+      "concept_raw": "运动"
+    },
+    "M16": {
+      "raw": "{\"concept\":\"运动\",\"state\":\"current\",\"subject\":\"我\"}",
+      "ok": true,
+      "concept": "运动",
+      "canon": "exact",
+      "state": "current",
+      "subject": "我",
+      "concept_raw": "运动"
+    },
+    "M17": {
+      "raw": "{\"concept\":\"围棋\",\"state\":\"past\",\"subject\":\"朋友\"}",
+      "ok": true,
+      "concept": "围棋",
+      "canon": "exact",
+      "state": "past",
+      "subject": "朋友",
+      "concept_raw": "围棋"
+    },
+    "M18": {
+      "raw": "{\"concept\":\"围棋\",\"state\":\"current\",\"subject\":\"我\"}",
+      "ok": true,
+      "concept": "围棋",
+      "canon": "exact",
+      "state": "current",
+      "subject": "我",
+      "concept_raw": "围棋"
+    },
+    "M19": {
+      "raw": "{\"concept\":\"钢琴\",\"state\":\"current\",\"subject\":\"妹妹\"}",
+      "ok": true,
+      "concept": "钢琴",
+      "canon": "exact",
+      "state": "current",
+      "subject": "妹妹",
+      "concept_raw": "钢琴"
+    },
+    "M20": {
+      "raw": "{\"concept\":\"水果\",\"state\":\"past\",\"subject\":\"我\"}",
+      "ok": true,
+      "concept": "水果",
+      "canon": "exact",
+      "state": "past",
+      "subject": "我",
+      "concept_raw": "水果"
+    },
+    "M21": {
+      "raw": "{\"concept\":\"科技\",\"state\":\"current\",\"subject\":\"我\"}",
+      "ok": true,
+      "concept": "科技",
+      "canon": "exact",
+      "state": "current",
+      "subject": "我",
+      "concept_raw": "科技"
+    },
+    "M22": {
+      "raw": "{\"concept\":\"小米公司\",\"state\":\"past\",\"subject\":\"我\"}",
+      "ok": true,
+      "concept": "小米公司",
+      "canon": "exact",
+      "state": "past",
+      "subject": "我",
+      "concept_raw": "小米公司"
+    },
+    "M23": {
+      "raw": "{\"concept\":\"手机\",\"state\":\"past\",\"subject\":\"我\"}",
+      "ok": true,
+      "concept": "手机",
+      "canon": "unmatched",
+      "state": "past",
+      "subject": "我",
+      "concept_raw": "手机"
+    },
+    "M24": {
+      "raw": "{\"concept\":\"数学\",\"state\":\"current\",\"subject\":\"我\"}",
+      "ok": true,
+      "concept": "数学",
+      "canon": "exact",
+      "state": "current",
+      "subject": "我",
+      "concept_raw": "数学"
+    },
+    "M25": {
+      "raw": "{\"concept\":\"数学\",\"state\":\"current\",\"subject\":\"我\"}",
+      "ok": true,
+      "concept": "数学",
+      "canon": "exact",
+      "state": "current",
+      "subject": "我",
+      "concept_raw": "数学"
+    },
+    "M26": {
+      "raw": "{\"concept\":\"学习\",\"state\":\"past\",\"subject\":\"我\"}",
+      "ok": true,
+      "concept": "学习",
+      "canon": "unmatched",
+      "state": "past",
+      "subject": "我",
+      "concept_raw": "学习"
+    },
+    "M27": {
+      "raw": "{\"concept\":\"编程\",\"state\":\"current\",\"subject\":\"我\"}",
+      "ok": true,
+      "concept": "编程",
+      "canon": "exact",
+      "state": "current",
+      "subject": "我",
+      "concept_raw": "编程"
+    },
+    "M28": {
+      "raw": "{\"concept\":\"编程\",\"state\":\"past\",\"subject\":\"我的同学\"}",
+      "ok": true,
+      "concept": "编程",
+      "canon": "exact",
+      "state": "past",
+      "subject": "我的同学",
+      "concept_raw": "编程"
+    },
+    "M29": {
+      "raw": "{\"concept\":\"宠物\",\"state\":\"past\",\"subject\":\"我\"}",
+      "ok": true,
+      "concept": "宠物",
+      "canon": "exact",
+      "state": "past",
+      "subject": "我",
+      "concept_raw": "宠物"
+    },
+    "M30": {
+      "raw": "{\"concept\":\"食物\",\"state\":\"past\",\"subject\":\"我\"}",
+      "ok": true,
+      "concept": "食物",
+      "canon": "exact",
+      "state": "past",
+      "subject": "我",
+      "concept_raw": "食物"
+    },
+    "M31": {
+      "raw": "{\"concept\":\"绘画\",\"state\":\"past\",\"subject\":\"我妹妹\"}",
+      "ok": true,
+      "concept": "绘画",
+      "canon": "unmatched",
+      "state": "past",
+      "subject": "我妹妹",
+      "concept_raw": "绘画"
+    },
+    "M32": {
+      "raw": "{\"concept\":\"股票\",\"state\":\"current\",\"subject\":\"爸爸\"}",
+      "ok": true,
+      "concept": "股票",
+      "canon": "unmatched",
+      "state": "current",
+      "subject": "爸爸",
+      "concept_raw": "股票"
+    }
+  },
+  "extract_qry": {
+    "Q01": {
+      "raw": "{\"concept\":\"居住地\",\"state\":\"current\"}",
+      "ok": true,
+      "concept": "居住地",
+      "canon": "exact",
+      "state": "current",
+      "subject": null,
+      "concept_raw": "居住地"
+    },
+    "Q02": {
+      "raw": "{\"concept\":\"甜食\",\"state\":\"current\"}",
+      "ok": true,
+      "concept": "甜食",
+      "canon": "exact",
+      "state": "current",
+      "subject": null,
+      "concept_raw": "甜食"
+    },
+    "Q03": {
+      "raw": "{\"concept\":\"甜食\",\"state\":\"current\"}",
+      "ok": true,
+      "concept": "甜食",
+      "canon": "exact",
+      "state": "current",
+      "subject": null,
+      "concept_raw": "甜食"
+    },
+    "Q04": {
+      "raw": "{\"concept\":\"辣\",\"state\":\"current\"}",
+      "ok": true,
+      "concept": "辣",
+      "canon": "exact",
+      "state": "current",
+      "subject": null,
+      "concept_raw": "辣"
+    },
+    "Q05": {
+      "raw": "{\"concept\":\"作息\",\"state\":\"current\"}",
+      "ok": true,
+      "concept": "作息",
+      "canon": "exact",
+      "state": "current",
+      "subject": null,
+      "concept_raw": "作息"
+    },
+    "Q06": {
+      "raw": "{\"concept\":\"运动习惯\",\"state\":\"current\"}",
+      "ok": true,
+      "concept": "运动习惯",
+      "canon": "exact",
+      "state": "current",
+      "subject": null,
+      "concept_raw": "运动习惯"
+    },
+    "Q07": {
+      "raw": "{\"concept\":\"读书习惯\",\"state\":\"current\"}",
+      "ok": true,
+      "concept": "读书习惯",
+      "canon": "unmatched",
+      "state": "current",
+      "subject": null,
+      "concept_raw": "读书习惯"
+    },
+    "Q08": {
+      "raw": "{\"concept\":\"篮球\",\"state\":\"current\"}",
+      "ok": true,
+      "concept": "篮球",
+      "canon": "exact",
+      "state": "current",
+      "subject": null,
+      "concept_raw": "篮球"
+    },
+    "Q09": {
+      "raw": "{\"concept\":\"围棋\",\"state\":\"any\"}",
+      "ok": true,
+      "concept": "围棋",
+      "canon": "exact",
+      "state": "any",
+      "subject": null,
+      "concept_raw": "围棋"
+    },
+    "Q10": {
+      "raw": "{\"concept\":\"any\",\"state\":\"current\"}",
+      "ok": true,
+      "concept": "any",
+      "canon": "unmatched",
+      "state": "current",
+      "subject": null,
+      "concept_raw": "any"
+    },
+    "Q11": {
+      "raw": "{\"concept\":\"苹果公司\",\"state\":\"any\"}",
+      "ok": true,
+      "concept": "苹果公司",
+      "canon": "exact",
+      "state": "any",
+      "subject": null,
+      "concept_raw": "苹果公司"
+    },
+    "Q12": {
+      "raw": "{\"concept\":\"小米公司\",\"state\":\"any\"}",
+      "ok": true,
+      "concept": "小米公司",
+      "canon": "exact",
+      "state": "any",
+      "subject": null,
+      "concept_raw": "小米公司"
+    },
+    "Q13": {
+      "raw": "{\"concept\":\"编程\",\"state\":\"current\"}",
+      "ok": true,
+      "concept": "编程",
+      "canon": "exact",
+      "state": "current",
+      "subject": null,
+      "concept_raw": "编程"
+    },
+    "Q14": {
+      "raw": "{\"concept\":\"数学\",\"state\":\"current\"}",
+      "ok": true,
+      "concept": "数学",
+      "canon": "exact",
+      "state": "current",
+      "subject": null,
+      "concept_raw": "数学"
+    },
+    "Q15": {
+      "raw": "{\"concept\":\"any\",\"state\":\"current\"}",
+      "ok": true,
+      "concept": "any",
+      "canon": "unmatched",
+      "state": "current",
+      "subject": null,
+      "concept_raw": "any"
+    },
+    "Q16": {
+      "raw": "{\"concept\":\"宠物\",\"state\":\"any\"}",
+      "ok": true,
+      "concept": "宠物",
+      "canon": "exact",
+      "state": "any",
+      "subject": null,
+      "concept_raw": "宠物"
+    },
+    "Q17": {
+      "raw": "{\"concept\":\"食物\",\"state\":\"current\"}",
+      "ok": true,
+      "concept": "食物",
+      "canon": "exact",
+      "state": "current",
+      "subject": null,
+      "concept_raw": "食物"
+    },
+    "Q18": {
+      "raw": "{\"concept\":\"游泳\",\"state\":\"current\"}",
+      "ok": true,
+      "concept": "游泳",
+      "canon": "exact",
+      "state": "current",
+      "subject": null,
+      "concept_raw": "游泳"
+    }
+  },
+  "detail": {
+    "① 全gold": {
+      "all18": [
+        {
+          "q": "Q01",
+          "trap": "居所迁移",
+          "concept": "居住地",
+          "cand": 2,
+          "fallback": false,
+          "hit": true,
+          "gold_in_cand": true,
+          "rank": 1
+        },
+        {
+          "q": "Q02",
+          "trap": "偏好反转",
+          "concept": "甜食",
+          "cand": 2,
+          "fallback": false,
+          "hit": true,
+          "gold_in_cand": true,
+          "rank": 1
+        },
+        {
+          "q": "Q03",
+          "trap": "偏好反转",
+          "concept": "咖啡",
+          "cand": 2,
+          "fallback": false,
+          "hit": true,
+          "gold_in_cand": true,
+          "rank": 1
+        },
+        {
+          "q": "Q04",
+          "trap": "偏好反转",
+          "concept": "辣",
+          "cand": 2,
+          "fallback": false,
+          "hit": true,
+          "gold_in_cand": true,
+          "rank": 1
+        },
+        {
+          "q": "Q05",
+          "trap": "偏好反转",
+          "concept": "作息",
+          "cand": 2,
+          "fallback": false,
+          "hit": true,
+          "gold_in_cand": true,
+          "rank": 1
+        },
+        {
+          "q": "Q06",
+          "trap": "偏好反转",
+          "concept": "运动习惯",
+          "cand": 2,
+          "fallback": false,
+          "hit": true,
+          "gold_in_cand": true,
+          "rank": 1
+        },
+        {
+          "q": "Q07",
+          "trap": "偏好反转",
+          "concept": "阅读习惯",
+          "cand": 2,
+          "fallback": false,
+          "hit": true,
+          "gold_in_cand": true,
+          "rank": 1
+        },
+        {
+          "q": "Q08",
+          "trap": "主体区分",
+          "concept": "篮球",
+          "cand": 2,
+          "fallback": false,
+          "hit": true,
+          "gold_in_cand": true,
+          "rank": 1
+        },
+        {
+          "q": "Q09",
+          "trap": "主体区分",
+          "concept": "围棋",
+          "cand": 2,
+          "fallback": false,
+          "hit": true,
+          "gold_in_cand": true,
+          "rank": 1
+        },
+        {
+          "q": "Q10",
+          "trap": "主体区分",
+          "concept": "钢琴",
+          "cand": 1,
+          "fallback": false,
+          "hit": true,
+          "gold_in_cand": true,
+          "rank": 1
+        },
+        {
+          "q": "Q11",
+          "trap": "一词多义",
+          "concept": "水果",
+          "cand": 1,
+          "fallback": false,
+          "hit": true,
+          "gold_in_cand": true,
+          "rank": 1
+        },
+        {
+          "q": "Q12",
+          "trap": "一词多义",
+          "concept": "谷物",
+          "cand": 1,
+          "fallback": false,
+          "hit": true,
+          "gold_in_cand": true,
+          "rank": 1
+        },
+        {
+          "q": "Q13",
+          "trap": "普通",
+          "concept": "数学",
+          "cand": 2,
+          "fallback": false,
+          "hit": true,
+          "gold_in_cand": true,
+          "rank": 1
+        },
+        {
+          "q": "Q14",
+          "trap": "普通",
+          "concept": "数学",
+          "cand": 2,
+          "fallback": false,
+          "hit": true,
+          "gold_in_cand": true,
+          "rank": 1
+        },
+        {
+          "q": "Q15",
+          "trap": "普通",
+          "concept": "英语",
+          "cand": 1,
+          "fallback": false,
+          "hit": true,
+          "gold_in_cand": true,
+          "rank": 1
+        },
+        {
+          "q": "Q16",
+          "trap": "普通",
+          "concept": "宠物",
+          "cand": 1,
+          "fallback": false,
+          "hit": true,
+          "gold_in_cand": true,
+          "rank": 1
+        },
+        {
+          "q": "Q17",
+          "trap": "普通",
+          "concept": "食物",
+          "cand": 1,
+          "fallback": false,
+          "hit": true,
+          "gold_in_cand": true,
+          "rank": 1
+        },
+        {
+          "q": "Q18",
+          "trap": "普通",
+          "concept": "运动习惯",
+          "cand": 2,
+          "fallback": false,
+          "hit": true,
+          "gold_in_cand": true,
+          "rank": 1
+        }
+      ],
+      "ex15": [
+        {
+          "q": "Q01",
+          "trap": "居所迁移",
+          "concept": "居住地",
+          "cand": 2,
+          "fallback": false,
+          "hit": true,
+          "gold_in_cand": true,
+          "rank": 1
+        },
+        {
+          "q": "Q02",
+          "trap": "偏好反转",
+          "concept": "甜食",
+          "cand": 2,
+          "fallback": false,
+          "hit": true,
+          "gold_in_cand": true,
+          "rank": 1
+        },
+        {
+          "q": "Q03",
+          "trap": "偏好反转",
+          "concept": "咖啡",
+          "cand": 2,
+          "fallback": false,
+          "hit": true,
+          "gold_in_cand": true,
+          "rank": 1
+        },
+        {
+          "q": "Q04",
+          "trap": "偏好反转",
+          "concept": "辣",
+          "cand": 2,
+          "fallback": false,
+          "hit": true,
+          "gold_in_cand": true,
+          "rank": 1
+        },
+        {
+          "q": "Q05",
+          "trap": "偏好反转",
+          "concept": "作息",
+          "cand": 2,
+          "fallback": false,
+          "hit": true,
+          "gold_in_cand": true,
+          "rank": 1
+        },
+        {
+          "q": "Q06",
+          "trap": "偏好反转",
+          "concept": "运动习惯",
+          "cand": 2,
+          "fallback": false,
+          "hit": true,
+          "gold_in_cand": true,
+          "rank": 1
+        },
+        {
+          "q": "Q07",
+          "trap": "偏好反转",
+          "concept": "阅读习惯",
+          "cand": 2,
+          "fallback": false,
+          "hit": true,
+          "gold_in_cand": true,
+          "rank": 1
+        },
+        {
+          "q": "Q11",
+          "trap": "一词多义",
+          "concept": "水果",
+          "cand": 1,
+          "fallback": false,
+          "hit": true,
+          "gold_in_cand": true,
+          "rank": 1
+        },
+        {
+          "q": "Q12",
+          "trap": "一词多义",
+          "concept": "谷物",
+          "cand": 1,
+          "fallback": false,
+          "hit": true,
+          "gold_in_cand": true,
+          "rank": 1
+        },
+        {
+          "q": "Q13",
+          "trap": "普通",
+          "concept": "数学",
+          "cand": 2,
+          "fallback": false,
+          "hit": true,
+          "gold_in_cand": true,
+          "rank": 1
+        },
+        {
+          "q": "Q14",
+          "trap": "普通",
+          "concept": "数学",
+          "cand": 2,
+          "fallback": false,
+          "hit": true,
+          "gold_in_cand": true,
+          "rank": 1
+        },
+        {
+          "q": "Q15",
+          "trap": "普通",
+          "concept": "英语",
+          "cand": 1,
+          "fallback": false,
+          "hit": true,
+          "gold_in_cand": true,
+          "rank": 1
+        },
+        {
+          "q": "Q16",
+          "trap": "普通",
+          "concept": "宠物",
+          "cand": 1,
+          "fallback": false,
+          "hit": true,
+          "gold_in_cand": true,
+          "rank": 1
+        },
+        {
+          "q": "Q17",
+          "trap": "普通",
+          "concept": "食物",
+          "cand": 1,
+          "fallback": false,
+          "hit": true,
+          "gold_in_cand": true,
+          "rank": 1
+        },
+        {
+          "q": "Q18",
+          "trap": "普通",
+          "concept": "运动习惯",
+          "cand": 2,
+          "fallback": false,
+          "hit": true,
+          "gold_in_cand": true,
+          "rank": 1
+        }
+      ]
+    },
+    "② 仅state/subject AI": {
+      "all18": [
+        {
+          "q": "Q01",
+          "trap": "居所迁移",
+          "concept": "居住地",
+          "cand": 2,
+          "fallback": false,
+          "hit": true,
+          "gold_in_cand": true,
+          "rank": 1
+        },
+        {
+          "q": "Q02",
+          "trap": "偏好反转",
+          "concept": "甜食",
+          "cand": 2,
+          "fallback": false,
+          "hit": true,
+          "gold_in_cand": true,
+          "rank": 1
+        },
+        {
+          "q": "Q03",
+          "trap": "偏好反转",
+          "concept": "咖啡",
+          "cand": 2,
+          "fallback": false,
+          "hit": true,
+          "gold_in_cand": true,
+          "rank": 1
+        },
+        {
+          "q": "Q04",
+          "trap": "偏好反转",
+          "concept": "辣",
+          "cand": 2,
+          "fallback": false,
+          "hit": false,
+          "gold_in_cand": true,
+          "rank": 2
+        },
+        {
+          "q": "Q05",
+          "trap": "偏好反转",
+          "concept": "作息",
+          "cand": 2,
+          "fallback": false,
+          "hit": true,
+          "gold_in_cand": true,
+          "rank": 1
+        },
+        {
+          "q": "Q06",
+          "trap": "偏好反转",
+          "concept": "运动习惯",
+          "cand": 2,
+          "fallback": false,
+          "hit": true,
+          "gold_in_cand": true,
+          "rank": 1
+        },
+        {
+          "q": "Q07",
+          "trap": "偏好反转",
+          "concept": "阅读习惯",
+          "cand": 2,
+          "fallback": false,
+          "hit": false,
+          "gold_in_cand": true,
+          "rank": 2
+        },
+        {
+          "q": "Q08",
+          "trap": "主体区分",
+          "concept": "篮球",
+          "cand": 2,
+          "fallback": false,
+          "hit": true,
+          "gold_in_cand": true,
+          "rank": 1
+        },
+        {
+          "q": "Q09",
+          "trap": "主体区分",
+          "concept": "围棋",
+          "cand": 2,
+          "fallback": false,
+          "hit": true,
+          "gold_in_cand": true,
+          "rank": 1
+        },
+        {
+          "q": "Q10",
+          "trap": "主体区分",
+          "concept": "钢琴",
+          "cand": 1,
+          "fallback": false,
+          "hit": true,
+          "gold_in_cand": true,
+          "rank": 1
+        },
+        {
+          "q": "Q11",
+          "trap": "一词多义",
+          "concept": "水果",
+          "cand": 1,
+          "fallback": false,
+          "hit": true,
+          "gold_in_cand": true,
+          "rank": 1
+        },
+        {
+          "q": "Q12",
+          "trap": "一词多义",
+          "concept": "谷物",
+          "cand": 1,
+          "fallback": false,
+          "hit": true,
+          "gold_in_cand": true,
+          "rank": 1
+        },
+        {
+          "q": "Q13",
+          "trap": "普通",
+          "concept": "数学",
+          "cand": 2,
+          "fallback": false,
+          "hit": true,
+          "gold_in_cand": true,
+          "rank": 1
+        },
+        {
+          "q": "Q14",
+          "trap": "普通",
+          "concept": "数学",
+          "cand": 2,
+          "fallback": false,
+          "hit": true,
+          "gold_in_cand": true,
+          "rank": 1
+        },
+        {
+          "q": "Q15",
+          "trap": "普通",
+          "concept": "英语",
+          "cand": 1,
+          "fallback": false,
+          "hit": true,
+          "gold_in_cand": true,
+          "rank": 1
+        },
+        {
+          "q": "Q16",
+          "trap": "普通",
+          "concept": "宠物",
+          "cand": 1,
+          "fallback": false,
+          "hit": true,
+          "gold_in_cand": true,
+          "rank": 1
+        },
+        {
+          "q": "Q17",
+          "trap": "普通",
+          "concept": "食物",
+          "cand": 1,
+          "fallback": false,
+          "hit": true,
+          "gold_in_cand": true,
+          "rank": 1
+        },
+        {
+          "q": "Q18",
+          "trap": "普通",
+          "concept": "运动习惯",
+          "cand": 2,
+          "fallback": false,
+          "hit": true,
+          "gold_in_cand": true,
+          "rank": 1
+        }
+      ],
+      "ex15": [
+        {
+          "q": "Q01",
+          "trap": "居所迁移",
+          "concept": "居住地",
+          "cand": 2,
+          "fallback": false,
+          "hit": true,
+          "gold_in_cand": true,
+          "rank": 1
+        },
+        {
+          "q": "Q02",
+          "trap": "偏好反转",
+          "concept": "甜食",
+          "cand": 2,
+          "fallback": false,
+          "hit": true,
+          "gold_in_cand": true,
+          "rank": 1
+        },
+        {
+          "q": "Q03",
+          "trap": "偏好反转",
+          "concept": "咖啡",
+          "cand": 2,
+          "fallback": false,
+          "hit": true,
+          "gold_in_cand": true,
+          "rank": 1
+        },
+        {
+          "q": "Q04",
+          "trap": "偏好反转",
+          "concept": "辣",
+          "cand": 2,
+          "fallback": false,
+          "hit": false,
+          "gold_in_cand": true,
+          "rank": 2
+        },
+        {
+          "q": "Q05",
+          "trap": "偏好反转",
+          "concept": "作息",
+          "cand": 2,
+          "fallback": false,
+          "hit": true,
+          "gold_in_cand": true,
+          "rank": 1
+        },
+        {
+          "q": "Q06",
+          "trap": "偏好反转",
+          "concept": "运动习惯",
+          "cand": 2,
+          "fallback": false,
+          "hit": true,
+          "gold_in_cand": true,
+          "rank": 1
+        },
+        {
+          "q": "Q07",
+          "trap": "偏好反转",
+          "concept": "阅读习惯",
+          "cand": 2,
+          "fallback": false,
+          "hit": false,
+          "gold_in_cand": true,
+          "rank": 2
+        },
+        {
+          "q": "Q11",
+          "trap": "一词多义",
+          "concept": "水果",
+          "cand": 1,
+          "fallback": false,
+          "hit": true,
+          "gold_in_cand": true,
+          "rank": 1
+        },
+        {
+          "q": "Q12",
+          "trap": "一词多义",
+          "concept": "谷物",
+          "cand": 1,
+          "fallback": false,
+          "hit": true,
+          "gold_in_cand": true,
+          "rank": 1
+        },
+        {
+          "q": "Q13",
+          "trap": "普通",
+          "concept": "数学",
+          "cand": 2,
+          "fallback": false,
+          "hit": true,
+          "gold_in_cand": true,
+          "rank": 1
+        },
+        {
+          "q": "Q14",
+          "trap": "普通",
+          "concept": "数学",
+          "cand": 2,
+          "fallback": false,
+          "hit": true,
+          "gold_in_cand": true,
+          "rank": 1
+        },
+        {
+          "q": "Q15",
+          "trap": "普通",
+          "concept": "英语",
+          "cand": 1,
+          "fallback": false,
+          "hit": true,
+          "gold_in_cand": true,
+          "rank": 1
+        },
+        {
+          "q": "Q16",
+          "trap": "普通",
+          "concept": "宠物",
+          "cand": 1,
+          "fallback": false,
+          "hit": true,
+          "gold_in_cand": true,
+          "rank": 1
+        },
+        {
+          "q": "Q17",
+          "trap": "普通",
+          "concept": "食物",
+          "cand": 1,
+          "fallback": false,
+          "hit": true,
+          "gold_in_cand": true,
+          "rank": 1
+        },
+        {
+          "q": "Q18",
+          "trap": "普通",
+          "concept": "运动习惯",
+          "cand": 2,
+          "fallback": false,
+          "hit": true,
+          "gold_in_cand": true,
+          "rank": 1
+        }
+      ]
+    },
+    "③ 仅concept AI": {
+      "all18": [
+        {
+          "q": "Q01",
+          "trap": "居所迁移",
+          "concept": "居住地",
+          "cand": 2,
+          "fallback": false,
+          "hit": true,
+          "gold_in_cand": true,
+          "rank": 1
+        },
+        {
+          "q": "Q02",
+          "trap": "偏好反转",
+          "concept": "甜食",
+          "cand": 2,
+          "fallback": false,
+          "hit": true,
+          "gold_in_cand": true,
+          "rank": 1
+        },
+        {
+          "q": "Q03",
+          "trap": "偏好反转",
+          "concept": "咖啡",
+          "cand": 2,
+          "fallback": false,
+          "hit": true,
+          "gold_in_cand": true,
+          "rank": 1
+        },
+        {
+          "q": "Q04",
+          "trap": "偏好反转",
+          "concept": "辣",
+          "cand": 2,
+          "fallback": false,
+          "hit": true,
+          "gold_in_cand": true,
+          "rank": 1
+        },
+        {
+          "q": "Q05",
+          "trap": "偏好反转",
+          "concept": "作息",
+          "cand": 0,
+          "fallback": false,
+          "hit": false,
+          "gold_in_cand": false,
+          "rank": null
+        },
+        {
+          "q": "Q06",
+          "trap": "偏好反转",
+          "concept": "运动习惯",
+          "cand": 0,
+          "fallback": false,
+          "hit": false,
+          "gold_in_cand": false,
+          "rank": null
+        },
+        {
+          "q": "Q07",
+          "trap": "偏好反转",
+          "concept": "阅读习惯",
+          "cand": 0,
+          "fallback": false,
+          "hit": false,
+          "gold_in_cand": false,
+          "rank": null
+        },
+        {
+          "q": "Q08",
+          "trap": "主体区分",
+          "concept": "篮球",
+          "cand": 0,
+          "fallback": false,
+          "hit": false,
+          "gold_in_cand": false,
+          "rank": null
+        },
+        {
+          "q": "Q09",
+          "trap": "主体区分",
+          "concept": "围棋",
+          "cand": 2,
+          "fallback": false,
+          "hit": true,
+          "gold_in_cand": true,
+          "rank": 1
+        },
+        {
+          "q": "Q10",
+          "trap": "主体区分",
+          "concept": "钢琴",
+          "cand": 1,
+          "fallback": false,
+          "hit": true,
+          "gold_in_cand": true,
+          "rank": 1
+        },
+        {
+          "q": "Q11",
+          "trap": "一词多义",
+          "concept": "水果",
+          "cand": 1,
+          "fallback": false,
+          "hit": true,
+          "gold_in_cand": true,
+          "rank": 1
+        },
+        {
+          "q": "Q12",
+          "trap": "一词多义",
+          "concept": "谷物",
+          "cand": 0,
+          "fallback": false,
+          "hit": false,
+          "gold_in_cand": false,
+          "rank": null
+        },
+        {
+          "q": "Q13",
+          "trap": "普通",
+          "concept": "数学",
+          "cand": 2,
+          "fallback": false,
+          "hit": true,
+          "gold_in_cand": true,
+          "rank": 1
+        },
+        {
+          "q": "Q14",
+          "trap": "普通",
+          "concept": "数学",
+          "cand": 2,
+          "fallback": false,
+          "hit": true,
+          "gold_in_cand": true,
+          "rank": 1
+        },
+        {
+          "q": "Q15",
+          "trap": "普通",
+          "concept": "英语",
+          "cand": 0,
+          "fallback": false,
+          "hit": false,
+          "gold_in_cand": false,
+          "rank": null
+        },
+        {
+          "q": "Q16",
+          "trap": "普通",
+          "concept": "宠物",
+          "cand": 1,
+          "fallback": false,
+          "hit": true,
+          "gold_in_cand": true,
+          "rank": 1
+        },
+        {
+          "q": "Q17",
+          "trap": "普通",
+          "concept": "食物",
+          "cand": 1,
+          "fallback": false,
+          "hit": true,
+          "gold_in_cand": true,
+          "rank": 1
+        },
+        {
+          "q": "Q18",
+          "trap": "普通",
+          "concept": "运动习惯",
+          "cand": 0,
+          "fallback": false,
+          "hit": false,
+          "gold_in_cand": false,
+          "rank": null
+        }
+      ],
+      "ex15": [
+        {
+          "q": "Q01",
+          "trap": "居所迁移",
+          "concept": "居住地",
+          "cand": 2,
+          "fallback": false,
+          "hit": true,
+          "gold_in_cand": true,
+          "rank": 1
+        },
+        {
+          "q": "Q02",
+          "trap": "偏好反转",
+          "concept": "甜食",
+          "cand": 2,
+          "fallback": false,
+          "hit": true,
+          "gold_in_cand": true,
+          "rank": 1
+        },
+        {
+          "q": "Q03",
+          "trap": "偏好反转",
+          "concept": "咖啡",
+          "cand": 2,
+          "fallback": false,
+          "hit": true,
+          "gold_in_cand": true,
+          "rank": 1
+        },
+        {
+          "q": "Q04",
+          "trap": "偏好反转",
+          "concept": "辣",
+          "cand": 2,
+          "fallback": false,
+          "hit": true,
+          "gold_in_cand": true,
+          "rank": 1
+        },
+        {
+          "q": "Q05",
+          "trap": "偏好反转",
+          "concept": "作息",
+          "cand": 0,
+          "fallback": false,
+          "hit": false,
+          "gold_in_cand": false,
+          "rank": null
+        },
+        {
+          "q": "Q06",
+          "trap": "偏好反转",
+          "concept": "运动习惯",
+          "cand": 0,
+          "fallback": false,
+          "hit": false,
+          "gold_in_cand": false,
+          "rank": null
+        },
+        {
+          "q": "Q07",
+          "trap": "偏好反转",
+          "concept": "阅读习惯",
+          "cand": 0,
+          "fallback": false,
+          "hit": false,
+          "gold_in_cand": false,
+          "rank": null
+        },
+        {
+          "q": "Q11",
+          "trap": "一词多义",
+          "concept": "水果",
+          "cand": 1,
+          "fallback": false,
+          "hit": true,
+          "gold_in_cand": true,
+          "rank": 1
+        },
+        {
+          "q": "Q12",
+          "trap": "一词多义",
+          "concept": "谷物",
+          "cand": 0,
+          "fallback": false,
+          "hit": false,
+          "gold_in_cand": false,
+          "rank": null
+        },
+        {
+          "q": "Q13",
+          "trap": "普通",
+          "concept": "数学",
+          "cand": 2,
+          "fallback": false,
+          "hit": true,
+          "gold_in_cand": true,
+          "rank": 1
+        },
+        {
+          "q": "Q14",
+          "trap": "普通",
+          "concept": "数学",
+          "cand": 2,
+          "fallback": false,
+          "hit": true,
+          "gold_in_cand": true,
+          "rank": 1
+        },
+        {
+          "q": "Q15",
+          "trap": "普通",
+          "concept": "英语",
+          "cand": 0,
+          "fallback": false,
+          "hit": false,
+          "gold_in_cand": false,
+          "rank": null
+        },
+        {
+          "q": "Q16",
+          "trap": "普通",
+          "concept": "宠物",
+          "cand": 1,
+          "fallback": false,
+          "hit": true,
+          "gold_in_cand": true,
+          "rank": 1
+        },
+        {
+          "q": "Q17",
+          "trap": "普通",
+          "concept": "食物",
+          "cand": 1,
+          "fallback": false,
+          "hit": true,
+          "gold_in_cand": true,
+          "rank": 1
+        },
+        {
+          "q": "Q18",
+          "trap": "普通",
+          "concept": "运动习惯",
+          "cand": 0,
+          "fallback": false,
+          "hit": false,
+          "gold_in_cand": false,
+          "rank": null
+        }
+      ]
+    },
+    "④ 全端到端": {
+      "all18": [
+        {
+          "q": "Q01",
+          "trap": "居所迁移",
+          "concept": "居住地",
+          "cand": 2,
+          "fallback": false,
+          "hit": true,
+          "gold_in_cand": true,
+          "rank": 1
+        },
+        {
+          "q": "Q02",
+          "trap": "偏好反转",
+          "concept": "甜食",
+          "cand": 2,
+          "fallback": false,
+          "hit": true,
+          "gold_in_cand": true,
+          "rank": 1
+        },
+        {
+          "q": "Q03",
+          "trap": "偏好反转",
+          "concept": "甜食",
+          "cand": 2,
+          "fallback": false,
+          "hit": false,
+          "gold_in_cand": false,
+          "rank": null
+        },
+        {
+          "q": "Q04",
+          "trap": "偏好反转",
+          "concept": "辣",
+          "cand": 2,
+          "fallback": false,
+          "hit": false,
+          "gold_in_cand": true,
+          "rank": 2
+        },
+        {
+          "q": "Q05",
+          "trap": "偏好反转",
+          "concept": "作息",
+          "cand": 0,
+          "fallback": false,
+          "hit": false,
+          "gold_in_cand": false,
+          "rank": null
+        },
+        {
+          "q": "Q06",
+          "trap": "偏好反转",
+          "concept": "运动习惯",
+          "cand": 0,
+          "fallback": false,
+          "hit": false,
+          "gold_in_cand": false,
+          "rank": null
+        },
+        {
+          "q": "Q07",
+          "trap": "偏好反转",
+          "concept": "读书习惯",
+          "cand": 0,
+          "fallback": false,
+          "hit": false,
+          "gold_in_cand": false,
+          "rank": null
+        },
+        {
+          "q": "Q08",
+          "trap": "主体区分",
+          "concept": "篮球",
+          "cand": 0,
+          "fallback": false,
+          "hit": false,
+          "gold_in_cand": false,
+          "rank": null
+        },
+        {
+          "q": "Q09",
+          "trap": "主体区分",
+          "concept": "围棋",
+          "cand": 2,
+          "fallback": false,
+          "hit": true,
+          "gold_in_cand": true,
+          "rank": 1
+        },
+        {
+          "q": "Q10",
+          "trap": "主体区分",
+          "concept": "any",
+          "cand": 0,
+          "fallback": false,
+          "hit": false,
+          "gold_in_cand": false,
+          "rank": null
+        },
+        {
+          "q": "Q11",
+          "trap": "一词多义",
+          "concept": "苹果公司",
+          "cand": 0,
+          "fallback": false,
+          "hit": false,
+          "gold_in_cand": false,
+          "rank": null
+        },
+        {
+          "q": "Q12",
+          "trap": "一词多义",
+          "concept": "小米公司",
+          "cand": 1,
+          "fallback": false,
+          "hit": true,
+          "gold_in_cand": true,
+          "rank": 1
+        },
+        {
+          "q": "Q13",
+          "trap": "普通",
+          "concept": "编程",
+          "cand": 2,
+          "fallback": false,
+          "hit": false,
+          "gold_in_cand": false,
+          "rank": null
+        },
+        {
+          "q": "Q14",
+          "trap": "普通",
+          "concept": "数学",
+          "cand": 2,
+          "fallback": false,
+          "hit": true,
+          "gold_in_cand": true,
+          "rank": 1
+        },
+        {
+          "q": "Q15",
+          "trap": "普通",
+          "concept": "any",
+          "cand": 0,
+          "fallback": false,
+          "hit": false,
+          "gold_in_cand": false,
+          "rank": null
+        },
+        {
+          "q": "Q16",
+          "trap": "普通",
+          "concept": "宠物",
+          "cand": 1,
+          "fallback": false,
+          "hit": true,
+          "gold_in_cand": true,
+          "rank": 1
+        },
+        {
+          "q": "Q17",
+          "trap": "普通",
+          "concept": "食物",
+          "cand": 1,
+          "fallback": false,
+          "hit": true,
+          "gold_in_cand": true,
+          "rank": 1
+        },
+        {
+          "q": "Q18",
+          "trap": "普通",
+          "concept": "游泳",
+          "cand": 1,
+          "fallback": false,
+          "hit": true,
+          "gold_in_cand": true,
+          "rank": 1
+        }
+      ],
+      "ex15": [
+        {
+          "q": "Q01",
+          "trap": "居所迁移",
+          "concept": "居住地",
+          "cand": 2,
+          "fallback": false,
+          "hit": true,
+          "gold_in_cand": true,
+          "rank": 1
+        },
+        {
+          "q": "Q02",
+          "trap": "偏好反转",
+          "concept": "甜食",
+          "cand": 2,
+          "fallback": false,
+          "hit": true,
+          "gold_in_cand": true,
+          "rank": 1
+        },
+        {
+          "q": "Q03",
+          "trap": "偏好反转",
+          "concept": "甜食",
+          "cand": 2,
+          "fallback": false,
+          "hit": false,
+          "gold_in_cand": false,
+          "rank": null
+        },
+        {
+          "q": "Q04",
+          "trap": "偏好反转",
+          "concept": "辣",
+          "cand": 2,
+          "fallback": false,
+          "hit": false,
+          "gold_in_cand": true,
+          "rank": 2
+        },
+        {
+          "q": "Q05",
+          "trap": "偏好反转",
+          "concept": "作息",
+          "cand": 0,
+          "fallback": false,
+          "hit": false,
+          "gold_in_cand": false,
+          "rank": null
+        },
+        {
+          "q": "Q06",
+          "trap": "偏好反转",
+          "concept": "运动习惯",
+          "cand": 0,
+          "fallback": false,
+          "hit": false,
+          "gold_in_cand": false,
+          "rank": null
+        },
+        {
+          "q": "Q07",
+          "trap": "偏好反转",
+          "concept": "读书习惯",
+          "cand": 0,
+          "fallback": false,
+          "hit": false,
+          "gold_in_cand": false,
+          "rank": null
+        },
+        {
+          "q": "Q11",
+          "trap": "一词多义",
+          "concept": "苹果公司",
+          "cand": 0,
+          "fallback": false,
+          "hit": false,
+          "gold_in_cand": false,
+          "rank": null
+        },
+        {
+          "q": "Q12",
+          "trap": "一词多义",
+          "concept": "小米公司",
+          "cand": 1,
+          "fallback": false,
+          "hit": true,
+          "gold_in_cand": true,
+          "rank": 1
+        },
+        {
+          "q": "Q13",
+          "trap": "普通",
+          "concept": "编程",
+          "cand": 2,
+          "fallback": false,
+          "hit": false,
+          "gold_in_cand": false,
+          "rank": null
+        },
+        {
+          "q": "Q14",
+          "trap": "普通",
+          "concept": "数学",
+          "cand": 2,
+          "fallback": false,
+          "hit": true,
+          "gold_in_cand": true,
+          "rank": 1
+        },
+        {
+          "q": "Q15",
+          "trap": "普通",
+          "concept": "any",
+          "cand": 0,
+          "fallback": false,
+          "hit": false,
+          "gold_in_cand": false,
+          "rank": null
+        },
+        {
+          "q": "Q16",
+          "trap": "普通",
+          "concept": "宠物",
+          "cand": 1,
+          "fallback": false,
+          "hit": true,
+          "gold_in_cand": true,
+          "rank": 1
+        },
+        {
+          "q": "Q17",
+          "trap": "普通",
+          "concept": "食物",
+          "cand": 1,
+          "fallback": false,
+          "hit": true,
+          "gold_in_cand": true,
+          "rank": 1
+        },
+        {
+          "q": "Q18",
+          "trap": "普通",
+          "concept": "游泳",
+          "cand": 1,
+          "fallback": false,
+          "hit": true,
+          "gold_in_cand": true,
+          "rank": 1
+        }
+      ]
+    },
+    "⑤ ④+候选空回退": {
+      "all18": [
+        {
+          "q": "Q01",
+          "trap": "居所迁移",
+          "concept": "居住地",
+          "cand": 2,
+          "fallback": false,
+          "hit": true,
+          "gold_in_cand": true,
+          "rank": 1
+        },
+        {
+          "q": "Q02",
+          "trap": "偏好反转",
+          "concept": "甜食",
+          "cand": 2,
+          "fallback": false,
+          "hit": true,
+          "gold_in_cand": true,
+          "rank": 1
+        },
+        {
+          "q": "Q03",
+          "trap": "偏好反转",
+          "concept": "甜食",
+          "cand": 2,
+          "fallback": false,
+          "hit": false,
+          "gold_in_cand": false,
+          "rank": null
+        },
+        {
+          "q": "Q04",
+          "trap": "偏好反转",
+          "concept": "辣",
+          "cand": 2,
+          "fallback": false,
+          "hit": false,
+          "gold_in_cand": true,
+          "rank": 2
+        },
+        {
+          "q": "Q05",
+          "trap": "偏好反转",
+          "concept": "作息",
+          "cand": 32,
+          "fallback": true,
+          "hit": true,
+          "gold_in_cand": true,
+          "rank": 1
+        },
+        {
+          "q": "Q06",
+          "trap": "偏好反转",
+          "concept": "运动习惯",
+          "cand": 32,
+          "fallback": true,
+          "hit": true,
+          "gold_in_cand": true,
+          "rank": 1
+        },
+        {
+          "q": "Q07",
+          "trap": "偏好反转",
+          "concept": "读书习惯",
+          "cand": 32,
+          "fallback": true,
+          "hit": false,
+          "gold_in_cand": true,
+          "rank": 16
+        },
+        {
+          "q": "Q08",
+          "trap": "主体区分",
+          "concept": "篮球",
+          "cand": 32,
+          "fallback": true,
+          "hit": true,
+          "gold_in_cand": true,
+          "rank": 1
+        },
+        {
+          "q": "Q09",
+          "trap": "主体区分",
+          "concept": "围棋",
+          "cand": 2,
+          "fallback": false,
+          "hit": true,
+          "gold_in_cand": true,
+          "rank": 1
+        },
+        {
+          "q": "Q10",
+          "trap": "主体区分",
+          "concept": "any",
+          "cand": 32,
+          "fallback": true,
+          "hit": true,
+          "gold_in_cand": true,
+          "rank": 1
+        },
+        {
+          "q": "Q11",
+          "trap": "一词多义",
+          "concept": "苹果公司",
+          "cand": 32,
+          "fallback": true,
+          "hit": true,
+          "gold_in_cand": true,
+          "rank": 1
+        },
+        {
+          "q": "Q12",
+          "trap": "一词多义",
+          "concept": "小米公司",
+          "cand": 1,
+          "fallback": false,
+          "hit": true,
+          "gold_in_cand": true,
+          "rank": 1
+        },
+        {
+          "q": "Q13",
+          "trap": "普通",
+          "concept": "编程",
+          "cand": 2,
+          "fallback": false,
+          "hit": false,
+          "gold_in_cand": false,
+          "rank": null
+        },
+        {
+          "q": "Q14",
+          "trap": "普通",
+          "concept": "数学",
+          "cand": 2,
+          "fallback": false,
+          "hit": true,
+          "gold_in_cand": true,
+          "rank": 1
+        },
+        {
+          "q": "Q15",
+          "trap": "普通",
+          "concept": "any",
+          "cand": 32,
+          "fallback": true,
+          "hit": false,
+          "gold_in_cand": true,
+          "rank": 15
+        },
+        {
+          "q": "Q16",
+          "trap": "普通",
+          "concept": "宠物",
+          "cand": 1,
+          "fallback": false,
+          "hit": true,
+          "gold_in_cand": true,
+          "rank": 1
+        },
+        {
+          "q": "Q17",
+          "trap": "普通",
+          "concept": "食物",
+          "cand": 1,
+          "fallback": false,
+          "hit": true,
+          "gold_in_cand": true,
+          "rank": 1
+        },
+        {
+          "q": "Q18",
+          "trap": "普通",
+          "concept": "游泳",
+          "cand": 1,
+          "fallback": false,
+          "hit": true,
+          "gold_in_cand": true,
+          "rank": 1
+        }
+      ],
+      "ex15": [
+        {
+          "q": "Q01",
+          "trap": "居所迁移",
+          "concept": "居住地",
+          "cand": 2,
+          "fallback": false,
+          "hit": true,
+          "gold_in_cand": true,
+          "rank": 1
+        },
+        {
+          "q": "Q02",
+          "trap": "偏好反转",
+          "concept": "甜食",
+          "cand": 2,
+          "fallback": false,
+          "hit": true,
+          "gold_in_cand": true,
+          "rank": 1
+        },
+        {
+          "q": "Q03",
+          "trap": "偏好反转",
+          "concept": "甜食",
+          "cand": 2,
+          "fallback": false,
+          "hit": false,
+          "gold_in_cand": false,
+          "rank": null
+        },
+        {
+          "q": "Q04",
+          "trap": "偏好反转",
+          "concept": "辣",
+          "cand": 2,
+          "fallback": false,
+          "hit": false,
+          "gold_in_cand": true,
+          "rank": 2
+        },
+        {
+          "q": "Q05",
+          "trap": "偏好反转",
+          "concept": "作息",
+          "cand": 32,
+          "fallback": true,
+          "hit": true,
+          "gold_in_cand": true,
+          "rank": 1
+        },
+        {
+          "q": "Q06",
+          "trap": "偏好反转",
+          "concept": "运动习惯",
+          "cand": 32,
+          "fallback": true,
+          "hit": true,
+          "gold_in_cand": true,
+          "rank": 1
+        },
+        {
+          "q": "Q07",
+          "trap": "偏好反转",
+          "concept": "读书习惯",
+          "cand": 32,
+          "fallback": true,
+          "hit": false,
+          "gold_in_cand": true,
+          "rank": 16
+        },
+        {
+          "q": "Q11",
+          "trap": "一词多义",
+          "concept": "苹果公司",
+          "cand": 32,
+          "fallback": true,
+          "hit": true,
+          "gold_in_cand": true,
+          "rank": 1
+        },
+        {
+          "q": "Q12",
+          "trap": "一词多义",
+          "concept": "小米公司",
+          "cand": 1,
+          "fallback": false,
+          "hit": true,
+          "gold_in_cand": true,
+          "rank": 1
+        },
+        {
+          "q": "Q13",
+          "trap": "普通",
+          "concept": "编程",
+          "cand": 2,
+          "fallback": false,
+          "hit": false,
+          "gold_in_cand": false,
+          "rank": null
+        },
+        {
+          "q": "Q14",
+          "trap": "普通",
+          "concept": "数学",
+          "cand": 2,
+          "fallback": false,
+          "hit": true,
+          "gold_in_cand": true,
+          "rank": 1
+        },
+        {
+          "q": "Q15",
+          "trap": "普通",
+          "concept": "any",
+          "cand": 32,
+          "fallback": true,
+          "hit": false,
+          "gold_in_cand": true,
+          "rank": 15
+        },
+        {
+          "q": "Q16",
+          "trap": "普通",
+          "concept": "宠物",
+          "cand": 1,
+          "fallback": false,
+          "hit": true,
+          "gold_in_cand": true,
+          "rank": 1
+        },
+        {
+          "q": "Q17",
+          "trap": "普通",
+          "concept": "食物",
+          "cand": 1,
+          "fallback": false,
+          "hit": true,
+          "gold_in_cand": true,
+          "rank": 1
+        },
+        {
+          "q": "Q18",
+          "trap": "普通",
+          "concept": "游泳",
+          "cand": 1,
+          "fallback": false,
+          "hit": true,
+          "gold_in_cand": true,
+          "rank": 1
+        }
+      ]
+    }
+  }
+}
