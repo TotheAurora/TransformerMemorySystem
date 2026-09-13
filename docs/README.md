@@ -9,7 +9,8 @@
 
 > 🔴 **第 0 步（最高优先级，先于一切）：`principles/PRINCIPLES.md`**
 > 项目最高约束：**结构服务于需求**；**实验前必须声明价值/意义/必要性/参考价值**。
-> 附失误案例 `principles/failure_case_2026-09-10_concept_eval.md`（勿重犯）。
+> 附失误案例 `principles/failure_case_2026-09-10_concept_eval.md`（概念评估脱离需求）、
+> `principles/failure_case_2026-09-10_experiment_drift.md`（实验体系性偏离）——**两份都勿重犯**。
 
 1. 仓库根 `README.md`（项目/状态/接续清单）
 2. **本文**（docs 地图 + 命名规约）
@@ -37,6 +38,8 @@
   | `discussions/` | 开放讨论点/矛盾点归档（未闭环问题） | `<主题>` |
 
 - 文件名：小写 + `snake_case`（会话/短主题用短横/下划线均可）；跨目录引用写 `docs/<目录>/<文件>`。
+- 🖥 **机器命名**（另一套全局规约，见 `env/SETUP_env_rebuild.md` **§0.2**）：一律写 `固定机(i3-4130)` / `试验机(i5-1340P)`；
+  旧称~~工作机/弱机/强机~~**禁用**。⚠️ 旧文档的「试验机」实指 **i3**，与现行「试验机(i5)」**正好相反**。
 
 > 🔴 **`principles/` 为最高优先级**：与任何文档冲突时以此为准。
 > **做任何设计 / 实验 / 结论前，先读 `principles/PRINCIPLES.md`**：
@@ -109,6 +112,7 @@ NN   = 当天第几场（从 1 开始；01、02… 或 1、2 均可，排序建�
 - `PRINCIPLES.md` — **四原则**：① 结构服务于需求 ② 实验前声明价值/意义/必要性/参考价值 ③ 结论回指需求 ④ 诚实优先
 - `OPEN_ISSUES.md` — **全部遗留问题清单**（A 口径 / B 覆盖 / C 统计 / D 工程 / E 文档 / F 待补）
 - `failure_case_2026-09-10_concept_eval.md` — 失误案例：概念评估脱离需求（含用户原话）
+- **`failure_case_2026-09-10_experiment_drift.md`**（09-10 新增）— 失误案例：**实验体系性偏离**（起点错位 + 四机制 A/B/C/D + 「漂亮结果更危险」+ **实验结果三性审查**）；末尾含 5 项待拍板
 
 ### discussions/（开放讨论点/矛盾点，未闭环）
 - `README.md` — 讨论点索引
@@ -117,6 +121,9 @@ NN   = 当天第几场（从 1 开始；01、02… 或 1、2 均可，排序建�
 - `memory_unit_convergence.md` — Memory Unit 取舍史（B1-B6 + 正交轴纪律）
 - `positioning_003.md` — 003 体系定位矛盾（正交 vs 分层）
 - **`architecture_vs_experiments.md`** — **体系设想 vs 实验覆盖**（"活跃 L1/向上爬/向下找"追问；层级从未走到、激活机制空白；论文主贡献 (a)/(b)/(c) 待拍）
+- **`l0_l3_activation_layers.md`**（09-10 新增）— **L0–L3 分层的用户新定义**（逐字留档）+ 结构化读解 + **问题列表 Q1–Q31**（三轮维护，只增不删）
+- **`concept_edge_types.md`**（09-10 新增）— **概念边的类型**：纵向层级 vs 横向共现，利弊分析与可判定实验
+- **`b_associative_activation_understanding.md`**（09-10 新增）— 对 **(b) 联想式激活网络**的完整理解（草稿，用户未细看；§2 前提已因 L1 重定义而失效）
 - （现有 `spec/MEMORY_UNIT_DISCUSSION.md` 不搬动，此处登记+链接）
 
 ### experiment_reports/
@@ -130,5 +137,6 @@ NN   = 当天第几场（从 1 开始；01、02… 或 1、2 均可，排序建�
 ## 换机 / 试验机三步
 
 1. `git clone https://github.com/Cloudtrace0/TransformerMemorySystem`（私有需登录）或物理拷贝。
-2. 装 Python3.11 + uv + git → `uv sync`（清华源）。
+2. 装 **uv + git** → `uv sync`（清华源）。
+   ⚠️ **Python 版本以 `uv.lock` 实际解出为准，不要钉 3.11**：固定机实测 `.venv` = **3.14.6**；试验机旧记 = 3.11.9，**两者都跑通**（详见 `env/SETUP_env_rebuild.md` §1）。
 3. 新 agent 按本页"接班顺序"读 → 从仓库根 README "接续清单" 待办 1 继续。
