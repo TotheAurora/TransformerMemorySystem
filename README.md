@@ -3,6 +3,10 @@
 为「冻结主模型 + 分层持续记忆(Concept/EMO/L1-L3/L4)」体系做机制实证。目标：**发表论文**。
 GitHub（**私有**，分支 `main`）：`https://github.com/Cloudtrace0/TransformerMemorySystem`
 
+> ⚠️ **术语（2026-09-10 用户裁定）**：**`L1-L3` 现指「与对话相关程度」的分带**（L1 最高/最小 → L3 最低/全体）。
+> **旧义（抽象层级 / 成熟度档位）作废**——读 09-10 之前的文档时务必按旧义理解。
+> 见 `docs/discussions/l0_l3_activation_layers.md`。
+
 ---
 
 ## ⚡ 当前状态（30 秒）
@@ -22,6 +26,11 @@ GitHub（**私有**，分支 `main`）：`https://github.com/Cloudtrace0/Transfo
 - ✅ **仍然成立**（不依赖上述口径）：受控 1.0（机制成立）；**两侧不一致是主要失败模式**（硬事实）；`state` 判定 .656（模型固有短板）；概念一致时**排序错 0 条**；**概念图的作用 = 共享轴空间**。
 - ⏳ **真瓶颈**：① **两侧概念未共享同一套轴**（主因）；② **抽取质量**（待按新口径重测）；③ **`state` 判定 .656**。⚠️ **样本仅 18 题（每题值 5.6 个百分点），一切结论统计上不显著，须先扩样本。**
 - ⚠️ **体系覆盖缺口**（09-10 用户追问）：实验只测了"概念当寻址键"；**"活跃 L1"机制零实现、层级代码建了但 `hop=1` 写死+无 query 用父类（实际测的是平铺单层）、入口是问句非记忆**。见 `docs/discussions/architecture_vs_experiments.md`。
+- 🔴🔴 **架构层大讨论（2026-09-12 ~ 09-18，进行中）** —— 详见 `docs/principles/failure_case_2026-09-13_experiment_drift.md` + 三份新讨论稿：
+  - **实验体系性偏离已定性**：起点错位（`ROADMAP` P0-1 只写了 (a)，用户原型是 (b)）+ **四机制**（度量便利性反向定义任务 / 可见瓶颈聚光灯效应 / 口径污染自我繁殖 / 无锚）→ **四机制已上收为原则五~九**。
+  - **`L1-L3` 重新定义**：**与对话相关程度**（用户裁定，旧义作废）→ `docs/discussions/l0_l3_activation_layers.md`（含 31 问）。
+  - **概念边类型**：纵向层级 vs 横向共现，利弊 + 可判定实验 → `docs/discussions/concept_edge_types.md`。
+  - **对 (b) 联想式激活的完整理解**（草稿）→ `docs/discussions/b_associative_activation_understanding.md`。
 - 🖥 机器（**2026-09-10 复核更正**）：**固定机 i3-4130/8GB = 现在这台**（**数据之家**，只做分析/文档/代码，**不跑 Qwen**，~52s/句）；**试验机 i5-1340P/16GB** 跑全部重实验（单句 ~9s、段落 ~23s、端到端 ~18.6s/条），**每次从 GitHub clone、用完即弃**。⚠️ 旧称「工作机 i5／弱机 i3」**已作废**（用法正好相反），见 `docs/handoff/HANDOFF.md §0`。
 
 ---
@@ -30,10 +39,13 @@ GitHub（**私有**，分支 `main`）：`https://github.com/Cloudtrace0/Transfo
 
 > 目标：读完这条路径，你应能说出"之前发生了什么、哪些没弄完、哪些问题待解决、接下来该干嘛"。
 
-0. 🔴 **`docs/principles/PRINCIPLES.md`（最高优先级，先读）** —— 项目最高约束：
-   **所有结构设计都是为了适应需求**（必须说得出"适应什么、干什么、要达到什么效果"）；
-   **每次实验开始前必须先声明价值/意义/必要性/参考价值**并冻结口径。
-   附失误案例 `principles/failure_case_2026-09-10_concept_eval.md`（概念评估脱离需求的教训，**勿重犯**）。
+0. 🔴 **`docs/principles/PRINCIPLES.md`（最高优先级，先读）** —— 项目最高约束，现**九条**：
+   ① 结构服务于需求 ② 实验前声明价值/意义/必要性/参考价值 ③ 结论回指需求 ④ 诚实优先
+   **⑤ 任务定义不得由度量方式决定 ⑥ 必须审计"不产生指标的结构" ⑦ 错误口径会自我繁殖（须回扫）**
+   **⑧ 漂亮结果比难看结果更危险 ⑨ 实验结果三性审查（数据真实性/必要性/后效性）**
+   附**两份**失误案例（**都勿重犯**）：
+   `principles/failure_case_2026-09-10_concept_eval.md`（概念评估脱离需求）、
+   `principles/failure_case_2026-09-13_experiment_drift.md`（**实验体系性偏离**）。
 1. **本文 README**（你在这）—— 项目是什么、当前状态、接续清单。
 2. **`docs/README.md`** —— docs 地图：每个目录放什么、**会话记录规约**（见下）。
 3. **`docs/handoff/HANDOFF.md`** —— 交接：角色铁律、立即待办、硬知识、未决点。
@@ -62,7 +74,9 @@ GitHub（**私有**，分支 `main`）：`https://github.com/Cloudtrace0/Transfo
 - 🔴 **论文主贡献待拍板**：(a) 概念当寻址键[现有实验足够] / (b) 联想式激活网络[需全新实验] / (c) 两者都写。见 `docs/discussions/architecture_vs_experiments.md`。
 - 🔴 **「大筐」从未被定义即被测量**（OPEN_ISSUES **A2**）：初步分析认为其害在"不与 query 侧共享 + 区分度不足"，
   而非"粒度粗"——**若成立，则"消灭大筐"是错误目标**（可解释 v1 为何有害）。**待确认**。
-- **Memory Unit 的 level 归属**：L1-L3 是"同一对象成熟度"还是"不同抽象对象类"——003 老矛盾，**挂起**；甲乙模型 + 裁定实验见 `docs/discussions/l1_l3_level_definition.md`。（用户 09-10 表述倾向**乙**）
+- 🔴 **L0–L3 分层的落地细节未定**（**新增，2026-09-10**）：用户给出新定义（L1-L3 = 与对话相关程度）后，留下 **31 个待澄清问题**（`docs/discussions/l0_l3_activation_layers.md` §3）。**最要紧的是 Q15「问题/需求如何表示」**——整套分层以它为中心，却没有表示法。
+- 🔴 **概念边类型待裁定**（**新增**）：纵向层级边 vs 横向共现边要不要并用、如何分权重。见 `docs/discussions/concept_edge_types.md`。
+- **Memory Unit 的 `level` 字段归属**：抽象层级 vs 成熟度——⚠️ **2026-09-10 已降级**：`L1-L3` 既已改指"与对话相关程度"，甲乙之争**不再是分层定义问题，而是 `level` 字段内部的设计选择**。见 `docs/discussions/l1_l3_level_definition.md`（已加术语横幅）。
 - **relation 并入 attribute 否**：v1.0 暂保留 type，**待实验**（见 `docs/discussions/relation_type_pending.md`）。
 - **涌现 / 研究分支**：`docs/spec/plan_emergence.md` + `docs/research/`(5 分支) 已登记待研。
 - **M5-b 密度曲线**：已判为已知（M5-b 已覆盖 in-cluster 噪声，微降非断崖）；除非用户想验证，否则不再追。
@@ -73,15 +87,19 @@ GitHub（**私有**，分支 `main`）：`https://github.com/Cloudtrace0/Transfo
 1. 🔴 **拍板三口径**（见"未完成 0"）—— 阻塞重算与扩样本。
 2. **扩评测集到 100+ 题** —— 现结论建立在 18 题上，最紧的科学性问题。
 3. **按新口径重算** `report_003` / `report_004`（OPEN_ISSUES A1/A2）。
-4. **拍板论文主贡献 (a)/(b)/(c)**（见 `discussions/architecture_vs_experiments.md`）。
-5. 写 `src/tms/memory/emo.py`（spec v1.0 已就绪）。
-6. 论文补齐（外部基线 / 消融表 / 多 seed 误差线）。
+4. 🔴 **拍板论文主贡献 (a)/(b)/(c)**（见 `discussions/architecture_vs_experiments.md`）。
+   ⚠️ **`ROADMAP` P0-1 已于 09-10 改写为「(a)/(b) 两条并列 + 约束」**（默认值不再偏向 (a)）；**该改写按"甲"方案、待你确认**。
+5. 🔴 **确认 `ROADMAP` P0-1 采用甲/乙/丙哪一版**（`ROADMAP.md` §0 已标注待确认）。
+6. 写 `src/tms/memory/emo.py`（spec v1.0 已就绪）。
+7. 论文补齐（外部基线 / 消融表 / 多 seed 误差线）。
 
 ---
 
 ## 📂 文档结构与规约
 
 - **会话记录规约**（`docs/sessions/`，**每天一个文件夹**）：每次会话 = **三件套**，同一基名，并排放进当天文件夹 `docs/sessions/<YYYY-MM-DD>_<当日摘要>/`：
+  ⚠️ **例外：跨天会话**——`_raw.jsonl` 由宿主导出且**不可按天切分**，故**"一次会话 = 一个三件套"优先于"按天分文件夹"**；
+  跨天会话**整体以存档日归档为一场**，并在正文记录标注（先例：`session_2026-09-18-1_*`，跨 09-10 → 09-18）。
   `<基名>_正文记录.md`（agent 整理，含决策）· `<基名>_readable.md`（从 jsonl 抽的可读全文）· `<基名>_raw.jsonl`（宿主逐字）。
   基名 = `session_<YYYY-MM-DD>-<NN>_<短主题>`（NN=当天第几场，**多机同天不冲突**；取号规则 + 完整导出/存储流程见 `docs/sessions/README.md`）。
 - **报告规约**：实验报告 `experiment_report_<编号>.md` → `docs/experiment_reports/`。
