@@ -5,6 +5,9 @@
 > **2026-09-12 用户给出新分层定义后，这一前提已失效** —— L1 实为**瞬间记忆层（memory unit 层）**，概念不是层而是横向组织轴。
 > → **本文的 §2（原型形式化）需要按新分层重写**；其余各节（(a)/(b) 分野、激活机制、风险、评估方案）仍然有效。
 > 新版分层见 `l0_l3_activation_layers.md`。
+>
+> 🔴 **术语注（2026-09-19 追加）**：分层已再改为 **C / M / S**（`L0-L3`→`M0-M3`，`L4`→`S`）→ 权威见 `docs/spec/architecture_cms.md`。
+> ⚠️ **本文 §5.1「激活四来源」（近因/频次/共现扩散/抑制）仍有效**，但**已被 SYNAPSE（Findings of ACL 2026）完整实现并给出公式**（含 `fan effect` 防 Hub Explosion、`lateral inhibition` β=0.15、时间衰减 `e^{-ρ|Δτ|}`）——**见 `docs/research/related_work_scan_2026-09.md` §2.1**。文献对照后本文需要重写，而非仅改术语。
 > 关联：`architecture_vs_experiments.md`（覆盖缺口实测）· `principles/failure_case_2026-09-13_experiment_drift.md`（为何只测了 (a)）
 
 ---

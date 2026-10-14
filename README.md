@@ -1,11 +1,18 @@
 # TransformerMemorySystem — 认知记忆架构
 
-为「冻结主模型 + 分层持续记忆(Concept/EMO/L1-L3/L4)」体系做机制实证。目标：**发表论文**。
+为「冻结主模型 + 分层持续记忆（**C / M / S 三层**）」体系做机制实证。目标：**发表论文**。
 GitHub（**私有**，分支 `main`）：`https://github.com/Cloudtrace0/TransformerMemorySystem`
 
-> ⚠️ **术语（2026-09-10 用户裁定）**：**`L1-L3` 现指「与对话相关程度」的分带**（L1 最高/最小 → L3 最低/全体）。
-> **旧义（抽象层级 / 成熟度档位）作废**——读 09-10 之前的文档时务必按旧义理解。
-> 见 `docs/discussions/l0_l3_activation_layers.md`。
+> 🔴 **术语（2026-09-19 用户裁定，最新）**：架构已改称 **C / M / S 三层**。
+> **`C` = Concept Graph**（`C0` 实体 → `C1..Cn` 归纳概念）｜ **`M` = Memory Graph**（旧 `L0-L3` → **`M0-M3`**；**`M1+M2+M3` = 全部 unit**，`M0` 为入口）｜ **`S` = Soul Graph**（旧 `L4` 脱离出来，**单独成层**：思索 / 输出 / 询问方式）。
+> 另有 **注入强度分层**：`S` 常驻 ｜ `M1` 直注 ｜ `M2` 待定 ｜ `M3` 不注入。
+> **权威定义 → `docs/spec/architecture_cms.md`**（含逐字留档 + 术语换算 + 未定项 U1-U6）。**接班必读。**
+> ⚠️ 历史沿革：`L1-L3` 曾在 09-10 由「抽象层级/成熟度」改指「与对话相关程度」（见 `docs/discussions/l0_l3_activation_layers.md`）；**该义现已被 `M1/M2/M3` 覆盖**。
+> 本次口径变更的**全库回扫** → `docs/principles/rescan_2026-09-19.md`。
+>
+> 🔴 **文献锚（2026-09-19 首次建立）** → **`docs/research/related_work_scan_2026-09.md`**：
+> 本项目的 **C/M 已被 SYNAPSE（Findings of ACL 2026）** 等高度覆盖；**净差异点为 `S` 层 / 注入强度 / evidence 的关系类型化——而这三块均尚未设计**。
+> ⚠️ **引用任何文献前须回原文核对**；该扫描为单次检索，非系统性综述。
 
 ---
 
@@ -46,6 +53,9 @@ GitHub（**私有**，分支 `main`）：`https://github.com/Cloudtrace0/Transfo
    附**两份**失误案例（**都勿重犯**）：
    `principles/failure_case_2026-09-10_concept_eval.md`（概念评估脱离需求）、
    `principles/failure_case_2026-09-13_experiment_drift.md`（**实验体系性偏离**）。
+0.5 🔴 **`docs/spec/architecture_cms.md`（架构权威定义，2026-09-19 新增）** —— **C / M / S 三层**的用户口述定义（逐字留档）+ 术语换算 + 未定项。
+   附：**`docs/research/related_work_scan_2026-09.md`**（文献锚，先看 §6 净差异点与 §7 方法学记录）；
+   **`docs/principles/rescan_2026-09-19.md`**（本次口径变更的全库回扫）。
 1. **本文 README**（你在这）—— 项目是什么、当前状态、接续清单。
 2. **`docs/README.md`** —— docs 地图：每个目录放什么、**会话记录规约**（见下）。
 3. **`docs/handoff/HANDOFF.md`** —— 交接：角色铁律、立即待办、硬知识、未决点。
@@ -62,6 +72,14 @@ GitHub（**私有**，分支 `main`）：`https://github.com/Cloudtrace0/Transfo
 ---
 
 ## 📋 接续清单（上次保存时：未完成 / 待解决 / 接下来）
+
+> 🔴 **2026-09-19 回扫新增（`OPEN_ISSUES` H 段，共 14 项）——最紧急的四条：**
+> **H2/H3**：`Material/` 里的两个**架构级决策**（`Concept Graph ⊥ Memory Level` 正交；「逻辑链」事实/关联二分 + 不许混）**从未回灌 `docs/`** → **必须补**（已实际导致误判）。
+> **H6**：`Material/` 中 **100+ 条质疑/问题**，`OPEN_ISSUES` 仅登记约 28 项，且对 DS/Grok 四份质疑**基本无逐条回应**。
+> **H4/H5**：**方差**（曾被称为"最核心的创新点"）与**点积自然衰减**在最终定义中消失，**无放弃理由记录**（违反原则七）。
+> 另有 **H10**：**核心内容向量提取**——DS 与 Grok **一致判定为最致命**，至今未解决（用户 09-19 自述"emo的架构我还没定"）。
+> 🔴 **H13（本日精读三篇全文后新增，最要紧）**：**S 层可能已被 `HeLa-Mem`（ACL 2026 Long）的 `User Model`（带 confidence + 证据）+ `Agent Knowledge`（persona / preferences / behavioral patterns）先占** → 此前"S 层是唯一净差异点"的说法**已收回为"待核实"**。
+> **H14**：三篇文献报同一个 LoCoMo 却用**三套不可横比的指标**（40.5 / 80.8 / 40.14）→ 本项目**口径必须先冻结，且禁止与文献数字直接横比**。
 
 **未完成（卡在这）：**
 0. 🔴 **拍板概念正确性三口径**（**阻塞一切后续评估**）：① 两侧**一致性**算不算达标？② **多标签**是否启用（`[小米粥, 早餐]`）？③ **gold 是否重设**为"用户会怎么问"？→ 未拍板前不得开始依赖"概念正确性"的实验（原则二）。见 `principles/OPEN_ISSUES.md` **A5**。

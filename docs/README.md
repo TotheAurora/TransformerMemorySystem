@@ -36,6 +36,7 @@
   | `experiment_reports/` | 实验报告 | `experiment_report_<编号>` |
   | `research/` | 研究分支种子（未拍板架构想法） | `<分支名>` |
   | `discussions/` | 开放讨论点/矛盾点归档（未闭环问题） | `<主题>` |
+  | 🔴 **`Todolist/`** | **待办清单（可勾选）—— 每会话开工/收尾核对** | `README` |
 
 - 文件名：小写 + `snake_case`（会话/短主题用短横/下划线均可）；跨目录引用写 `docs/<目录>/<文件>`。
 - 🖥 **机器命名**（另一套全局规约，见 `env/SETUP_env_rebuild.md` **§0.2**）：一律写 `固定机(i3-4130)` / `试验机(i5-1340P)`；
@@ -45,6 +46,16 @@
 > **做任何设计 / 实验 / 结论前，先读 `principles/PRINCIPLES.md`**：
 > ① 结构服务于需求（说得出"适应什么、干什么、要达到什么效果"）；
 > ② 实验前必须先声明**价值 / 意义 / 必要性 / 参考价值**并冻结口径。
+
+### 🔴 `Material/` → `docs/` 回灌规则（2026-09-19 新增）
+
+> **起因**：`Material/`（仓库上级，约 800KB 的 GPT/DeepSeek/Grok 对话记录）是用户思考过程的原文；`docs/` 是人工提炼。
+> **已发生的事故**：`Material/Gpt 003 §10` 于 **2026-09-03** 就确立了 `Concept Graph ⊥ Memory Level`（正交），**但从未回灌 `docs/`**，导致 09-19 会话中研究协同官据 `docs/` 误判项目结构（见 `principles/rescan_2026-09-19.md §2、§5`）。
+
+**规则（三条）**：
+1. **影响架构的结论，必须在一个会话内回灌 `docs/`**（放 `spec/` 或 `discussions/`），不得只留在 `Material/`。
+2. **回灌时必须标注来源**：`用户` / `GPT` / `DeepSeek` / `Grok`。⚠️ `Material/` 中**大量架构形式化来自模型建议**，不标注则外部判断会被当作作者设计。
+3. **`docs/` 落后于 `Material/` 时，以「用户最新口述」为准**，两者都不作权威——权威是用户的当前定义（现为 `spec/architecture_cms.md`）。
 
 ### ① 会话命名（关键）——带当天序号
 **为何带序号**：同一天可能多台机子各跑一个会话，光靠日期会撞名。
@@ -98,23 +109,32 @@ NN   = 当天第几场（从 1 开始；01、02… 或 1、2 均可，排序建�
   - `session_2026-09-05-1_lab_build_*` — 从空目录搭实验 M0–M5
 
 ### spec/
+- 🔴 **`architecture_cms.md`（09-19 新增）** — **架构权威定义：C / M / S 三层**（用户口述逐字留档 + 术语换算 + 未定项 U1-U6 + 待澄清点）。**接班必读。**
 - `memory_unit_spec.md`（**v1.0**，拍点已收敛；可据此写 `src/tms/memory/emo.py`）
 - `MEMORY_UNIT_DISCUSSION.md` — Memory Unit 讨论记录
 - `plan_L0_local_llm.md` — L0 本地小模型方案
 - `plan_emergence.md` — 涌现路线（09-06 新增）
+  > ⚠️ **术语注**：本文件写于 09-06，用旧的 `L1-L3` / `Concept Graph` 命名；**以 `architecture_cms.md` 为准**（`L1-L3` → `M1-M3`）。其 §2 的**涌现判据三条仍然有效**，且是当前"涌现"目标的唯一验收线。
 
 ### env/
 - `SETUP_env_rebuild.md` — 环境重建 + Qwen 下载 + 网络坑
 - **`MIGRATION_CHECKLIST.md`** — 🖥 **换机专用**：带走什么/重建什么/验证清单/风险（自动核对 `scripts/migration_check.py`）
 
-### research/（研究分支种子，未拍板）
+### research/
 - `README.md` — 分支索引 + 如何新增
+- 🔴 **`related_work_scan_2026-09.md`（09-19 新增）** — **文献锚（本项目首次）**：赛道体量（989 篇/40 产品/23 benchmark）、SYNAPSE / InMind / Nemori / StructMemEval / MemDelta / Zep / Mem0 的位置、**§6 净差异点**、**§7 两次错误推理留档**、§8 待读清单
+- 🔴 **`paper_walkthrough_hs.md`（09-19 新增）** — **三篇论文讲解（面向高中读者）**：SYNAPSE / Nemori / HeLa-Mem 逐篇讲透；术语体例 `English [中文]`、公式用 LaTeX、概念逐个讲解；末附**数学要求评估**（够读主干，缺**统计推断**）
 - `emergence.md` / `graph_unit.md` / `epistemic_views.md` / `multi_user_branch.md` / `param_dynamics.md` — 待研架构想法
+
+### Todolist/（🔴 待办清单 —— 每会话开工/收尾核对）
+- **`README.md`** — **可勾选待办清单**：按"什么解锁什么"分 **6 层**（0 立即可做 / 1 协同官可推进 / 2 待用户拍板 / 3 架构设计 / 4 能力补齐 / 5 实验 / 6 流程与目标）+ **解锁关系图**。
+  来源：`principles/OPEN_ISSUES.md`（A–H 段）+ 未定项 U1–U6。**新增问题先入 `OPEN_ISSUES`，再在此处引用编号。**
 
 ### principles/（🔴 最高优先级——先读这里）
 - `PRINCIPLES.md` — **九原则**：① 结构服务于需求 ② 实验前声明价值/意义/必要性/参考价值 ③ 结论回指需求 ④ 诚实优先
   **⑤ 任务定义不得由度量方式决定 ⑥ 必须审计"不产生指标的结构" ⑦ 错误口径会自我繁殖（须回扫） ⑧ 漂亮结果比难看结果更危险 ⑨ 实验结果三性审查（真实性/必要性/后效性）**
-- `OPEN_ISSUES.md` — **全部遗留问题清单**（A 口径 / B 覆盖 / C 统计 / D 工程 / E 文档 / F 待补）
+- `OPEN_ISSUES.md` — **全部遗留问题清单**（A 口径 / B 覆盖 / C 统计 / D 工程 / E 文档 / F 待补 / **G 架构待拍板** / 🔴 **H 架构·口径回扫类（09-19 新增，H1-H14）**）
+- 🔴 **`rescan_2026-09-19.md`（09-19 新增）** — **原则七的强制留档**：C/M/S 口径变更的全库回扫（R1-R4 四项发现 + `Material/` 100+ 质疑未登记 + 两次错误推理留档 + 未完成清单）
 - `failure_case_2026-09-10_concept_eval.md` — 失误案例：概念评估脱离需求（含用户原话）
 - **`failure_case_2026-09-13_experiment_drift.md`**（09-12 分析 / 09-13 定稿）— 失误案例：**实验体系性偏离**（起点错位 + 四机制 A/B/C/D + 「漂亮结果更危险」+ **实验结果三性审查**）；四机制已上收为原则五~九
 

@@ -342,3 +342,72 @@ git push origin main
 
 - 🔴 **用户未拍板**：`ROADMAP` P0-1 甲/乙/丙、论文主贡献 (a)/(b)/(c)、概念边类型、Q15「问题/需求如何表示」。
 - ⚠️ **会话三件套未导出**（见 `docs/sessions/README.md` 流程；`_raw.jsonl` **只能由 Cherry 宿主导出**，agent 无法自造）。
+
+---
+
+## 13. 本场（**2026-09-19**）：文献锚定 + C/M/S 定义 + 全库回扫
+
+> 前序：§11/§12 是**上一场**（跨 09-10 → 09-18）。本场为**新的一场**，日期 **2026-09-19**（已核实系统时钟），起点 HEAD = `1ffdedb`。
+> ⚠️ **本场未跑任何实验**，全部为**文献检索 + 定义留档 + 回扫**。
+
+### 13.1 起点：用户要求重新理解项目 → 逐层暴露出三个断层
+
+| 断层 | 内容 |
+|---|---|
+| **① 无文献锚** | `docs/` 与 `Material/`（800KB）**零真实论文引用**；"与已有方向的关系"为凭印象书写 |
+| **② `docs/` 落后于 `Material/`** | `Material/` 有 **100+ 条**质疑/问题，`OPEN_ISSUES` 仅登记约 28 项 |
+| **③ 定义已第三次变更** | `L1-L3` 22 天内被重定义 3 次，只有最后一次回扫 |
+
+### 13.2 本场产出（**6 改 3 新建**）
+
+| 文件 | 动作 | 内容 |
+|---|---|---|
+| **`docs/spec/architecture_cms.md`** | 🆕 **新建** | **C / M / S 三层权威定义**（用户口述**逐字留档** + 术语换算表 + 作废范围 + 未定项 U1-U6 + 待澄清点 §5.1） |
+| **`docs/research/related_work_scan_2026-09.md`** | 🆕 **新建** | **文献锚（本项目首次）**：赛道体量；SYNAPSE / InMind / Nemori / StructMemEval / MemDelta / Zep / Mem0 的位置；**§6 净差异点**；**§7 两次错误留档**；§8 待读清单 |
+| **`docs/principles/rescan_2026-09-19.md`** | 🆕 **新建** | **原则七强制留档**：R1-R4 四项发现 + `Material/` 流失清单 M-1..M-7 + 100+ 质疑的数量级差 + 被放弃机制（方差/点积）+ 未完成清单 |
+| `docs/principles/OPEN_ISSUES.md` | ✏️ 改 | **新增 H 段（H1-H12）**；处理优先级表重排（H2/H3 回灌升为第 0 位） |
+| `README.md`（根） | ✏️ 改 | 术语横幅改为 C/M/S；接班路径加 **0.5 步**；接续清单加回扫摘要 |
+| `docs/README.md` | ✏️ 改 | 索引三个新文件；**新增「`Material/` → `docs/` 回灌规则」三条** |
+| `ROADMAP.md` §0 | ✏️ 改 | 标注架构定义变更 + 文献位置；**P0-1 本体未动**（G1 待拍板） |
+| `docs/discussions/{l0_l3_activation_layers, architecture_vs_experiments, b_associative_activation_understanding}.md` | ✏️ 改 | **加术语注，正文不回改**（遵既有规约） |
+
+### 13.3 🔴 本场最重要的三条实质发现
+
+1. **C/M 已被覆盖，S 是唯一差异点** —— SYNAPSE（**Findings of ACL 2026**，arXiv 2601.02744）的 `Unified Episodic-Semantic Graph` + `spreading activation`（含 `fan effect`、`lateral inhibition`、时间衰减），与用户"unit 是点、通过 concept 连接使 concept 联通、联通爬取即 M1/M2 更新方式"**高度同构**。其 **LoCoMo `Avg*=40.5`（第 1 名）**、消融表（`Vectors Only` 掉 **15.3**、`(−)Activation Dynamics` 掉 **10.0**）**可直接借用**。
+2. **"无 query 联想"不是空白** —— 被 **InMind**（arXiv 2607.24368）做成 benchmark 并**证明 query-conditioned 接口有结构性缺陷**（记忆在上下文中 84.0% vs 必须检索时 ≤14.4%）；实现被 SYNAPSE 占；概念源头可追至 **AAAI 2015「Spontaneous Retrieval」**。
+3. **`docs/` 的落后已实际造成误判** —— `Concept Graph ⊥ Memory Level`（用户 09-03 确立）未回灌，导致研究协同官据 `docs/` 误判项目结构。→ 已立**回灌规则**。
+
+### 13.4 ⚠️ 研究协同官在本场的**两次错误**（已留档，见 `related_work_scan §7`）
+
+1. **用不完整的列表推断"全领域空白"**（据某 awesome 仓库 23 条 benchmark 推断 (b) 是空白）→ **违反原则九「数据真实性」与原则七**。纠正办法：改用学术引擎检索，立即命中 5 篇占位工作。
+2. **只读 `docs/` 就把有损摘要当成设计本身**（断言"概念图与 L1-L3 是两个隐喻在打架"，而用户 09-03 已解决该问题）。
+
+> **教训（已写入 `rescan §5`）**：**"证据缺失"不能推出结论；"正面命中"才可以。** 两者不对称。且**"设计事实"与"环境事实"一样会腐烂**（同 §11.5 的教训，但更难发现）。
+
+### 13.5 本场仍未做
+
+- 🔴 **`Material/` → `docs/` 回灌**：`Concept Graph ⊥ Memory Level`（M-1）、「逻辑链」事实/关联二分 + 不许混（M-2）**仍未进 `docs/`**（OPEN_ISSUES **H2/H3**）。
+- 🔴 **`Material/` 100+ 质疑的分类登记**（H6）。
+- 🔴 **用户补写"放弃方差 / 点积自然衰减"的理由**（H4/H5，原则七）。
+- ⚠️ **`docs/sessions/` 三件套未导出**（本场会话）。
+- ⚠️ **`Material/` 每条结论未标注来源模型**（H12）。
+- ⚠️ 文献**仅读摘要 + 部分全文**，未通读；**待读清单 7 篇**未完成（`related_work_scan §8`）。
+- ⚠️ 用户提到的 **Gemini** 讨论在 `Material/` 中**不存在**（未落盘，已丢失）。
+
+### 13.6 本场追加（同日，三篇全文精读完成）
+
+**产出**：`related_work_scan_2026-09.md` **扩写 §3.1（Nemori 全文）/ §3.2（HeLa-Mem 全文）/ §3.3（三方对照）**，并重写 §6 净差异点、§8 待读清单。**OPEN_ISSUES 增 H13/H14（H 段共 14 项）。**
+
+| 文献 | 获取方式 | 关键数字 |
+|---|---|---|
+| **Nemori** arXiv 2508.03341v4 | HTML 全文（**附录 D 提示词嵌在 SVG `foreignObject`，常规 HTML→text 会全丢**——子代理用 BeautifulSoup 提出 26,245 字符） | LoCoMo **80.8/73.0**（LLM-judge），而 Full Context **80.6/72.3** → **原文自述 "slightly exceeds"**；赢在**成本**（LLM 调用 −59.5%、token −38.7%） |
+| **HeLa-Mem** ACL 2026 Long | 落地页 200；PDF 用 `Invoke-WebRequest` 下载（3.09MB）→ 13 页全文含附录 A–E | LoCoMo 多跳 **40.14** / 单跳 51.89，token **1,010**；LongMemEval-S ACC **65.40**；**非每格最优** |
+
+**🔴 本日最重要的三条新结论**：
+1. **HeLa-Mem 的 Hebbian 式 `w←(1−λ)w + η·I(共激活)`（λ=0.995, η=0.02）** 是 `OPEN_ISSUES` 里"evidence 未详细设计"的**现成起点**；其 **Dual-Path Ranking（`Top-k ∪ Top-m` flip path）** 功能上**直指 InMind 的隐式关联盲区**。
+2. **HeLa-Mem 的消融证明"遗忘"在当前规模上无价值**：`w/o Forgetting` 34.74→**34.28**（作者归因 ~300 轮未饱和）→ **对本项目 M 分层 + 降舱是一记警告**（亦呼应 Grok002「真的需要升舱吗」，以及 SYNAPSE 用**连续激活 + 阈值**（不分层）拿到 LoCoMo 第一）。
+3. 🔴 **H13：S 层差异点可能被 HeLa-Mem 先占**（`User Model` + `Agent Knowledge`）——**这是本场最重要的发现，也是本场最坏的消息**。
+
+**⚠️ 质量提醒**：三篇各有内部不一致/可复现性缺陷，**引用前必须回原文**：
+- Nemori：`w/o semantic` 跨 backbone 掉幅 **−25.1% vs −4.8%**；LoCoMo token 口径**同文三处不一**（24K/9K/101K）；`w/o p` **无定义**；观测窗口 `w` **默认值未给**。
+- HeLa-Mem：`α`、`δ_hub`、`δ_prune`、`δ_age` **正文无数值**；`θ` **未出现在任何正文公式**；GitHub 仓库**抓取失败未核实**。
