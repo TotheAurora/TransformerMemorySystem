@@ -160,6 +160,61 @@ copy scripts\sitecustomize_net_fix.py .venv\Lib\site-packages\sitecustomize.py
 > **验证是否生效**：`python -c "import socket,urllib.request; print(socket.getaddrinfo.__name__, urllib.request.getproxies())"` → 应输出 `_ipv4_only_getaddrinfo {}`。
 > 修完后：**bge 用 huggingface_hub 自动下没问题**（90MB）；但 **Qwen 3GB 大文件 `snapshot_download` 仍会卡死** → 必须用 §5.1 的分块脚本。
 
+### 5.2.2 🔴 Git push 通道（2026-09-19 **固定机 i3** 实测）——**github.com:443 不通，改用 SSH over 443**
+
+> ⚠️ **本条推翻了 §5.2.1 上方"GitHub 直连已通、不需要 SSH"的 09-10 结论**。该结论只在 09-10 那天的网络状态下成立。
+
+**逐主机实测（`Test-NetConnection -Port 443` + `curl --noproxy '*'`）：**
+
+| 主机 | IP | TCP 443 | 结论 |
+|---|---|---|---|
+| `github.com` | 20.205.243.166 | ❌ **不通** | ⛔ **HTTPS fetch/push 全部失败** |
+| `api.github.com` | 20.205.243.168 | ✅ 通 | REST API 可用（`gh` 正常） |
+| `codeload.github.com` | 20.205.243.165 | ✅ 通 | — |
+| `ssh.github.com` | — | ✅ 通 | ✅ **push 通道** |
+| `github.com:22` | — | ✅ 通 | （备用，未用） |
+
+失败形态两种，交替出现：① `Recv failure: Connection was reset`（TLS 层被重置）；② `Failed to connect to github.com:443 after 21082 ms`（连接超时）。`git push origin main`（HTTPS）**重试 3 次全败**。
+
+**代理不是解法（实测）**：代理 `iKuuuVPNCore`（PID 7972）在 `127.0.0.1:7890`(HTTP) / `7891`(SOCKS) 监听，**国内站通、国外站全断**——
+`google.com` / `api.github.com` / `github.com` 走代理一律 `HTTP=000` 且**恒定 5.003s**（= 上游节点失效/未选中）；SOCKS(7891) 则一律 **20s 超时**。
+→ **需要用户在代理软件里换一个可用节点**，那是另一条恢复路线（§5.2.1 的"症状一/二"无关）。
+
+**✅ 已实施的解法：SSH over 443 + 仓库级 deploy key**
+
+```powershell
+# ① 生成专用密钥（无口令；--% 用于让 PowerShell 不吞掉 -N "" ）
+ssh-keygen.exe --% -t ed25519 -f C:\Users\Cloudtrace\.ssh\tms_push_ed25519 -N "" -C TMS-push-fixed -q
+
+# ② 注册为【仓库级 deploy key】——关键：用 repo scope 的 API，而不是 gh ssh-key
+gh api -X POST /repos/Cloudtrace0/TransformerMemorySystem/keys `
+  -f title="TMS-固定机-20260919" -f key="<把 .pub 内容整行粘进来>" -F read_only=false
+
+# ③ 认证自检（应回 "Hi Cloudtrace0/TransformerMemorySystem!"，exit=1 属正常）
+ssh -i C:/Users/Cloudtrace/.ssh/tms_push_ed25519 -p 443 -o StrictHostKeyChecking=accept-new -T git@ssh.github.com
+
+# ④ 推送（不改 origin，直接推 SSH URL）
+git -c core.sshCommand="C:/WINDOWS/System32/OpenSSH/ssh.exe -i C:/Users/Cloudtrace/.ssh/tms_push_ed25519 -p 443 -o StrictHostKeyChecking=accept-new -o BatchMode=yes" `
+    push git@ssh.github.com:Cloudtrace0/TransformerMemorySystem.git main
+```
+
+> 🔴 **`gh ssh-key add` 会失败**：报 `HTTP 404 ... needs the "admin:public_key" scope`（本机 token scope 仅 `gist, read:org, repo, workflow`）。
+> ✅ **但 deploy key 走 `/repos/{owner}/{repo}/keys` 只需要 `repo` scope，实测直接成功**（key id `166418996`，`read_only=false`，`added_by=Cloudtrace0`）。**不必去 `gh auth refresh` 申请新 scope。**
+
+**✅ 已落地的复用配置（固定机本仓库局部，不动 `origin`）**：
+```
+core.sshCommand = C:/WINDOWS/System32/OpenSSH/ssh.exe -i C:/Users/Cloudtrace/.ssh/tms_push_ed25519 -p 443 -o StrictHostKeyChecking=accept-new -o BatchMode=yes
+remote ssh-push = git@ssh.github.com:Cloudtrace0/TransformerMemorySystem.git
+```
+→ 之后**一句 `git push ssh-push main`** 即可（`origin` 仍是 HTTPS 地址，作为历史记录保留）。
+
+**验证记录（2026-09-19）**：认证 `Hi Cloudtrace0/TransformerMemorySystem!` → push `1ffdedb..10dec27  main -> main`（exit=0）→
+`git ls-remote ssh-push refs/heads/main` = 本地 `main` = **`10dec277cb8d56a838d2b2975a4d946172bf1911`**（两侧同 SHA）。
+
+> ⚠️ **`gh api` 能通不代表 git 能通**：`gh` 走 `api.github.com`（通），`git push` 走 `github.com`（不通）——**两个域名，两种结局，别用"gh 能用"推断 git 能用。**
+> ⚠️ 若哪天 `ssh.github.com:443` 也不通：先按 §5.2.1 让用户检查代理节点；再不行走 U 盘（`docs/env/MIGRATION_CHECKLIST.md` §3.5）。
+
+
 ---
 
 ## 6. 交给"新 agent / 换机"的钥匙文件（docs/）

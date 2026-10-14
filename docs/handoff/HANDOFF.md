@@ -29,11 +29,13 @@
 | 原阻塞 | 现状 |
 |---|---|
 | ① 本机无 `.git`，无法 push | ✅ **已消除**：`.git` 存在，`main` 分支，HEAD = 远程 `main` **同一 SHA**（`a0d28ed`），历史完整 |
-| ② 连不上 GitHub（SNI 阻断）| ✅ **已消除**：`git ls-remote origin main` → **exit=0**。**不需要代理、不需要 SSH**（旧结论属旧机/旧网络）|
+| ② 连不上 GitHub（SNI 阻断）| ⚠️ **2026-09-19 起重新成立**：`github.com:443` **不通**（TCP443=False），`git push origin main`(HTTPS) 重试 3 次全败。**已改走 SSH over 443**（`git push ssh-push main`）→ 见 `docs/env/SETUP_env_rebuild.md` **§5.2.2**。<br>~~✅ 已消除（09-10）：`git ls-remote origin main` → exit=0，不需代理不需 SSH~~ ← **该结论已过期**（只属 09-10 的网络状态；`api.github.com` 仍通，但 git 走的是 `github.com`）|
 | ③ 09-06 后改动未入库 | ✅ **已解决**（2026-09-10）：90 项产出已 `commit` + `push` 到 `main`，工作区干净、与远程同 SHA |
 
 **→ ✅ 三条阻塞全部闭环。** 未提交产出已入库并推送（`git log --oneline -2` 可验）。
 > ℹ️ 推送时实测 GitHub 连接**间歇抖动**：第 1 次 `Could not resolve host` / 超时，**重试即通**。→ **push 失败先重试 2–3 次**，别急着判定网络不通。
+> 🔴 **但 2026-09-19 实测：重试 3 次全败、且是 `github.com:443` 整机不通（不是抖动）** → 判定方法：先 `Test-NetConnection github.com -Port 443`，**False 就不要再重试 HTTPS，直接走 `git push ssh-push main`**（SSH over 443，全文见 `docs/env/SETUP_env_rebuild.md` §5.2.2）。
+> ⚠️ **`gh` 能用 ≠ git 能用**：`gh` 走通了的 `api.github.com`，git 走的 `github.com` 是另一个域名、另一种结局。
 
 > 🔴 **为什么它是硬约束，而不只是"备份"**：**GitHub 是两台机器之间唯一的传输通道。**
 > 固定机不 push → 试验机 clone 到的永远是 **09-06 的旧版本**；试验机不 push → 实验产出**回来就没了**。
