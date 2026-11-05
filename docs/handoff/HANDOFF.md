@@ -1,7 +1,7 @@
 # 交接文档（HANDOFF）— 给接手此项目的新 AI 研究协同官
 
 > 日期：**2026-09-10 更新**（含**同日复核**）｜ 前任交接(09-05) + (09-06) Memory Unit 收敛/涌现/研究分支 + (09-10) 文档一致性修复 + **(09-10 复核) 换机后机器角色重定义 / §0 阻塞降级 / 环境事实标注适用机器** 已并入
-> 仓库：**私有** `https://github.com/Cloudtrace0/TransformerMemorySystem`（分支 `main`）
+> 仓库：**私有** `https://github.com/TotheAurora/TransformerMemorySystem`（分支 `main`）
 > 接手前**先读 `docs/README.md`**（docs 地图），再按下方顺序读。
 
 ---

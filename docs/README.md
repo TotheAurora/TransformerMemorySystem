@@ -1,7 +1,7 @@
 # docs 导航 + 命名规约（v4）
 
 > 给**新 agent / 换机后的你**。仓库根 `README.md` 讲项目与接续；**本文件 = docs 地图 + 全局命名规约**。
-> GitHub 私有仓库（分支 `main`）：`https://github.com/Cloudtrace0/TransformerMemorySystem`
+> GitHub 私有仓库（分支 `main`）：`https://github.com/TotheAurora/TransformerMemorySystem`
 
 ---
 
@@ -160,7 +160,7 @@ NN   = 当天第几场（从 1 开始；01、02… 或 1、2 均可，排序建�
 
 ## 换机 / 试验机三步
 
-1. `git clone https://github.com/Cloudtrace0/TransformerMemorySystem`（私有需登录）或物理拷贝。
+1. `git clone https://github.com/TotheAurora/TransformerMemorySystem`（私有需登录）或物理拷贝。
 2. 装 **uv + git** → `uv sync`（清华源）。
    ⚠️ **Python 版本以 `uv.lock` 实际解出为准，不要钉 3.11**：固定机实测 `.venv` = **3.14.6**；试验机旧记 = 3.11.9，**两者都跑通**（详见 `env/SETUP_env_rebuild.md` §1）。
 3. 新 agent 按本页"接班顺序"读 → 从仓库根 README "接续清单" 待办 1 继续。

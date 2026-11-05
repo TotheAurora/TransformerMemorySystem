@@ -154,7 +154,7 @@ def main() -> None:
     # ---------- 6. 两机操作步骤 ----------
     print("\n[6] 操作步骤（按你在哪台机器选）")
     print("  ▸ 试验机(i5，从 GitHub 拉，用完即弃)：")
-    print("      1) git clone https://github.com/Cloudtrace0/TransformerMemorySystem.git REPO_ROOT")
+    print("      1) git clone https://github.com/TotheAurora/TransformerMemorySystem.git REPO_ROOT")
     print("      2) git log --oneline -3        ← 🔴 先确认是最新提交，别拿旧版跑实验")
     print("      3) uv sync")
     print("      4) uv run python scripts\\migration_check.py")

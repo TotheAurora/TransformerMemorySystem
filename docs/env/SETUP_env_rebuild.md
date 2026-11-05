@@ -3,7 +3,8 @@
 > 用途：项目"流动"。本清单让**新电脑 / 试验机 + 新 agent** 快速续跑。
 > 记录更新：**2026-09-10**（§5.1 下载法更正 / §5.2.1 补验证法 / §8 补命令）；
 > **同日再更新**：§0 改为「固定机 / 试验机」**角色**分工（原「工作机/弱机」按性能的记法作废）、§1 Python 版本改实测、§5.2.1 标注适用机器。
-> 仓库（**私有**，分支 `main`）：`https://github.com/Cloudtrace0/TransformerMemorySystem`
+> 仓库（**私有**，分支 `main`）：`https://github.com/TotheAurora/TransformerMemorySystem`
+> **2026-11-05 账号更名**：GitHub 用户名 `Cloudtrace0` → `TotheAurora`（账号 id 不变，仍是 `129498384`）。下文**命令与地址**已换成新名；但 §6 里 2026-09-19 的**验证记录回显**（`Hi Cloudtrace0/...`、`added_by=Cloudtrace0`）是当时实况，按原样保留。
 
 ---
 
@@ -187,28 +188,28 @@ copy scripts\sitecustomize_net_fix.py .venv\Lib\site-packages\sitecustomize.py
 ssh-keygen.exe --% -t ed25519 -f C:\Users\Cloudtrace\.ssh\tms_push_ed25519 -N "" -C TMS-push-fixed -q
 
 # ② 注册为【仓库级 deploy key】——关键：用 repo scope 的 API，而不是 gh ssh-key
-gh api -X POST /repos/Cloudtrace0/TransformerMemorySystem/keys `
+gh api -X POST /repos/TotheAurora/TransformerMemorySystem/keys `
   -f title="TMS-固定机-20260919" -f key="<把 .pub 内容整行粘进来>" -F read_only=false
 
-# ③ 认证自检（应回 "Hi Cloudtrace0/TransformerMemorySystem!"，exit=1 属正常）
+# ③ 认证自检（应回 "Hi TotheAurora/TransformerMemorySystem!"，exit=1 属正常）
 ssh -i C:/Users/Cloudtrace/.ssh/tms_push_ed25519 -p 443 -o StrictHostKeyChecking=accept-new -T git@ssh.github.com
 
 # ④ 推送（不改 origin，直接推 SSH URL）
 git -c core.sshCommand="C:/WINDOWS/System32/OpenSSH/ssh.exe -i C:/Users/Cloudtrace/.ssh/tms_push_ed25519 -p 443 -o StrictHostKeyChecking=accept-new -o BatchMode=yes" `
-    push git@ssh.github.com:Cloudtrace0/TransformerMemorySystem.git main
+    push git@ssh.github.com:TotheAurora/TransformerMemorySystem.git main
 ```
 
 > 🔴 **`gh ssh-key add` 会失败**：报 `HTTP 404 ... needs the "admin:public_key" scope`（本机 token scope 仅 `gist, read:org, repo, workflow`）。
-> ✅ **但 deploy key 走 `/repos/{owner}/{repo}/keys` 只需要 `repo` scope，实测直接成功**（key id `166418996`，`read_only=false`，`added_by=Cloudtrace0`）。**不必去 `gh auth refresh` 申请新 scope。**
+> ✅ **但 deploy key 走 `/repos/{owner}/{repo}/keys` 只需要 `repo` scope，实测直接成功**（key id `166418996`，`read_only=false`，`added_by=Cloudtrace0`——当时仍是旧名）。**不必去 `gh auth refresh` 申请新 scope。**
 
 **✅ 已落地的复用配置（固定机本仓库局部，不动 `origin`）**：
 ```
 core.sshCommand = C:/WINDOWS/System32/OpenSSH/ssh.exe -i C:/Users/Cloudtrace/.ssh/tms_push_ed25519 -p 443 -o StrictHostKeyChecking=accept-new -o BatchMode=yes
-remote ssh-push = git@ssh.github.com:Cloudtrace0/TransformerMemorySystem.git
+remote ssh-push = git@ssh.github.com:TotheAurora/TransformerMemorySystem.git
 ```
 → 之后**一句 `git push ssh-push main`** 即可（`origin` 仍是 HTTPS 地址，作为历史记录保留）。
 
-**验证记录（2026-09-19）**：认证 `Hi Cloudtrace0/TransformerMemorySystem!` → push `1ffdedb..10dec27  main -> main`（exit=0）→
+**验证记录（2026-09-19，用户名当时是 `Cloudtrace0`）**：认证 `Hi Cloudtrace0/TransformerMemorySystem!` → push `1ffdedb..10dec27  main -> main`（exit=0）→
 `git ls-remote ssh-push refs/heads/main` = 本地 `main` = **`10dec277cb8d56a838d2b2975a4d946172bf1911`**（两侧同 SHA）。
 
 > ⚠️ **`gh api` 能通不代表 git 能通**：`gh` 走 `api.github.com`（通），`git push` 走 `github.com`（不通）——**两个域名，两种结局，别用"gh 能用"推断 git 能用。**
@@ -234,7 +235,7 @@ remote ssh-push = git@ssh.github.com:Cloudtrace0/TransformerMemorySystem.git
 
 ### 7.1 试验机（i5）—— 每次从 GitHub 拉
 ```bash
-git clone https://github.com/Cloudtrace0/TransformerMemorySystem.git REPO_ROOT
+git clone https://github.com/TotheAurora/TransformerMemorySystem.git REPO_ROOT
 cd REPO_ROOT
 git log --oneline -3                               # ① 先确认拿到的是最新提交（别用旧版跑实验）
 uv sync                                            # ② 清华源，装依赖

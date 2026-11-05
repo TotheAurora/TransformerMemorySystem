@@ -1,7 +1,7 @@
 # TransformerMemorySystem — 认知记忆架构
 
 为「冻结主模型 + 分层持续记忆（**C / M / S 三层**）」体系做机制实证。目标：**发表论文**。
-GitHub（**私有**，分支 `main`）：`https://github.com/Cloudtrace0/TransformerMemorySystem`
+GitHub（**私有**，分支 `main`）：`https://github.com/TotheAurora/TransformerMemorySystem`
 
 > 🔴 **术语（2026-09-19 用户裁定，最新）**：架构已改称 **C / M / S 三层**。
 > **`C` = Concept Graph**（`C0` 实体 → `C1..Cn` 归纳概念）｜ **`M` = Memory Graph**（旧 `L0-L3` → **`M0-M3`**；**`M1+M2+M3` = 全部 unit**，`M0` 为入口）｜ **`S` = Soul Graph**（旧 `L4` 脱离出来，**单独成层**：思索 / 输出 / 询问方式）。
